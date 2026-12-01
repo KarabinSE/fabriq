@@ -162,7 +162,7 @@ export default {
                     },
                 },
 
-                content: this.value,
+                content: this.modelValue,
                 onUpdate: () => {
                     // HTML
                     this.$emit('update:model-value', this.editor.getHTML())

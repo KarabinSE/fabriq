@@ -179,7 +179,7 @@ export default {
 
     created () {
         this.localFile = {
-            ...this.value,
+            ...this.modelValue,
         }
         this.$emit('update:model-value', this.localFile)
     },

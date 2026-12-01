@@ -140,11 +140,11 @@ export default {
     },
 
     created () {
-        if (!this.value) {
+        if (!this.modelValue) {
             this.$emit('update:model-value', this.files)
         }
 
-        this.files = this.value
+        this.files = this.modelValue
     },
 
     methods: {
