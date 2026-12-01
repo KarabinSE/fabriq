@@ -19,7 +19,8 @@ class UpdateMenuItemPaths
         $menuItemRoot->path = $path;
 
         $menuItemRoot->save();
-        $pathsByItemId = [$menuItemRoot->id => $path];
+        // External URLs are destinations, not prefixes for internal descendants.
+        $pathsByItemId = [$menuItemRoot->id => $menuItemRoot->type === 'external' ? '' : $path];
 
         $menuItems = MenuItem::whereDescendantOf($menuItemRoot)
             ->orderBy($menuItemRoot->getLftName())
@@ -44,7 +45,7 @@ class UpdateMenuItemPaths
 
             $menuItem->path = $itemPath;
             $menuItem->save();
-            $pathsByItemId[$menuItem->id] = $itemPath;
+            $pathsByItemId[$menuItem->id] = $menuItem->type === 'external' ? '' : $itemPath;
         }
     }
 }

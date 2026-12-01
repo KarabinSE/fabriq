@@ -4,6 +4,7 @@ namespace Karabin\Fabriq\Http\Controllers\Api\Fabriq;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Karabin\Fabriq\Actions\UpdateMenuItemPaths;
 use Karabin\Fabriq\ContentGetters\ContentResourceContext;
 use Karabin\Fabriq\Enums\ApiResponseCode;
 use Karabin\Fabriq\Fabriq;
@@ -45,7 +46,7 @@ class MenuItemController extends Controller
     /**
      * Update a menu item.
      */
-    public function update(UpdateMenuItemRequest $request, int $id): Response
+    public function update(UpdateMenuItemRequest $request, int $id, UpdateMenuItemPaths $updateMenuItemPaths): Response
     {
         $allowedIncludes = [
             ...MenuItem::RELATIONSHIPS,
@@ -74,6 +75,7 @@ class MenuItemController extends Controller
             $item->page_id = null;
         }
         $item->save();
+        $this->refreshMenuPaths($item, $updateMenuItemPaths);
 
         return ContentResourceContext::withModelsWhenContentIsRequested(
             $request,
@@ -85,7 +87,7 @@ class MenuItemController extends Controller
     /**
      * Store a new menu item.
      */
-    public function store(UpdateMenuItemRequest $request, int $menuId): Response
+    public function store(UpdateMenuItemRequest $request, int $menuId, UpdateMenuItemPaths $updateMenuItemPaths): Response
     {
         $menuItemRoot = Fabriq::getModelClass('menuItem')
             ->rootForMenu($menuId)
@@ -104,6 +106,7 @@ class MenuItemController extends Controller
         $content = $request->array('content');
 
         $menuItem->updateMetaContent($content);
+        $this->refreshMenuPaths($menuItem, $updateMenuItemPaths);
 
         return ContentResourceContext::withModelsWhenContentIsRequested(
             $request,
@@ -128,5 +131,14 @@ class MenuItemController extends Controller
             'http_code' => 200,
             'message' => 'The menu item has been deleted',
         ]);
+    }
+
+    private function refreshMenuPaths(MenuItem $menuItem, UpdateMenuItemPaths $updateMenuItemPaths): void
+    {
+        $root = MenuItem::rootForMenu((int) $menuItem->menu_id, (string) $menuItem->locale)->first();
+
+        if ($root !== null) {
+            $updateMenuItemPaths($root);
+        }
     }
 }

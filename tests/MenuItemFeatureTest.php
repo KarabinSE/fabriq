@@ -320,6 +320,97 @@ class MenuItemFeatureTest extends AdminUserTestCase
     }
 
     /** @test **/
+    public function it_does_not_include_an_external_parent_url_in_an_internal_child_path(): void
+    {
+        app()->setLocale('en');
+        $menu = Menu::factory()->create();
+        $rootPage = Page::factory()->create();
+        $childPage = Page::factory()->create();
+        $externalUrl = 'https://example.com/external';
+
+        $rootPage->updateContent(['page_title' => 'Root']);
+        $childPage->updateContent(['page_title' => 'Child']);
+
+        $root = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'page_id' => $rootPage->id,
+            'locale' => 'en',
+        ]);
+        $externalItem = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'parent_id' => $root->id,
+            'type' => 'external',
+            'locale' => 'en',
+        ]);
+        $externalItem->updateContent(['external_url' => $externalUrl]);
+        $childItem = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'parent_id' => $externalItem->id,
+            'page_id' => $childPage->id,
+            'locale' => 'en',
+        ]);
+
+        $treeData = MenuItem::descendantsOf($root->id)->toTree()->toArray();
+
+        $this->withHeaders(['X-LOCALE' => 'en'])
+            ->json('PATCH', '/menus/'.$menu->id.'/items/tree', ['tree' => $treeData])
+            ->assertOk();
+
+        $this->assertDatabaseHas('menu_items', [
+            'id' => $externalItem->id,
+            'path' => $externalUrl,
+        ]);
+        $this->assertDatabaseHas('menu_items', [
+            'id' => $childItem->id,
+            'path' => '/child',
+        ]);
+    }
+
+    /** @test **/
+    public function updating_a_menu_item_in_the_editor_refreshes_descendant_paths(): void
+    {
+        $menu = Menu::factory()->create();
+        $rootPage = Page::factory()->create();
+        $parentPage = Page::factory()->create();
+        $childPage = Page::factory()->create();
+        $rootPage->updateContent(['page_title' => 'Root'], 'en');
+        $parentPage->updateContent(['page_title' => 'Parent'], 'en');
+        $childPage->updateContent(['page_title' => 'Child'], 'en');
+
+        $root = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'page_id' => $rootPage->id,
+            'locale' => 'en',
+        ]);
+        $parentItem = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'parent_id' => $root->id,
+            'page_id' => $parentPage->id,
+            'locale' => 'en',
+        ]);
+        $childItem = MenuItem::factory()->create([
+            'menu_id' => $menu->id,
+            'parent_id' => $parentItem->id,
+            'page_id' => $childPage->id,
+            'locale' => 'en',
+        ]);
+
+        $this->patchJson('/menu-items/'.$parentItem->id, [
+            'item' => ['type' => 'external', 'page_id' => null],
+            'has_custom_title' => false,
+            'content' => [
+                'title' => 'External parent',
+                'external_url' => 'https://example.com/external',
+            ],
+        ])->assertOk();
+
+        $this->assertDatabaseHas('menu_items', [
+            'id' => $childItem->id,
+            'path' => '/child',
+        ]);
+    }
+
+    /** @test **/
     public function it_can_update_a_single_menu_item()
     {
         // Arrange
