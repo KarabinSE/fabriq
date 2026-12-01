@@ -87,7 +87,7 @@
                                 class="flex-1 text-gray-700 flex flex-col gap-1 cursor-pointer overflow-hidden pr-3"
                                 @click="showMenuItemModal(item)"
                             >
-                                <div class="text-sm/none font-semibold truncate">
+                                <div class="text-sm/tight font-semibold truncate">
                                     {{ item.title }}
                                 </div>
                                 <div class="text-xs/none pb-px text-gray-400/80 group-hover:text-gray-600 duration-100 truncate">
