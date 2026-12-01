@@ -27,7 +27,7 @@
                 <div class="flex justify-start space-x-2 ml-auto">
                     <button
                         class="font-semibold text-left focus:outline-none"
-                        @click="vfm.open('file-modal', {id: localFile.id})"
+                        @click="showFileModal"
                     >
                         <PenToSquareIcon class="w-4 h-4" />
                     </button>
@@ -53,6 +53,7 @@ import { useVfm } from 'vue-final-modal'
 import { useEventBus } from '@fabriq/services/eventBus'
 import FMediaPicker from '@fabriq/components/forms/FMediaPicker.vue'
 import { createModal } from '@fabriq/helpers/utils'
+import FileModal from '@fabriq/files/FileModal.vue'
 
 export default {
     name: 'FFileInput',
@@ -284,6 +285,12 @@ export default {
                     this.pickFile(id)
                     modal.close()
                 },
+            })
+        },
+
+        showFileModal(){
+            createModal(FileModal, {
+                item: this.localFile,
             })
         },
     },
