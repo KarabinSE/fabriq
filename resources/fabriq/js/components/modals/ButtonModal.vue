@@ -4,12 +4,12 @@
         :click-to-close="true"
         :esc-to-close="localButton.linkType !== 'file'"
         overflow="overflow-y-visible"
-        width="max-w-xl"
+        width="max-w-2xl"
         @before-open="fetchPages"
     >
         <template #title>
             <span
-                class="text-gray-700 fd"
+                class="text-gray-700"
                 v-text="'Redigera knapp'"
             />
         </template>
@@ -32,7 +32,7 @@
             </div>
         </template>
 
-        <div class="relative z-40 py-2">
+        <div class="relative py-2 duration-300">
             <form
                 class="flex flex-col gap-6"
                 @submit.prevent="saveButton"
@@ -42,53 +42,52 @@
                     :disabled="disabled"
                     label="Knapptext"
                 />
-                <FInput
+                <FLinkTypePicker
                     v-model="localButton.linkType"
-                    input-type="radio"
-                    class="col-span-4 xl:col-span-3"
                     :disabled="disabled"
-                    name="linkType"
-                    value-key="value"
-                    :options="linkTypeOptions"
-                    label="Länktyp"
+                    :options="buttonLinkOptions"
                 />
-                <FInput
-                    v-if="localButton.linkType === 'external'"
-                    v-model="localButton.url"
-                    :disabled="disabled"
-                    label="Länk"
-                    placeholder="https://exempel.se eller /min-sida"
-                />
-                <FSelect
-                    v-if="localButton.linkType === 'internal'"
-                    v-model="localButton.page_id"
-                    value-key="id"
-                    label="Sida"
-                    :options="localPages"
-                    option-label="name"
-                    :disabled="disabled"
-                    name="internal_page"
-                    @search-focus="checkForPages"
-                    @open="checkForPages"
+                <div class="min-h-22">
+                    <FInput
+                        v-if="localButton.linkType === 'external'"
+                        v-model="localButton.url"
+                        :disabled="disabled"
+                        label="Länk"
+                        placeholder="https://exempel.se eller /min-sida"
+                    />
+                    <FSelect
+                        v-if="localButton.linkType === 'internal'"
+                        v-model="localButton.page_id"
+                        value-key="id"
+                        label="Sida"
+                        :options="localPages"
+                        option-label="name"
+                        :disabled="disabled"
+                        name="internal_page"
+                        @search-focus="checkForPages"
+                        @open="checkForPages"
+                    >
+                        <template #prefix="option">
+                            <div
+                                v-for="pageIndex in option.depth"
+                                :key="pageIndex"
+                            >
+                                <div class="mr-3" />
+                            </div>
+                        </template>
+                    </FSelect>
+                    <FFileInput
+                        v-if="localButton.linkType === 'file'"
+                        v-model="localButton.file"
+                        :disabled="disabled"
+                        label="Fil"
+                    />
+                </div>
+
+                <div
+                    v-if="localButton.linkType !== 'file' && (color || arrow)"
+                    class="rounded-md border border-gray-200 p-4 flex flex-col gap-6"
                 >
-                    <template #prefix="option">
-                        <div
-                            v-for="pageIndex in option.depth"
-                            :key="pageIndex"
-                        >
-                            <div class="mr-3" />
-                        </div>
-                    </template>
-                </FSelect>
-
-                <FFileInput
-                    v-if="localButton.linkType === 'file'"
-                    v-model="localButton.file"
-                    :disabled="disabled"
-                    label="Fil"
-                />
-
-                <template v-else>
                     <FColorPicker
                         v-if="color"
                         v-model="localButton.color"
@@ -101,7 +100,7 @@
                         class="w-full"
                         :disabled="disabled"
                     />
-                </template>
+                </div>
 
                 <button
                     class="hidden"
@@ -114,7 +113,7 @@
 
 <script setup>
 import FArrowPicker from '@fabriq/components/forms/FArrowPicker.vue'
-import { linkTypeOptions } from '@fabriq/components/forms/FButtonItem.vue'
+import FLinkTypePicker from '@fabriq/components/forms/FLinkTypePicker.vue'
 import FColorPicker from '@fabriq/components/forms/FColorPicker.vue'
 import { Button } from '@fabriq/models/Button'
 import PageTree from '@fabriq/models/PageTree'
@@ -147,6 +146,23 @@ const props = defineProps({
 
 const localButton = ref(structuredClone(toRaw(props.button) ?? new Button))
 const localPages = ref([])
+const buttonLinkOptions = [
+    {
+        label: 'Intern',
+        value: 'internal',
+        description: 'Välj en sida på webbplatsen.',
+    },
+    {
+        label: 'Extern',
+        value: 'external',
+        description: 'Ange en relativ URL eller webbadress.',
+    },
+    {
+        label: 'Fil',
+        value: 'file',
+        description: 'Välj en fil som besökare kan ladda ner.',
+    },
+]
 
 function saveButton () {
     emit('save', localButton.value)

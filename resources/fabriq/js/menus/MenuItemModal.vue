@@ -42,65 +42,11 @@
         <div class="relative py-2 duration-300">
             <!-- Menu item type -->
             <div class="flex flex-col gap-6">
-                <div>
-                    <FLabel>Länktyp</FLabel>
-                    <div class="grid grid-cols-3 gap-4">
-                        <div
-                            tabindex="0"
-                            role="radio"
-                            :data-checked="mItem.type === 'internal' || undefined"
-                            class="group rounded-md ring focus:outline-none ring-gray-300 data-checked:ring-royal-500 border-b border-transparent data-checked:border-royal-500 p-3 data-checked:shadow transition duration-200"
-                            @click="mItem.type = 'internal'"
-                            @keydown.space="mItem.type = 'internal'"
-                        >
-                            <div class="flex gap-2 items-center">
-                                <div class="p-1 size-4 border ring-gray-300 flex justify-center items-center rounded-full group-focus:outline-2 outline-offset-2 outline-gray-300!">
-                                    <span class="rounded-full size-full group-data-checked:bg-royal-500 aspect-square duration-200" />
-                                </div>
-                                Intern
-                            </div>
-                            <div class="text-gray-500 text-sm mt-2">
-                                Välj en sida att länka till
-                            </div>
-                        </div>
-                        <div
-                            tabindex="0"
-                            role="radio"
-                            :data-checked="mItem.type === 'external' || undefined"
-                            class="group rounded-md ring focus:outline-none ring-gray-300 data-checked:ring-royal-500 border-b border-transparent data-checked:border-royal-500 p-3 data-checked:shadow transition duration-200"
-                            @click="mItem.type = 'external'"
-                            @keydown.space="mItem.type = 'external'"
-                        >
-                            <div class="flex gap-2 items-center">
-                                <div class="p-1 size-4 border ring-gray-300 flex justify-center items-center rounded-full group-focus:outline-2 outline-offset-2 outline-gray-300!">
-                                    <span class="rounded-full size-full group-data-checked:bg-royal-500 aspect-square duration-200" />
-                                </div>
-                                Extern
-                            </div>
-                            <div class="text-gray-500 text-sm mt-2">
-                                Ange en relativ URL eller en extern webbadress
-                            </div>
-                        </div>
-                        <div
-                            tabindex="0"
-                            role="radio"
-                            :data-checked="mItem.type === 'file' || undefined"
-                            class="group rounded-md ring focus:outline-none ring-gray-300 data-checked:ring-royal-500 border-b border-transparent data-checked:border-royal-500 p-3 data-checked:shadow transition duration-200"
-                            @click="mItem.type = 'file'"
-                            @keydown.space="mItem.type = 'file'"
-                        >
-                            <div class="flex gap-2 items-center">
-                                <div class="p-1 size-4 border ring-gray-300 flex justify-center items-center rounded-full group-focus:outline-2 outline-offset-2 outline-gray-300!">
-                                    <span class="rounded-full size-full group-data-checked:bg-gray-800 aspect-square duration-200" />
-                                </div>
-                                Fil
-                            </div>
-                            <div class="text-gray-500 text-sm mt-2">
-                                Välj en fil som besökare kan ladda ner
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <FLinkTypePicker
+                    v-model="mItem.type"
+                    label="Länktyp"
+                    :options="menuLinkOptions"
+                />
 
                 <!-- Conditional inputs -->
                 <div class="h-22">
@@ -208,6 +154,7 @@
 import { toast } from '@fabriq/components/toast/toast'
 import MenuItem from '@fabriq/models/MenuItem.js'
 import PageTree from '@fabriq/models/PageTree.js'
+import FLinkTypePicker from '@fabriq/components/forms/FLinkTypePicker.vue'
 
 function defaultCreationObject () {
     return {
@@ -221,6 +168,10 @@ function defaultCreationObject () {
 
 export default {
     name: 'MenuItemModal',
+    components: {
+        FLinkTypePicker,
+    },
+
     props: {
         item: {
             type: [null, Object],
@@ -247,6 +198,24 @@ export default {
                     title: '',
                 },
             },
+
+            menuLinkOptions: [
+                {
+                    label: 'Intern',
+                    value: 'internal',
+                    description: 'Välj en sida att länka till',
+                },
+                {
+                    label: 'Extern',
+                    value: 'external',
+                    description: 'Ange en relativ URL eller en extern webbadress',
+                },
+                {
+                    label: 'Fil',
+                    value: 'file',
+                    description: 'Välj en fil som besökare kan ladda ner',
+                },
+            ],
         }
     },
 
