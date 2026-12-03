@@ -3,7 +3,7 @@
 namespace Karabin\Fabriq\Data;
 
 use Karabin\Fabriq\ContentGetters\ContentReferenceTransformer;
-use Karabin\Fabriq\Models\Block;
+use Karabin\Fabriq\Fabriq;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
@@ -22,11 +22,11 @@ class BlockData extends Data
         public ?array $content,
         public int $sortindex,
         public Optional|BlockTypeData $block_type,
-        #[DataCollectionOf(BlockData::class)]
+        #[DataCollectionOf(self::class)]
         public array|DataCollection $children = [],
     ) {
         if ($content !== null) {
-            $this->content = ContentReferenceTransformer::resolve($content, Block::contentOptions());
+            $this->content = ContentReferenceTransformer::resolve($content, Fabriq::getFqnModel('block')::contentOptions());
         }
     }
 }
