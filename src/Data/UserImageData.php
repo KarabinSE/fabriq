@@ -14,7 +14,7 @@ class UserImageData extends Data
         public ?string $webp_src,
         public ?string $src,
         public ?string $mime_type,
-        public ?string $srcset,
+        // public ?string $srcset,
     ) {}
 
     public static function fromModel(?Image $image): self
@@ -27,7 +27,7 @@ class UserImageData extends Data
                 webp_src: null,
                 src: null,
                 mime_type: null,
-                srcset: null,
+                // srcset: null,
             );
         }
 
@@ -41,7 +41,7 @@ class UserImageData extends Data
                 webp_src: null,
                 src: null,
                 mime_type: null,
-                srcset: null,
+                // srcset: null,
             );
         }
 
@@ -52,7 +52,7 @@ class UserImageData extends Data
             webp_src: $media->hasGeneratedConversion('webp') ? $media->getUrl('webp') : '',
             src: $media->getUrl(),
             mime_type: $media->mime_type,
-            srcset: $media->getSrcSet(),
+            // srcset: $media->getSrcSet(),
         );
     }
 }
