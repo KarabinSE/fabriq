@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use Karabin\Fabriq\Tests\AdminUserTestCase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Karabin\Fabriq\Models\Image;
+use Karabin\Fabriq\Tests\AdminUserTestCase;
 
 class UploadFeatureTest extends AdminUserTestCase
 {
@@ -100,7 +100,7 @@ class UploadFeatureTest extends AdminUserTestCase
 
         // Act
         $response = $this->json('POST', '/uploads/videos', [
-            'video' => new UploadedFile($fixturePath.'video.mov', 'video.mov'),
+            'video' => new UploadedFile($fixturePath.'video.mov', 'video.mov', null, null, true),
         ]);
 
         // Assert
