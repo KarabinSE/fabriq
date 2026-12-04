@@ -31,6 +31,7 @@ class ContentReferenceTransformer
 
     public static function resolve(mixed $value, ContentOptions $options, ?Model $model = null): mixed
     {
+        $options = LivePageContentContext::apply($options);
         $value = self::toArray($value);
         if (! is_array($value)) {
             return $value;

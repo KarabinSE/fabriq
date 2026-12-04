@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Karabin\Fabriq\ContentGetters\ContentOptions;
 use Karabin\Fabriq\ContentGetters\ContentReferenceTransformer;
 use Karabin\Fabriq\ContentGetters\ContentResourceContext;
+use Karabin\Fabriq\ContentGetters\LivePageContentContext;
 use Karabin\Fabriq\Events\ContentUpdated;
 use Karabin\Fabriq\Exceptions\ContentFieldNotFound;
 use Karabin\Fabriq\Models\ContentTemplate;
@@ -95,16 +96,16 @@ trait HasContent
     }
 
     /** Get field values with configured getters and repeaters resolved. */
-    public function getFieldContent(?string $locale = null): Collection
+    public function getFieldContent(?string $locale = null, ?ContentOptions $options = null): Collection
     {
         $locale ??= app()->getLocale();
-        $options = $this->getContentOptions();
+        $options = LivePageContentContext::apply($options ?? $this->getContentOptions());
 
         return $this->getSimpleFieldContent($locale)->mapWithKeys(function ($value, $fieldKey) use ($options) {
             $field = $this->getTemplateField((string) $fieldKey);
 
             if ($field->repeater) {
-                return [$fieldKey => $this->getRepeater($value)];
+                return [$fieldKey => $this->getRepeater($value, $options)];
             }
 
             $getter = $options->getter((string) $fieldKey)
@@ -134,7 +135,8 @@ trait HasContent
     /** Resolve a metadata value using its configured getter, if any. */
     public function getMeta(ContentValue $contentValue): mixed
     {
-        $getter = $this->getContentOptions()->getter((string) $contentValue->key);
+        $options = LivePageContentContext::apply($this->getContentOptions());
+        $getter = $options->getter((string) $contentValue->key);
 
         if ($getter === null) {
             return $contentValue->value;
@@ -144,11 +146,11 @@ trait HasContent
     }
 
     /** Resolve configured getters within repeater items. */
-    public function getRepeater(mixed $repeater): array
+    public function getRepeater(mixed $repeater, ?ContentOptions $options = null): array
     {
-        $getters = $this->getContentOptions()->getters();
+        $getters = LivePageContentContext::apply($options ?? $this->getContentOptions())->getters();
 
-        return collect($repeater)->map(function ($item) use ($getters) {
+        return collect($repeater)->map(function ($item) use ($getters, $options) {
             return collect($item)->map(function ($value, $key) use ($getters) {
                 $getter = $getters[(string) $key] ?? null;
 
@@ -157,7 +159,7 @@ trait HasContent
                 }
 
                 if (str_contains((string) $key, 'children')) {
-                    return $this->handleChildRepeater($value);
+                    return $this->handleChildRepeater($value, $options);
                 }
 
                 return $value;
@@ -166,9 +168,9 @@ trait HasContent
     }
 
     /** Resolve configured getters within child repeater items. */
-    public function handleChildRepeater(mixed $children): Collection
+    public function handleChildRepeater(mixed $children, ?ContentOptions $options = null): Collection
     {
-        $getters = $this->getContentOptions()->getters();
+        $getters = LivePageContentContext::apply($options ?? $this->getContentOptions())->getters();
 
         return collect($children)->map(function ($child) use ($getters) {
             return collect($child)->map(function ($value, $key) use ($getters) {

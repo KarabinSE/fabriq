@@ -198,6 +198,7 @@ return [
         'block' => BlockData::class,
         'live_block' => LiveBlockData::class,
     ],
+    'live_page_getters' => [],
     'media-library' => [
         'max_file_size' => 1024 * 1024 * 500, // 500 MB,
         'jobs' => [
