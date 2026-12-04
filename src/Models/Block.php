@@ -125,6 +125,7 @@ class Block extends Model implements Sortable
             'name' => $block['name'],
             'content' => (object) ($block['content'] ?? []),
             'locale' => $parent['locale'] ?? $block['locale'],
+            'hidden' => $block['hidden'] ?? false,
             'block_type_id' => $parent['block_type_id'] ?? $block['block_type_id'],
 
             'parent_id' => $parent->id ?? null,
