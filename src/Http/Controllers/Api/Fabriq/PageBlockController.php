@@ -9,7 +9,6 @@ use Karabin\Fabriq\ContentGetters\ContentResourceContext;
 use Karabin\Fabriq\Enums\ApiResponseCode;
 use Karabin\Fabriq\Fabriq;
 use Karabin\Fabriq\Http\Requests\UpdateBlockRequest;
-use Karabin\Fabriq\Models\Block;
 
 class PageBlockController
 {
@@ -31,7 +30,7 @@ class PageBlockController
     public function update(UpdateBlockRequest $request, int $pageId): JsonResponse
     {
         $page = Fabriq::getFqnModel('page')::findOrFail($pageId);
-        Block::updateBlocks($request->array('blocks'), $page);
+        Fabriq::getFqnModel('block')::updateBlocks($request->array('blocks'), $page);
 
         return response()->json([
             'code' => ApiResponseCode::Success->value,
