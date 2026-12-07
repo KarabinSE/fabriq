@@ -44,6 +44,10 @@
     --ms-option-color-selected-disabled: var(--color-gray-400);
 }
 
+.multiselect-wrapper {
+    @apply min-h-[38px];
+}
+
 .multiselect.is-active {
     @apply ring-0 border border-gray-800;
 }
