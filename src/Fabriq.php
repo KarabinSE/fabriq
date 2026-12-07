@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use InvalidArgumentException;
 use Karabin\Fabriq\Http\Middleware\BatchCacheWebhooks;
 use Karabin\Fabriq\Http\Middleware\LocaleMiddleware;
+use Spatie\LaravelData\Data;
 
 class Fabriq
 {
@@ -77,7 +78,7 @@ class Fabriq
     {
         $class = config('fabriq.data_transfer_objects.'.$key);
         if (! $class) {
-            throw new InvalidArgumentException('The model key was not found: '.$key.'. Add it to config/fabriq.php');
+            throw new InvalidArgumentException('The data  transfer object key was not found: '.$key.'. Add it to config/fabriq.php');
         }
 
         return $class;

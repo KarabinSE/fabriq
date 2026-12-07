@@ -9,6 +9,7 @@ use Karabin\Fabriq\Data\CommentData;
 use Karabin\Fabriq\Data\ContactData;
 use Karabin\Fabriq\Data\EventData;
 use Karabin\Fabriq\Data\FileData;
+use Karabin\Fabriq\Data\ImageContentData;
 use Karabin\Fabriq\Data\ImageData;
 use Karabin\Fabriq\Data\LiveBlockData;
 use Karabin\Fabriq\Data\LivePageData;
@@ -197,6 +198,7 @@ return [
         'preview_page' => PreviewPageData::class,
         'block' => BlockData::class,
         'live_block' => LiveBlockData::class,
+        'image_content' => ImageContentData::class,
     ],
     'media-library' => [
         'max_file_size' => 1024 * 1024 * 500, // 500 MB,

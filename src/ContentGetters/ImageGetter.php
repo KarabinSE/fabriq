@@ -5,7 +5,7 @@ namespace Karabin\Fabriq\ContentGetters;
 use Illuminate\Support\Collection;
 use Karabin\Fabriq\Data\ContentResourceIdsData;
 use Karabin\Fabriq\Data\ContentValueMetaData;
-use Karabin\Fabriq\Data\ImageContentData;
+use Karabin\Fabriq\Fabriq;
 use Karabin\Fabriq\Models\ContentValue;
 use Karabin\Fabriq\Models\Image;
 
@@ -50,25 +50,26 @@ class ImageGetter extends BaseGetter implements GetterInterface
             $responsiveFiles = $media->responsiveImages()->files;
             $responsiveImage = $responsiveFiles->first();
 
-            $formatted[] = new ImageContentData(
-                id: (int) $image->id,
-                file_name: (string) $media->file_name,
-                src: (string) $media->getUrl(),
-                thumb_src: (string) $media->getUrl('thumb'),
-                og_image_src: $media->hasGeneratedConversion('og_image') ? (string) $media->getUrl('og_image') : '',
-                // srcset: $media->getSrcSet() ? (string) $media->getSrcset() : null,
-                alt_text: (string) $image->alt_text,
-                caption: $image->caption,
-                mime_type: (string) $media->mime_type,
-                size: (int) $media->size,
-                width: $responsiveImage?->width(),
-                height: $responsiveImage?->height(),
-                custom_crop: (bool) $image->custom_crop,
-                // responsive: (string) $media->toHtml(),
-                x_position: (string) $image->x_position,
-                y_position: (string) $image->y_position,
-                tiny_svg: (string) $media->getCustomProperty('tiny_svg', ''),
-                meta_id: $contentValue->id,
+            $formatted[] = Fabriq::getDto('image_content')::from(
+                [
+                    'id' => (int) $image->id,
+                    'file_name' => (string) $media->file_name,
+                    'src' => (string) $media->getUrl(),
+                    'thumb_src' => (string) $media->getUrl('thumb'),
+                    'og_image_src' => $media->hasGeneratedConversion('og_image') ? (string) $media->getUrl('og_image') : '',
+                    'srcset' => $media->getSrcSet() ? (string) $media->getSrcset() : null,
+                    'alt_text' => (string) $image->alt_text,
+                    'caption' => $image->caption,
+                    'mime_type' => (string) $media->mime_type,
+                    'size' => (int) $media->size,
+                    'width' => $responsiveImage?->width(),
+                    'height' => $responsiveImage?->height(),
+                    'custom_crop' => (bool) $image->custom_crop,
+                    'x_position' => (string) $image->x_position,
+                    'y_position' => (string) $image->y_position,
+                    'tiny_svg' => (string) $media->getCustomProperty('tiny_svg', ''),
+                    'meta_id' => $contentValue->id,
+                ]
             );
         }
 
