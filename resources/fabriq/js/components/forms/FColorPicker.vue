@@ -12,8 +12,10 @@
     >
         <template #fop="option">
             <div
-                class="size-5 mr-4 border-gray-200 rounded-full aspect-square"
-                :class="option.color"
+                :class="cn(
+                    'size-5 mr-4 border border-gray-200 rounded-full aspect-square',
+                    option.color
+                )"
             />
             <span>
                 {{ option.label }}
@@ -22,8 +24,10 @@
         <template #prefix="option">
             <div>
                 <div
-                    class="size-5 mr-4 border border-gray-200 rounded-full"
-                    :class="option.color"
+                    :class="cn(
+                        'size-5 mr-4 border border-gray-200 rounded-full aspect-square',
+                        option.color
+                    )"
                 />
             </div>
         </template>
@@ -32,6 +36,7 @@
 
 <script setup>
 import { useFabriq } from '@fabriq/fabriq'
+import { cn } from '@fabriq/helpers/utils'
 
 
 defineOptions({
