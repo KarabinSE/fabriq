@@ -75,11 +75,11 @@
                 class="rounded-xl"
                 no-shadow
             >
-                <div class="mb-6 flex gap-4">
+                <div class="h-6 flex gap-4">
                     <Skeleton class="h-4 w-48" />
                     <Skeleton class="h-4 w-48" />
                 </div>
-                <div class="flex h-64 items-end gap-3 px-2">
+                <div class="flex h-80 items-end gap-3 px-2">
                     <Skeleton
                         v-for="height in ['35%', '55%', '42%', '72%', '50%', '85%', '62%', '95%', '68%', '78%', '48%', '88%']"
                         :key="height"
@@ -93,17 +93,22 @@
                 :padding="false"
                 no-shadow
             >
+                <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-sm font-semibold text-gray-800">
+                        Besök per källa
+                    </h3>
+                </div>
                 <div class="grid grid-cols-1 gap-px bg-gray-200 md:grid-cols-2 lg:grid-cols-3">
                     <div
                         v-for="section in 6"
                         :key="section"
                         class="space-y-4 bg-white px-6 py-5"
                     >
-                        <Skeleton class="mb-5 h-4 w-28" />
+                        <Skeleton class="h-5 w-28" />
                         <Skeleton
-                            v-for="row in 4"
+                            v-for="row in 6"
                             :key="row"
-                            class="h-3 w-full"
+                            class="h-4 w-full"
                         />
                     </div>
                 </div>
