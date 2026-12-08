@@ -222,8 +222,7 @@ export default {
         return {
             showEditModal: false,
             activeItem: {
-                options: {
-                },
+                options: {},
             },
 
             templates: [],

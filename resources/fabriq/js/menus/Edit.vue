@@ -176,14 +176,12 @@ export default {
 
     data () {
         return {
-            menu: {
-            },
+            menu: {},
 
             id: 0,
             tree: [],
             show: false,
-            activeItem: {
-            },
+            activeItem: {},
 
             deleteQueue: [],
             confirm_id: 0,

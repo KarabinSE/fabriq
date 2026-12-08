@@ -185,8 +185,7 @@ export default {
         return {
             show: true,
             pages: [],
-            content: {
-            },
+            content: {},
 
             ready: false,
             placeholder: null,
@@ -361,8 +360,7 @@ export default {
             this.mItem = {
                 ...defaultCreationObject(),
             }
-            this.content = {
-            }
+            this.content = {}
         },
 
         onPageChange(pageId) {

@@ -149,8 +149,7 @@ export default {
         return {
             localUser: {
                 image: {
-                    data: {
-                    },
+                    data: {},
                 },
             },
 

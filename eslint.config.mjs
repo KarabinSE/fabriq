@@ -40,24 +40,26 @@ export default [
             }],
 
             'object-property-newline': ['error', {
-                'allowAllPropertiesOnSameLine': false,
+                allowAllPropertiesOnSameLine: false,
             }],
 
             'object-curly-newline': ['error', {
-                'ObjectExpression': 'always',
-                'ObjectPattern': {
-                    'multiline': true,
+                ObjectExpression: {
+                    minProperties: 2,
+                    consistent: true,
                 },
-                'ImportDeclaration': {
-                    'multiline': true,
-                    'minProperties': 5,
+                ObjectPattern: {
+                    multiline: true,
                 },
-                'ExportDeclaration': {
-                    'multiline': true,
-                    'minProperties': 3,
+                ImportDeclaration: {
+                    multiline: true,
+                    minProperties: 5,
+                },
+                ExportDeclaration: {
+                    multiline: true,
+                    minProperties: 3,
                 },
             }],
-
             'key-spacing': ['error', {
                 singleLine: {
                     beforeColon: false,

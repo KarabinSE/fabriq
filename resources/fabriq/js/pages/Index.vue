@@ -170,11 +170,9 @@ export default {
         return {
             pages: [],
             pageTree: [],
-            pagination: {
-            },
+            pagination: {},
 
-            pageToClone: {
-            },
+            pageToClone: {},
 
             newPage: {
                 name: '',
@@ -226,8 +224,7 @@ export default {
                 },
             ],
 
-            localizedContent: {
-            },
+            localizedContent: {},
         }
     },
 
@@ -272,12 +269,10 @@ export default {
             }
         },
 
-        async clonePage(page, parameters = {
-        }) {
+        async clonePage(page, parameters = {}) {
             await this.fetchPage(page.id)
 
-            let localizedContent = {
-            }
+            let localizedContent = {}
 
             Object.keys(this.pageToClone.localizedContent.data).forEach((item) => {
                 localizedContent[item] = {

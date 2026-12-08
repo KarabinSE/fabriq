@@ -122,8 +122,7 @@ export default {
             email: '',
             unseenNotifications: [],
             seenNotifications: [],
-            unseenPagination: {
-            },
+            unseenPagination: {},
 
             unseenQueryParams: {
                 number: 20,
@@ -139,8 +138,7 @@ export default {
                 'filter[seen]': true,
             },
 
-            seenPagination: {
-            },
+            seenPagination: {},
 
             unseenNotificationColumns: [
                 {

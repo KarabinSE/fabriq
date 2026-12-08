@@ -1018,8 +1018,7 @@ export default {
         },
 
         async pickFile (fileId) {
-            const { data } = await FileAPI.show(fileId, {
-            })
+            const { data } = await FileAPI.show(fileId, {})
             const fileObject = {
                 href: data.src,
                 target: this.linkOpenNewTab ? '_blank' : '_self',
@@ -1037,8 +1036,7 @@ export default {
 
         async pickImage (imageId) {
             try {
-                const { data } = await ImageAPI.srcSet(imageId, {
-                })
+                const { data } = await ImageAPI.srcSet(imageId, {})
                 const imageObject = {
                     src: data.src,
                     height: data.height,

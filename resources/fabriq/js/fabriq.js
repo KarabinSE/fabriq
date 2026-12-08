@@ -80,8 +80,7 @@ const fabriqPluginSymbol = 'fabriq-plugin'
 const fabriqPlugin = {
     install(app, {
         customRoutes = [],
-        colors = {
-        },
+        colors = {},
     }) {
         const pinia = createPinia()
         const router = createFabriqRouter(app, customRoutes)
@@ -120,8 +119,7 @@ function useFabriq() {
 
     }
 
-    return inject(fabriqPluginSymbol, {
-    })
+    return inject(fabriqPluginSymbol, {})
 }
 
 export { fabriqPlugin, useFabriq }

@@ -43,8 +43,7 @@ export default {
 
     data() {
         return {
-            paths: {
-            },
+            paths: {},
 
             pathLabelMap: {
                 absolute_path: 'Absolut sökväg',

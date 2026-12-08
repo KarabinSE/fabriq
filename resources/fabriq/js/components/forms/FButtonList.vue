@@ -100,8 +100,7 @@ const emit = defineEmits(['update:model-value'])
 const props = defineProps({
     options: {
         type: Object,
-        default: () => ({
-        }),
+        default: () => ({}),
     },
     maxItems: {
         type: Number,

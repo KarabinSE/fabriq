@@ -143,8 +143,7 @@ export default {
         return {
             email: '',
             articles: [],
-            pagination: {
-            },
+            pagination: {},
 
             queryParams: {
                 number: 20,

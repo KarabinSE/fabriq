@@ -31,8 +31,7 @@ export function formatLocalTime(value, dateFormat = null, formatDistanceEnabled 
     return format(date, 'yyyy-MM-dd HH:mm')
 }
 
-export function formatFileSize(value, options = {
-}) {
+export function formatFileSize(value, options = {}) {
     if (!value) {
         return '0 B'
     }
@@ -45,8 +44,7 @@ export function formatFileSize(value, options = {
     return filesize(value, mergedOptions)
 }
 
-export function formatCurrency(value, options = {
-}) {
+export function formatCurrency(value, options = {}) {
     if (!value && value !== 0) {
         return ''
     }

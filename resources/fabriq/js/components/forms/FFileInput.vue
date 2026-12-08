@@ -197,8 +197,7 @@ export default {
     methods: {
         clearFile () {
             this.$emit('update:model-value', null)
-            this.localFile = {
-            }
+            this.localFile = {}
             this.isDraggingOver = false
             this.emitFileSelected()
         },

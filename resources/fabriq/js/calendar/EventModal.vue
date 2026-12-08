@@ -169,8 +169,7 @@ export default {
         event: {
             type: Object,
             default: () => {
-                return {
-                }
+                return {}
             },
         },
     },
@@ -266,8 +265,7 @@ export default {
             }
 
             try {
-                const localizedContent = {
-                }
+                const localizedContent = {}
 
                 Object.keys(this.locales).forEach(locale => {
                     localizedContent[locale] = this.createEvent[locale]

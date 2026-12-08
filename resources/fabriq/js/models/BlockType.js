@@ -8,8 +8,7 @@ export default {
         return data
     },
 
-    async update (id, payload, config = {
-    }) {
+    async update (id, payload, config = {}) {
         const { data } = await axios.patch(route('block-types.update', {
             block_type: id,
         }), payload, config)

@@ -87,8 +87,7 @@ const props = defineProps({
     },
     payload: {
         type: Object,
-        default: () => ({
-        }),
+        default: () => ({}),
     },
     withoutButton: {
         type: Boolean,

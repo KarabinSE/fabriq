@@ -12,8 +12,7 @@ export default function PresenceMiddleware ({ app, to, store }) {
 
     Echo.join(wsPrefix + '.presence.' + identifier)
         .here((users) => {
-            const object = {
-            }
+            const object = {}
 
             object[identifier] = users
             store.commit('echo/SET_USERS_HERE', object)

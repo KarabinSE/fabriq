@@ -153,8 +153,7 @@ export default {
     data () {
         return {
             calendarItems: [],
-            pagination: {
-            },
+            pagination: {},
 
             show: {
                 eventCreateModal: false,
@@ -173,11 +172,9 @@ export default {
 
             eventsData: [],
             localesWithErrors: [],
-            eventData: {
-            },
+            eventData: {},
 
-            activeEvent: {
-            },
+            activeEvent: {},
 
             creatingEvent: true,
         }

@@ -97,8 +97,7 @@ import { toast } from '@fabriq/components/toast/toast'
 const route = useRoute()
 const config = useConfigStore()
 const section = ref(null)
-const contents = ref({
-})
+const contents = ref({})
 const activeLocale = ref('')
 const activeGroup = ref('')
 const loading = ref(true)
@@ -111,8 +110,7 @@ const visibleFields = computed(() => section.value.fields.filter(field => (field
 onActivated(async () => {
     loading.value = true
     section.value = null
-    contents.value = {
-    }
+    contents.value = {}
     error.value = ''
 
     try {

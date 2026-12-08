@@ -221,23 +221,19 @@ export default {
                 id: 0,
                 updated_at: '2020-01-01 10:00:00',
                 localizedContent: {
-                    sv: {
-                    },
+                    sv: {},
                 },
 
                 template: {
-                    data: {
-                    },
+                    data: {},
                 },
             },
 
-            content: {
-            },
+            content: {},
 
             drag: false,
             activeLocale: 'sv',
-            localizedContent: {
-            },
+            localizedContent: {},
         }
     },
 
@@ -303,8 +299,7 @@ export default {
                 Object.keys(localizedContent).forEach((item) => {
                     // if (!localizedContent[item].content.boxes) {
                     // }
-                    let thing = {
-                    }
+                    let thing = {}
 
                     if (!localizedContent[item].content.boxes) {
                         thing.boxes = []

@@ -247,8 +247,7 @@ const columns = ref([
     },
 ])
 
-const pagination = ref({
-})
+const pagination = ref({})
 const queryParams = ref({
     number: 10,
     page: 1,

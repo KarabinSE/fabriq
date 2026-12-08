@@ -1,22 +1,18 @@
 import axios from 'axios'
 import { route } from '@/generated/helpers/route'
 import { useConfigStore } from '@fabriq/stores'
-import { toRaw } from 'vue'
 
 export class Block {
     isBlock = true
     locale  = 'sv'
     hidden  = false
-    block_type = {
-    }
+    block_type = {}
 
     name  = ''
-    content =  {
-    }
+    content =  {}
     children = []
 
-    constructor(data = {
-    }) {
+    constructor(data = {}) {
         if(data.isBlock) {
             return data
         }
@@ -27,7 +23,7 @@ export class Block {
 
         Object.entries(data).forEach(([k, v]) => this[k] = v)
         this.content = {
-            ...structuredClone(toRaw(data.content)),
+            ...structuredClone(data.content),
             id: 'i' + Math.random().toString(20).substring(2, 6),
         }
 
@@ -40,7 +36,7 @@ export class Block {
     }
 
     clone(){
-        const clone = structuredClone(toRaw(this))
+        const clone = structuredClone(this)
 
         clone.name = 'Kopia av ' + clone.name
         clone.uuid = null

@@ -2,12 +2,16 @@
     <FModal
         name="button-edit-modal"
         :click-to-close="true"
+        :esc-to-close="localButton.linkType !== 'file'"
         overflow="overflow-y-visible"
         width="max-w-2xl"
         @before-open="fetchPages"
     >
         <template #title>
-            <span class="text-gray-700">Redigera knapp</span>
+            <span
+                class="text-gray-700"
+                v-text="'Redigera knapp'"
+            />
         </template>
 
         <template #actions="{ close }">

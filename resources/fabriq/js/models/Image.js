@@ -55,8 +55,7 @@ export default {
         return data
     },
 
-    async relatedIndex (id, model, payload = {
-    }) {
+    async relatedIndex (id, model, payload = {}) {
         const { data } = await axios.get(route('images.imageable.index', {
             id,
             model,
@@ -65,8 +64,7 @@ export default {
         return data
     },
 
-    async srcSet (id, payload = {
-    }) {
+    async srcSet (id, payload = {}) {
         const { data } = await axios.get(route('images.src-set.show', {
             id,
         }), payload)
