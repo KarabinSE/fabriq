@@ -2,7 +2,7 @@
     <FModal
         v-model="show"
         name="sort-contact-modal"
-        width="max-w-5xl"
+        width="max-w-lg"
         overflow="overflow-auto"
         :esc-to-close="false"
         @before-open="initModal"
@@ -17,27 +17,27 @@
                 </div>
             </div>
         </template>
-        <div>
-            <Draggable
-                v-model="contacts"
-                handle=".handle"
-                tag="ul"
-                v-bind="dragOptions"
-                class="list-group flex flex-col"
-                @end="saveSortOrder"
-            >
-                <li
-                    v-for="contact in contacts"
-                    :key="contact.id"
-                    class="flex  h-12 text-sm items-center gap-x-2 border-b border-r border-l first-of-type:border-t border-gray-200"
-                >
-                    <GripVerticalIcon
-                        class="block w-6 h-6 text-gray-300 cursor-move handle"
-                    />
-                    {{ contact.name }} <UiBadge>{{ contact.sortindex }}</UiBadge>
+
+        <Draggable
+            v-model="contacts"
+            handle=".handle"
+            item-key="id"
+            v-bind="dragOptions"
+            class="list-group border rounded-lg overflow-hidden border-gray-200 flex flex-col divide-y"
+            @end="saveSortOrder"
+        >
+            <template #item="{ element: contact }">
+                <li class="flex text-sm items-center gap-4 border-gray-200 px-3 py-4">
+                    <GripVerticalIcon class="block h-5 text-gray-300 cursor-grab handle" />
+
+                    {{ contact.name }}
+
+                    <UiBadge class="ml-auto">
+                        {{ contact.sortindex }}
+                    </UiBadge>
                 </li>
-            </Draggable>
-        </div>
+            </template>
+        </Draggable>
     </FModal>
 </template>
 
