@@ -94,7 +94,7 @@
                     />
                     <div
                         v-else-if="field.type === 'image'"
-                        class="w-full max-w-xl"
+                        class="w-full max-w-sm"
                     >
                         <FImageInput
                             :model-value="contents[config.activeLocale]?.[field.key]"
