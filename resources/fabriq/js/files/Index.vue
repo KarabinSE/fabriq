@@ -194,7 +194,7 @@
                         <span v-else-if="prop == 'edit'">
                             <button
                                 class="px-4 py-2 btn-ghost fabriq-btn"
-                                @click="openFileModal(item)"
+                                @click.stop="openFileModal(item)"
                             ><PenToSquareIcon
                                 class="w-6 h-6"
                                 thin

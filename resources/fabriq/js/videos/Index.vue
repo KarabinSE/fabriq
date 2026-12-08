@@ -189,7 +189,7 @@
                         <span v-else-if="prop == 'edit'">
                             <button
                                 class="px-4 py-2 btn-ghost fabriq-btn"
-                                @click="openVideoModal(item)"
+                                @click.stop="openVideoModal(item)"
                             ><PenToSquareIcon
                                 class="w-6 h-6"
                                 thin

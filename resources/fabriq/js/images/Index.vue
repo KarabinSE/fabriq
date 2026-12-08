@@ -174,7 +174,7 @@
                         <span
                             v-if="prop == 'image'"
                             class="block w-20"
-                            @click="openImageModal(item)"
+                            @click.stop="openImageModal(item)"
                         >
                             <UiImagePresenter
                                 :image="item"
@@ -228,7 +228,7 @@
                         <span v-else-if="prop == 'edit'">
                             <button
                                 class="px-4 py-2 btn-ghost fabriq-btn"
-                                @click="openImageModal(item)"
+                                @click.stop="openImageModal(item)"
                             ><PenToSquareIcon
                                 class="w-6 h-6"
                                 thin
