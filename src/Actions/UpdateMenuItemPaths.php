@@ -2,6 +2,7 @@
 
 namespace Karabin\Fabriq\Actions;
 
+use Karabin\Fabriq\Enums\MenuItemType;
 use Karabin\Fabriq\Models\MenuItem;
 
 class UpdateMenuItemPaths
@@ -20,7 +21,7 @@ class UpdateMenuItemPaths
 
         $menuItemRoot->save();
         // External URLs are destinations, not prefixes for internal descendants.
-        $pathsByItemId = [$menuItemRoot->id => $menuItemRoot->type === 'external' ? '' : $path];
+        $pathsByItemId = [$menuItemRoot->id => $menuItemRoot->type === MenuItemType::INTERNAL->value ? $path : ''];
 
         $menuItems = MenuItem::whereDescendantOf($menuItemRoot)
             ->orderBy($menuItemRoot->getLftName())
@@ -45,7 +46,7 @@ class UpdateMenuItemPaths
 
             $menuItem->path = $itemPath;
             $menuItem->save();
-            $pathsByItemId[$menuItem->id] = $menuItem->type === 'external' ? '' : $itemPath;
+            $pathsByItemId[$menuItem->id] = $menuItem->type === MenuItemType::INTERNAL->value ? $itemPath : '';
         }
     }
 }

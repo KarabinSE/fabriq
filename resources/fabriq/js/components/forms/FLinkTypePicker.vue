@@ -1,29 +1,40 @@
 <template>
-    <div role="radiogroup" class="space-y-2">
-        <div class="text-sm font-medium text-gray-700">
+    <div
+        role="radiogroup"
+        :aria-label="label"
+        class="space-y-3"
+    >
+        <div class="text-sm font-semibold text-gray-800">
             {{ label }}
         </div>
-        <div class="grid grid-cols-3 gap-4">
+        <div
+            :style="{
+                '--link-cols': columns
+            }"
+            class="grid grid-cols-1 sm:grid-cols-[repeat(var(--link-cols),minmax(0,1fr))] gap-3"
+        >
             <button
                 v-for="option in options"
                 :key="option.value"
                 type="button"
                 role="radio"
-                :aria-checked="modelValue === option.value"
-                :data-checked="modelValue === option.value || undefined"
+                :aria-checked="model === option.value"
+                :data-checked="model === option.value || undefined"
                 :disabled="disabled"
-                class="group rounded-md ring focus:outline-none ring-gray-300 data-checked:ring-royal-500 border-b border-transparent data-checked:border-royal-500 p-3 data-checked:shadow transition duration-200 text-left disabled:cursor-not-allowed disabled:opacity-60"
-                @click="$emit('update:modelValue', option.value)"
-                @keydown.space.prevent="$emit('update:modelValue', option.value)"
-                @keydown.enter.prevent="$emit('update:modelValue', option.value)"
+                :class="[
+                    'group relative min-h-24 rounded-xl ring focus:outline-none ring-gray-300 data-checked:ring-royal-500 border-b-2 border-transparent data-checked:border-royal-500 p-4 data-checked:shadow transition duration-200 text-left disabled:cursor-not-allowed disabled:opacity-60 data-checked:bg-royal-50/50'
+                ]"
+                @click="setValue(option)"
+                @keydown.space.prevent="setValue(option)"
+                @keydown.enter.prevent="setValue(option)"
             >
-                <div class="flex gap-2 items-center font-medium">
-                    <span class="p-1 size-4 border ring-gray-300 flex justify-center items-center rounded-full group-focus:outline-2 outline-offset-2 outline-gray-300!">
-                        <span class="rounded-full size-full group-data-checked:bg-royal-500 aspect-square duration-200" />
+                <div class="flex items-center gap-3">
+                    <span class="flex size-5 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white transition group-data-checked:border-royal-500 group-data-checked:ring-4 group-data-checked:ring-royal-100">
+                        <span class="size-2 rounded-full bg-transparent transition group-data-checked:bg-royal-500" />
                     </span>
-                    {{ option.label }}
+                    <span class="font-semibold text-gray-800">{{ option.label }}</span>
                 </div>
-                <div v-if="option.description" class="text-gray-500 text-sm mt-2">
+                <div v-if="option.description" class="mt-2  text-sm leading-5 text-gray-500">
                     {{ option.description }}
                 </div>
             </button>
@@ -33,14 +44,6 @@
 
 <script setup>
 defineProps({
-    modelValue: {
-        type: String,
-        required: true,
-    },
-    options: {
-        type: Array,
-        required: true,
-    },
     label: {
         type: String,
         default: 'Länktyp',
@@ -49,7 +52,39 @@ defineProps({
         type: Boolean,
         default: false,
     },
+    columns: {
+        type: Number,
+        default: 3,
+    },
+    options: {
+        type: Array,
+        default: () => [
+            {
+                label: 'Intern',
+                value: 'internal',
+                description: 'Välj en sida att länka till',
+            },
+            {
+                label: 'Extern',
+                value: 'external',
+                description: 'Ange en relativ URL eller en extern webbadress',
+            },
+            {
+                label: 'Fil',
+                value: 'file',
+                description: 'Välj en fil som besökare kan ladda ner',
+            },
+        ],
+    },
 })
 
-defineEmits(['update:modelValue'])
+const model = defineModel({
+    type: String,
+    required: true,
+})
+
+function setValue(option){
+    model.value = option.value
+}
+
 </script>

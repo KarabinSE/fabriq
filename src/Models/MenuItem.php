@@ -13,6 +13,7 @@ use Karabin\Fabriq\ContentGetters\ContentOptions;
 use Karabin\Fabriq\ContentGetters\FileGetter;
 use Karabin\Fabriq\Data\ContentValueMetaData;
 use Karabin\Fabriq\Database\Factories\MenuItemFactory;
+use Karabin\Fabriq\Enums\MenuItemType;
 use Karabin\Fabriq\Fabriq;
 use Karabin\Fabriq\Traits\HasContent;
 
@@ -116,7 +117,7 @@ class MenuItem extends Model
         $locale = $this->locale ?: app()->getLocale();
         $content = $this->getSimpleFieldContent($locale);
 
-        if ($this->type === 'internal' && ! $this->has_custom_title) {
+        if ($this->type === MenuItemType::INTERNAL->value && ! $this->has_custom_title) {
             $pageTitle = $this->page?->getSimpleFieldContent($locale)->get('page_title');
 
             if ($pageTitle) {

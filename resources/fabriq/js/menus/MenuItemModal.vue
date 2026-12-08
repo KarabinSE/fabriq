@@ -4,7 +4,6 @@
         name="menu-item-modal"
         width="max-w-2xl"
         :click-to-close="false"
-        @closed="resetModal"
         @before-open="initModal"
     >
         <template #title>
@@ -45,7 +44,8 @@
                 <FLinkTypePicker
                     v-model="mItem.type"
                     label="Länktyp"
-                    :options="menuLinkOptions"
+                    :options="linkTypeOptions"
+                    :columns="2"
                 />
 
                 <!-- Conditional inputs -->
@@ -172,6 +172,29 @@ const route = useRoute()
 
 defineOptions({ name: 'MenuItemModal' })
 
+const linkTypeOptions = [
+    {
+        label: 'Intern',
+        value: 'internal',
+        description: 'Välj en sida att länka till',
+    },
+    {
+        label: 'Extern',
+        value: 'external',
+        description: 'Ange en relativ URL eller en extern webbadress',
+    },
+    {
+        label: 'Fil',
+        value: 'file',
+        description: 'Välj en fil som besökare kan ladda ner',
+    },
+    {
+        label: 'Rubrik',
+        value: 'heading',
+        description: 'Använd som överordnad menypunkt för att gruppera andra menypunkter.',
+    },
+]
+
 const props = defineProps({
     item: {
         type: [null, Object],
@@ -194,24 +217,6 @@ const mItem = ref({
         title: '',
     },
 })
-
-const menuLinkOptions = [
-    {
-        label: 'Intern',
-        value: 'internal',
-        description: 'Välj en sida att länka till',
-    },
-    {
-        label: 'Extern',
-        value: 'external',
-        description: 'Ange en relativ URL eller en extern webbadress',
-    },
-    {
-        label: 'Fil',
-        value: 'file',
-        description: 'Välj en fil som besökare kan ladda ner',
-    },
-]
 
 const isCreating = computed(() => !props.item)
 
@@ -337,14 +342,6 @@ async function fetchMenuItem () {
     } catch (error) {
         console.error(error)
     }
-}
-
-function resetModal () {
-    ready.value = false
-    useCustomTitle.value = false
-    placeholder.value = null
-    mItem.value = defaultCreationObject()
-    content.value = {}
 }
 
 function onPageChange(pageId) {

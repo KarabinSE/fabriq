@@ -3,7 +3,6 @@
 namespace Karabin\Fabriq\ContentGetters;
 
 use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 use Karabin\Fabriq\Data\ButtonContentData;
 use Karabin\Fabriq\Data\ContentValueMetaData;
 use Karabin\Fabriq\Models\ContentValue;
@@ -28,7 +27,7 @@ class ButtonGetter
             return ButtonContentData::fromAttributes($value->all());
         }
 
-        if ($value['linkType'] === 'external') {
+        if ($value->get('linkType') === 'external') {
             if (isset($value['url'])) {
                 $value['path'] = $value['url'];
             }
@@ -36,7 +35,7 @@ class ButtonGetter
             return ButtonContentData::fromAttributes($value->all());
         }
 
-        if (Str::contains($value['linkType'], 'internal')) {
+        if ($value->get('linkType') === 'internal') {
             if (empty($value['page_id'])) {
                 return ButtonContentData::fromAttributes($value->all());
             }
@@ -52,7 +51,7 @@ class ButtonGetter
             return ButtonContentData::fromAttributes($value->all());
         }
 
-        if ($value['linkType'] === 'file') {
+        if ($value->get('linkType') === 'file') {
             if (! isset($value['file'])) {
                 return ButtonContentData::fromAttributes($value->all());
             }
