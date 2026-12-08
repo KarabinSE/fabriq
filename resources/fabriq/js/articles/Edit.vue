@@ -53,10 +53,9 @@
                         v-model="article.publishes_at"
                         label="Publiceringstid"
                         placeholder="Klicka för att välja tid"
-                        mode="dateTime"
+                        mode="date"
                         clearable
                         name="publishes_at"
-                        class="mb-3"
                     >
                         <template #clear>
                             Rensa
@@ -105,7 +104,7 @@
                     v-model="content.preamble"
                     label="Ingress"
                     name="preamble"
-                    textarea
+                    type="textarea"
                     class="col-span-2"
                     placeholder="Skriv en ingress här..."
                 />

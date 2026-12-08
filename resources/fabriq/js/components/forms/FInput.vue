@@ -1,6 +1,6 @@
 
 <template>
-    <div :class="$attrs.class">
+    <div>
         <div class="flex justify-between">
             <FLabel
                 v-if="label"
@@ -61,7 +61,6 @@
             v-else-if="type === 'textarea'"
             ref="textarea"
             v-model="modelValue"
-            :class="$attrs.class"
             :disabled
             :name="name"
             :placeholder="placeholder"
@@ -93,7 +92,6 @@
                 v-model="modelValue"
                 v-maska="mask"
                 :class="[
-                    $attrs.class,
                     inputClasses,
                     roundedClasses,
                     hasIcon ? 'pl-12' : 'pl-4',
@@ -108,7 +106,6 @@
                 :readonly="readOnly"
                 :type="type"
                 class="relative flex-1 block w-full min-h-10 px-4 py-2.5 text-sm/none antialiased transition duration-300 ease-out appearance-none border focus:outline-none border-gray-300 hover:border-gray-400 focus:!border-gray-800"
-                v-bind="$attrs"
             >
 
             <div
@@ -127,12 +124,11 @@
 </template>
 
 <script setup>
-import { computed, onMounted, useSlots, watchEffect } from 'vue'
+import { computed, useSlots } from 'vue'
 import { useId } from 'vue'
 
 defineOptions({
     name: 'FInput',
-    inheritAttrs: false,
 })
 
 const props = defineProps({

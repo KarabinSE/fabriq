@@ -76,8 +76,7 @@
             v-else
             #default="{ inputValue, inputEvents }"
         >
-            <span class="flex justify-between">
-
+            <span class="flex justify-between mb-0">
                 <FLabel
                     v-if="label"
                     class="mb-1"
@@ -96,8 +95,7 @@
                 </button>
             </span>
             <FInput
-                class=""
-                :value="inputValue"
+                :model-value="inputValue"
                 :placeholder="placeholder"
                 v-on="inputEvents"
             >
