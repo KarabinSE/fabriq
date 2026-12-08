@@ -150,225 +150,207 @@
     </FModal>
 </template>
 
-<script>
+<script setup>
 import { toast } from '@fabriq/components/toast/toast'
 import MenuItem from '@fabriq/models/MenuItem.js'
 import PageTree from '@fabriq/models/PageTree.js'
 import FLinkTypePicker from '@fabriq/components/forms/FLinkTypePicker.vue'
+import { ref, computed } from 'vue'
+import { useVfm } from 'vue-final-modal'
+import { useRoute } from 'vue-router'
 
-function defaultCreationObject () {
-    return {
-        id: 0,
-        type: 'internal',
-        content: {
-            title: '',
-        },
+const defaultCreationObject = () => ({
+    id: 0,
+    type: 'internal',
+    content: {
+        title: '',
+    },
+})
+
+const vfm = useVfm()
+const route = useRoute()
+
+defineOptions({ name: 'MenuItemModal' })
+
+const props = defineProps({
+    item: {
+        type: [null, Object],
+        default: null,
+    },
+})
+const emit = defineEmits(['updated'])
+
+const show = ref(true)
+const pages = ref([])
+const content = ref({})
+
+const ready = ref(false)
+const placeholder = ref(null)
+const useCustomTitle = ref(false)
+const mItem = ref({
+    id: 0,
+    type: 'internal',
+    content: {
+        title: '',
+    },
+})
+
+const menuLinkOptions = [
+    {
+        label: 'Intern',
+        value: 'internal',
+        description: 'Välj en sida att länka till',
+    },
+    {
+        label: 'Extern',
+        value: 'external',
+        description: 'Ange en relativ URL eller en extern webbadress',
+    },
+    {
+        label: 'Fil',
+        value: 'file',
+        description: 'Välj en fil som besökare kan ladda ner',
+    },
+]
+
+const isCreating = computed(() => !props.item)
+
+async function initModal () {
+    if (props.item) {
+        mItem.value.id = props.item.id
+        await Promise.all([
+            fetchPages(),
+            fetchMenuItem(),
+        ])
+    } else {
+        fetchPages()
+        content.value = {
+            title: null,
+            url: null,
+            external_url: null,
+            body: null,
+        }
+    }
+
+    ready.value = true
+}
+
+async function validate() {
+    // TODO: Implement new validation in Vue 3
+    return true
+}
+
+async function fetchPages () {
+    try {
+        const payload = {
+            params: {
+                // field: 'id,name',
+                selectOptions: true,
+            },
+        }
+        const { data } = await PageTree.index(payload)
+
+        pages.value = data
+    } catch (error) {
+        console.error(error)
     }
 }
 
-export default {
-    name: 'MenuItemModal',
-    components: {
-        FLinkTypePicker,
-    },
+async function createMenuItem () {
+    try {
+        await validate()
 
-    props: {
-        item: {
-            type: [null, Object],
-            default: null,
-        },
-    },
-
-    emits: ['updated'],
-
-    data () {
-        return {
-            show: true,
-            pages: [],
-            content: {},
-
-            ready: false,
-            placeholder: null,
-            useCustomTitle: false,
-            mItem: {
-                id: 0,
-                type: 'internal',
-                content: {
-                    title: '',
-                },
+        const payload = {
+            item: mItem.value,
+            has_custom_title: useCustomTitle.value,
+            content: {
+                ...content.value,
+                title: content.value.title ?? placeholder.value,
             },
-
-            menuLinkOptions: [
-                {
-                    label: 'Intern',
-                    value: 'internal',
-                    description: 'Välj en sida att länka till',
-                },
-                {
-                    label: 'Extern',
-                    value: 'external',
-                    description: 'Ange en relativ URL eller en extern webbadress',
-                },
-                {
-                    label: 'Fil',
-                    value: 'file',
-                    description: 'Välj en fil som besökare kan ladda ner',
-                },
-            ],
         }
-    },
 
-    computed: {
-        isCreating() {
-            return !this.item
-        },
-    },
+        await MenuItem.store(route.params.id, payload)
+        emit('updated')
+        toast.success({
+            title: 'Menypunkten har skapats!',
+        })
+        vfm.close('menu-item-modal')
+        show.value = false
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-    methods: {
-        async initModal () {
-            if (this.item) {
-                this.mItem.id = this.item.id
-                await Promise.all([
-                    this.fetchPages(),
-                    this.fetchMenuItem(),
-                ])
-            } else {
-                this.fetchPages()
-                this.content = {
-                    title: null,
-                    url: null,
-                    external_url: null,
-                    body: null,
-                }
-            }
+async function updateMenuItem () {
+    try {
+        await validate()
+    } catch (error) {
+        toast.warning({
+            title: 'Kontrollera uppgifterna',
+            message: 'Fyll i alla obligatoriska fält korrekt.',
+        })
 
-            this.ready = true
-        },
+        return
+    }
 
-        async validate() {
-            // TODO: Implement new validation in Vue 3
-            return true
-        },
+    try {
+        const payload = {
+            item: mItem.value,
+            has_custom_title: useCustomTitle.value,
+            content: {
+                ...content.value,
+                title: content.value.title ?? placeholder.value,
+            },
+        }
 
-        async fetchPages () {
-            try {
-                const payload = {
-                    params: {
-                        // field: 'id,name',
-                        selectOptions: true,
-                    },
-                }
-                const { data } = await PageTree.index(payload)
+        await MenuItem.update(mItem.value.id, payload)
+        emit('updated')
+        toast.success({ title: 'Menypunkten har uppdaterats!' })
+        vfm.close('menu-item-modal')
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-                this.pages = data
-            } catch (error) {
-                console.error(error)
-            }
-        },
+async function fetchMenuItem () {
+    try {
+        const payload = {
+            params: {
+                include: 'content',
+            },
+        }
+        const { data } = await MenuItem.show(mItem.value.id, payload)
 
-        async createMenuItem () {
-            try {
-                await this.validate()
+        mItem.value = data
+        useCustomTitle.value = Boolean(data.has_custom_title)
 
-                const payload = {
-                    item: this.mItem,
-                    has_custom_title: this.useCustomTitle,
-                    content: {
-                        ...this.content,
-                        title: this.content.title ?? this.placeholder,
-                    },
-                }
+        if(!Array.isArray(data.content.data)) {
+            content.value = data.content.data
+        }
 
-                await MenuItem.store(this.$route.params.id, payload)
-                this.$emit('updated')
-                toast.success({
-                    title: 'Menypunkten har skapats!',
-                })
-                this.$vfm.close('menu-item-modal')
-                this.show = false
-            } catch (error) {
-                console.error(error)
-            }
-        },
+        if (mItem.value.type === 'internal' && !useCustomTitle.value) {
+            content.value.title = null
+            placeholder.value = data.title
+        } else if (!content.value.title) {
+            placeholder.value = data.title || pages.value.find(page => page.id === mItem.value.page_id)?.name || ''
+        }
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-        async updateMenuItem () {
-            try {
-                await this.validate()
-            } catch (error) {
-                toast.warning({
-                    title: 'Kontrollera uppgifterna',
-                    message: 'Fyll i alla obligatoriska fält korrekt.',
-                })
+function resetModal () {
+    ready.value = false
+    useCustomTitle.value = false
+    placeholder.value = null
+    mItem.value = defaultCreationObject()
+    content.value = {}
+}
 
-                return
-            }
+function onPageChange(pageId) {
+    const pageTitle = pages.value.find(page => page.id === pageId)?.page_title ?? ''
 
-            try {
-                const payload = {
-                    item: this.mItem,
-                    has_custom_title: this.useCustomTitle,
-                    content: {
-                        ...this.content,
-                        title: this.content.title ?? this.placeholder,
-                    },
-                }
-
-                await MenuItem.update(this.mItem.id, payload)
-                this.$emit('updated')
-                toast.success({
-                    title: 'Menypunkten har uppdaterats!',
-                })
-                this.$vfm.close('menu-item-modal')
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async fetchMenuItem () {
-            try {
-                const payload = {
-                    params: {
-                        include: 'content',
-                    },
-                }
-                const { data } = await MenuItem.show(this.mItem.id, payload)
-
-                this.mItem = {
-                    ...data,
-                }
-                this.useCustomTitle = Boolean(data.has_custom_title)
-
-                if(!Array.isArray(data.content.data)) {
-                    this.content = data.content.data
-                }
-
-                if (this.mItem.type === 'internal' && !this.useCustomTitle) {
-                    this.content.title = null
-                    this.placeholder = data.title
-                } else if (!this.content.title) {
-                    this.placeholder = data.title || this.pages.find(page => page.id === this.mItem.page_id)?.name || ''
-                }
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        resetModal () {
-            this.ready = false
-            this.useCustomTitle = false
-            this.placeholder = null
-            this.mItem = {
-                ...defaultCreationObject(),
-            }
-            this.content = {}
-        },
-
-        onPageChange(pageId) {
-            const pageTitle = this.pages.find(page => page.id === pageId)?.page_title ?? ''
-
-            this.placeholder = pageTitle
-        },
-    },
+    placeholder.value = pageTitle
 }
 </script>
 
