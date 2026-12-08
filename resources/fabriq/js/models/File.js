@@ -48,8 +48,7 @@ export default {
         return data
     },
 
-    async relatedIndex (id, model, payload = {
-    }) {
+    async relatedIndex (id, model, payload = {}) {
         const { data } = await axios.get('/api/admin/' + model + '/' + id + '/images', payload)
 
         return data

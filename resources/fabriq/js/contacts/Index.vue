@@ -183,8 +183,7 @@ export default {
     data () {
         return {
             contacts: [],
-            pagination: {
-            },
+            pagination: {},
 
             searchQuery: '',
             showCreate: false,

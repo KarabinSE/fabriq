@@ -153,8 +153,7 @@ export default {
 
         parent: {
             type: Object,
-            default: () => ({
-            }),
+            default: () => ({}),
         },
 
         labels: {
@@ -189,8 +188,7 @@ export default {
 
         itemContent: {
             type: Object,
-            default: () => ({
-            }),
+            default: () => ({}),
         },
 
         dragOptions: {

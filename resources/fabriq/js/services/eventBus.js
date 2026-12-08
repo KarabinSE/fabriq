@@ -31,8 +31,7 @@ export function useEventBus() {
 
     }
 
-    return inject('eventBus', {
-    })
+    return inject('eventBus', {})
 }
 
 

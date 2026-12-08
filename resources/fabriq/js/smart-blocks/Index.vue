@@ -107,8 +107,7 @@ export default {
         return {
             email: '',
             blocks: [],
-            pagination: {
-            },
+            pagination: {},
 
             newSmartBlock: {
                 name: '',

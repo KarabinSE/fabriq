@@ -155,8 +155,7 @@ export default {
         options: {
             required: false,
             type: Object,
-            default: () => ({
-            }),
+            default: () => ({}),
         },
 
         paginated: {
@@ -172,8 +171,7 @@ export default {
                 return {
                     count: 0,
                     current_page: 1,
-                    links: {
-                    },
+                    links: {},
 
                     per_page: 0,
                     total: 0,

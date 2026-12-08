@@ -184,8 +184,7 @@ const props = defineProps({
 
 watchEffect(() =>{
     if(model.value === undefined) {
-        emit('update:model-value', props.mode === 'single' ? null : [], {
-        } )
+        emit('update:model-value', props.mode === 'single' ? null : [], {} )
     }
 })
 

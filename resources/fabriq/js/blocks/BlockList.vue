@@ -276,8 +276,7 @@ const { copy } = useClipboard({
     legacy: true,
 })
 
-const blockTypes = ref({
-})
+const blockTypes = ref({})
 const dragging = ref(false)
 
 const dragOptions = computed(() => ({

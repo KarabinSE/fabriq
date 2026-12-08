@@ -4,7 +4,7 @@
         :padding="false"
         no-shadow
     >
-        <div class="flex items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
             <h3 class="text-sm font-semibold text-gray-800">
                 Besök per källa
             </h3>
@@ -82,8 +82,7 @@ export default {
     props: {
         data: {
             type: Object,
-            default: () => ({
-            }),
+            default: () => ({}),
         },
     },
 

@@ -177,11 +177,9 @@ export default {
 
             tags: [],
             contactTags: [],
-            content: {
-            },
+            content: {},
 
-            localizedContent: {
-            },
+            localizedContent: {},
         }
     },
 

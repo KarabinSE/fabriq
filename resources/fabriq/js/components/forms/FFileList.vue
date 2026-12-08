@@ -82,8 +82,7 @@ export default {
         options: {
             required: false,
             type: Object,
-            default: () => ({
-            }),
+            default: () => ({}),
         },
 
         maxItems: {

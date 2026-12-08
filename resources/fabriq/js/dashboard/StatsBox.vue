@@ -15,7 +15,7 @@ export default {
     name: 'StatsBox',
     props: {
         number: {
-            type: Number,
+            type: [Number, String],
             default: 0,
         },
 

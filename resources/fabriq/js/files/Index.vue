@@ -288,8 +288,7 @@ export default {
                 },
             ],
 
-            pagination: {
-            },
+            pagination: {},
 
             queryParams: {
                 number: 15,

@@ -294,8 +294,7 @@ export default {
 
     methods: {
         addCard(item) {
-            let newItem = {
-            }
+            let newItem = {}
 
             if (!item.name) {
                 newItem = {

@@ -199,8 +199,7 @@ export default {
     data () {
         return {
             users: [],
-            pagination: {
-            },
+            pagination: {},
 
             searchQuery: '',
             queryParams: {

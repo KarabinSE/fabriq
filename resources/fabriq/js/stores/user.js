@@ -11,8 +11,7 @@ export const useUserStore = defineStore('user', () => {
         updated_at: '',
         role_list: [],
         image: {
-            data: {
-            },
+            data: {},
         },
         timezone: 'Europe/Stockholm',
     })

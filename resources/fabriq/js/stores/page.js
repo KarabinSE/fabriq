@@ -36,12 +36,10 @@ const defaultPageData = {
     id: 0,
     updated_at: '2020-01-01 10:00:00',
     localizedContent: {
-        sv: {
-        },
+        sv: {},
     },
     template: {
-        data: {
-        },
+        data: {},
     },
 }
 
@@ -55,15 +53,13 @@ export const usePageStore = defineStore('page', () => {
 
     const blocks = computed(() => Object.values(localizedBlocks.value).flat())
     const localizedContent = ref({
-        sv: {
-        },
+        sv: {},
     })
     const localizedBlocks = ref({
         sv: [],
     })
 
-    const groupedFields = computed(() => page.value.template.data?.groupedFields?.data ?? {
-    })
+    const groupedFields = computed(() => page.value.template.data?.groupedFields?.data ?? {})
 
     const activeLocaleBlocks = computed({
         get: () => blocks.value.filter(block => block.locale === config.activeLocale),
@@ -76,8 +72,7 @@ export const usePageStore = defineStore('page', () => {
 
     const filteredGroupedFields = computed( () => {
         if (!groupedFields.value || typeof groupedFields.value !== 'object') {
-            return {
-            }
+            return {}
         }
 
         return Object.fromEntries(

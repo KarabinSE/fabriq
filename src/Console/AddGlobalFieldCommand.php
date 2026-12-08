@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Karabin\Fabriq\Models\GlobalSection;
 
+use function Laravel\Prompts\search;
+
 class AddGlobalFieldCommand extends Command
 {
     protected $signature = 'fabriq:add-global-field
@@ -21,11 +23,11 @@ class AddGlobalFieldCommand extends Command
     public function handle(): int
     {
         $interactive = $this->input->isInteractive();
-        $handle = $this->argument('handle') ?? ($interactive ? $this->ask('Section handle') : null);
+        $handle = $this->argument('handle') ?? ($interactive ? $this->searchHandle() : null);
         $name = $this->argument('name') ?? ($interactive ? $this->ask('Field name') : null);
         $key = $this->argument('key') ?? ($interactive ? $this->ask('Field key') : null);
         $type = $this->argument('type') ?? ($interactive ? $this->choice('Field type', ['text', 'textarea', 'image']) : null);
-        $group = $this->option('group') ?? ($interactive ? $this->ask('Tab name', 'Default') : 'Default');
+        $group = $this->option('group') ?? ($interactive ? $this->suggestGroup($handle) : 'Default');
         $translated = $this->option('translated') ?? ($interactive ? ($this->confirm('Translate this field?') ? '1' : '0') : '0');
         $order = $this->option('order');
 
@@ -87,5 +89,41 @@ class AddGlobalFieldCommand extends Command
 
             return self::SUCCESS;
         });
+    }
+
+    private function searchHandle(): string
+    {
+        $handles = GlobalSection::orderBy('handle')->pluck('handle')->all();
+
+        $options = array_combine($handles, $handles) ?: [];
+
+        return search('Section handle', fn (string $term): array => array_filter(
+            $options,
+            fn (string $handle): bool => $term === '' || str_contains(strtolower($handle), strtolower($term)),
+        ), placeholder: 'Search global sections...');
+    }
+
+    private function suggestGroup(?string $handle): string
+    {
+        $groups = ['Default'];
+        $section = GlobalSection::with('template.fields')->where('handle', $handle)->first();
+
+        if ($section) {
+            $groups = array_values(array_unique(array_merge(
+                $groups,
+                $section->template->fields->pluck('group')->filter()->all(),
+            )));
+        }
+
+        return search('Tab name', function (string $term) use ($groups): array {
+            $options = array_combine($groups, $groups) ?: [];
+            $matches = array_filter($options, fn (string $group): bool => $term === '' || str_contains(strtolower($group), strtolower($term)));
+
+            if ($term !== '' && ! in_array($term, $groups, true)) {
+                $matches[$term] = 'Use new tab: '.$term;
+            }
+
+            return $matches;
+        }, placeholder: 'Search or enter a new tab name...');
     }
 }
