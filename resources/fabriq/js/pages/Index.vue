@@ -28,7 +28,6 @@
                 v-model="newPage.name"
                 label="Namn"
                 rules="required"
-                class="mb-6"
                 name="name"
             />
             <FSelect
