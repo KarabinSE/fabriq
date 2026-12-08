@@ -235,7 +235,7 @@ return [
     ],
 
     'response_cache' => [
-        'enabled' => env('RESPONSE_CACHE_ENABLED', true),
+        'enabled' => env('RESPONSE_CACHE_ENABLED', false),
         'route_keys' => [
             'fabriq_pages' => [
                 'parameter' => 'slug',
