@@ -1,23 +1,39 @@
 <template>
     <div>
-        <UiSectionHeader class="mb-4">
-            Global inställning - {{ section?.name }}
+        <UiSectionHeader>
+            Redigera inställning
+            <template #subtitle>
+                {{ section?.name }}
+            </template>
+            <template #tools>
+                <div class="space-x-4 whitespace-nowrap">
+                    <RouterLink
+                        :to="{name: 'globals.index'}"
+                        class="inline-flex px-6 py-2.5 my-0 leading-none fabriq-btn btn-link"
+                    >
+                        Avbryt
+                    </RouterLink>
+                    <FButton
+                        :click="save"
+                        class="px-6 py-2.5 leading-none fabriq-btn btn-royal"
+                    >
+                        Spara
+                    </FButton>
+                </div>
+            </template>
         </UiSectionHeader>
-
-        <div class="mb-6">
-            <FTabs
-                v-if="Object.keys(locales).length > 0"
-                @change="setLanguage"
-            >
-                <FTab
-                    v-for="(locale, lIndex) in locales"
-                    :key="lIndex"
-                    :value-key="lIndex"
-                    :title="locale.native"
-                    class="py-0!"
-                />
-            </FTabs>
-        </div>
+        <FTabs
+            v-if="Object.keys(locales).length > 0"
+            @change="setLanguage"
+        >
+            <FTab
+                v-for="(locale, code) in locales"
+                :key="code"
+                :value-key="code"
+                :title="locale.native"
+                class="py-0!"
+            />
+        </FTabs>
 
 
         <UiCard class="max-w-3xl">
@@ -89,19 +105,6 @@
                             @update:model-value="value => setFieldValue(field, value)"
                         />
                     </div>
-                </div>
-                <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-5">
-                    <p class="text-sm text-gray-500">
-                        Sparar innehållet för {{ locales[config.activeLocale]?.native ?? 'valt språk' }}.
-                    </p>
-                    <button
-                        type="button"
-                        class="fabriq-btn btn-royal inline-flex items-center px-6 py-2.5"
-                        :disabled="saving || !config.activeLocale"
-                        @click="save"
-                    >
-                        {{ saving ? 'Sparar...' : 'Spara' }}
-                    </button>
                 </div>
             </template>
         </UiCard>
