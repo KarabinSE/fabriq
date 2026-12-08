@@ -17,6 +17,11 @@ class CacheWebhookBatcher
 
     private bool $flushing = false;
 
+    public function enabled(): bool
+    {
+        return (bool) config('fabriq.webhooks.enabled') || (bool) config('fabriq.response_cache.enabled');
+    }
+
     /**
      * @template T
      *
@@ -68,7 +73,7 @@ class CacheWebhookBatcher
             $this->tags = [];
 
             if ($keys !== [] || $tags !== []) {
-                app(BustCacheWithWebhook::class)->handle($keys, $tags, rateLimit: false);
+                $this->dispatch($keys, $tags, rateLimit: false);
             }
         }
     }
@@ -82,6 +87,12 @@ class CacheWebhookBatcher
             return;
         }
 
+        $this->dispatch($keys, $tags, $rateLimit);
+    }
+
+    private function dispatch(array $keys, array $tags, bool $rateLimit): void
+    {
+        app(ResponseCacheInvalidator::class)->invalidate($keys, $tags);
         app(BustCacheWithWebhook::class)->handle($keys, $tags, $rateLimit);
     }
 }

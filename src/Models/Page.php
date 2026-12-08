@@ -25,6 +25,7 @@ use Karabin\Fabriq\Database\Factories\PageFactory;
 use Karabin\Fabriq\Fabriq;
 use Karabin\Fabriq\Services\BlockReferenceInvalidator;
 use Karabin\Fabriq\Services\CacheBuster;
+use Karabin\Fabriq\Services\CacheWebhookBatcher;
 use Karabin\Fabriq\Traits\Commentable;
 use Karabin\Fabriq\Traits\HasContent;
 use Spatie\MediaLibrary\HasMedia;
@@ -69,7 +70,7 @@ class Page extends Model implements HasMedia
     protected static function booted()
     {
         static::deleting(function ($page) {
-            if (config('fabriq.webhooks.enabled')) {
+            if (app(CacheWebhookBatcher::class)->enabled()) {
                 $page->deletedCacheKeys = app(CacheBuster::class)->getCacheKeys($page)->all();
             }
             MenuItem::where('page_id', $page->id)->get()->each(function ($item) {

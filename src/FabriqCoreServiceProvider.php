@@ -36,6 +36,7 @@ use Revolution\Google\SearchConsole\Providers\SearchConsoleServiceProvider;
 use Spatie\MediaLibrary\MediaLibraryServiceProvider;
 use Spatie\Permission\PermissionServiceProvider;
 use Spatie\QueryBuilder\QueryBuilderServiceProvider;
+use Spatie\ResponseCache\ResponseCacheServiceProvider;
 
 class FabriqCoreServiceProvider extends ServiceProvider
 {
@@ -123,6 +124,7 @@ class FabriqCoreServiceProvider extends ServiceProvider
         $this->app->register(ReferenceEventServiceProvider::class);
         $this->app->register(PermissionServiceProvider::class);
         $this->app->register(MediaLibraryServiceProvider::class);
+        $this->app->register(ResponseCacheServiceProvider::class);
         $this->app->register(QueryBuilderServiceProvider::class);
         $this->app->register(MacroServiceProvider::class);
         $this->app->register(RouteServiceProvider::class);
@@ -137,6 +139,16 @@ class FabriqCoreServiceProvider extends ServiceProvider
                 $this->app->get('config')->get('fabriq.media-library')
             ),
         );
+
+        if ($this->app->get('config')->get('fabriq.response_cache.enabled')) {
+            $this->app->get('config')->set(
+                'responsecache',
+                array_merge(
+                    $this->app->get('config')->get('responsecache', []),
+                    $this->app->get('config')->get('fabriq.responsecache', []),
+                ),
+            );
+        }
 
         $this->app->get('config')->set(
             'services',

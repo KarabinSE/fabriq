@@ -2,9 +2,9 @@
 
 namespace Karabin\Fabriq\Repositories\Decorators;
 
-use Karabin\Fabriq\Repositories\Interfaces\PageRepositoryInterface;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Facades\Log;
+use Karabin\Fabriq\Repositories\Interfaces\PageRepositoryInterface;
 
 class CachingPageRepository implements PageRepositoryInterface
 {
@@ -35,6 +35,10 @@ class CachingPageRepository implements PageRepositoryInterface
      */
     public function findBySlug(string $slug)
     {
+        if (config('fabriq.response_cache.enabled')) {
+            return $this->repository->findBySlug($slug);
+        }
+
         $page = $this->cache->tags(['fabriq_pages'])
             ->rememberForever('fabriq_page_'.$slug, function () use ($slug) {
                 Log::info('Caching page', ['cache_key' => 'fabriq_page_'.$slug, 'fabriq_page']);
@@ -52,6 +56,10 @@ class CachingPageRepository implements PageRepositoryInterface
      */
     public function findPreviewBySlug(string $slug)
     {
+        if (config('fabriq.response_cache.enabled')) {
+            return $this->repository->findPreviewBySlug($slug);
+        }
+
         $locale = 'sv';
         $page = $this->cache->tags(['fabriq_page_'.$slug, 'fabriq_page'])
             ->rememberForever($locale, function () use ($slug) {
@@ -70,6 +78,10 @@ class CachingPageRepository implements PageRepositoryInterface
      */
     public function findByIds(array $ids)
     {
+        if (config('fabriq.response_cache.enabled')) {
+            return $this->repository->findByIds($ids);
+        }
+
         $pages = $this->cache->tags(['fabriq_page'])
             ->rememberForever(base64_encode(implode('-', $ids)), function () use ($ids) {
                 return $this->repository->findByIds($ids);
