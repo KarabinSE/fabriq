@@ -6,22 +6,22 @@
         >
             <StatsBox
                 :delay="0"
-                :number="pageCount"
+                :number="counts.page ?? '-'"
                 title="Antal sidor"
             />
             <StatsBox
                 :delay="0"
-                :number="articleCount"
+                :number="counts.article ?? '-'"
                 title="Antal nyheter"
             />
             <StatsBox
                 :delay="0"
-                :number="imageCount"
+                :number="counts.image ?? '-'"
                 title="Antal bilder"
             />
             <StatsBox
                 :delay="0"
-                :number="fileCount"
+                :number="counts.file ?? '-'"
                 title="Antal filer"
             />
         </div>
@@ -70,6 +70,46 @@
                 :data="chartData"
             />
         </template>
+        <template v-else-if="analyticsLoading && config.web_analytics">
+            <UiCard
+                class="rounded-xl"
+                no-shadow
+            >
+                <div class="mb-6 flex gap-4">
+                    <Skeleton class="h-4 w-48" />
+                    <Skeleton class="h-4 w-48" />
+                </div>
+                <div class="flex h-64 items-end gap-3 px-2">
+                    <Skeleton
+                        v-for="height in ['35%', '55%', '42%', '72%', '50%', '85%', '62%', '95%', '68%', '78%', '48%', '88%']"
+                        :key="height"
+                        class="flex-1 rounded-t"
+                        :style="{ height }"
+                    />
+                </div>
+            </UiCard>
+            <UiCard
+                class="overflow-hidden rounded-xl"
+                :padding="false"
+                no-shadow
+            >
+                <div class="grid grid-cols-1 gap-px bg-gray-200 md:grid-cols-2 lg:grid-cols-3">
+                    <div
+                        v-for="section in 6"
+                        :key="section"
+                        class="space-y-4 bg-white px-6 py-5"
+                    >
+                        <Skeleton class="mb-5 h-4 w-28" />
+                        <Skeleton
+                            v-for="row in 4"
+                            :key="row"
+                            class="h-3 w-full"
+                        />
+                    </div>
+                </div>
+            </UiCard>
+        </template>
+
         <UiCard
             v-if="config.search_console_analytics"
             class="rounded-xl"
@@ -81,9 +121,22 @@
             </h3>
             <div
                 v-if="searchConsoleLoading"
-                class="flex justify-center border-t border-gray-200 py-8"
+                class="border-t border-gray-200"
             >
-                <SpinIcon class="w-6 h-6 animate-spin text-royal-500" />
+                <div class="grid grid-cols-[minmax(0,1fr)_5rem_7rem] gap-4 border-b border-gray-200 px-6 py-3">
+                    <Skeleton class="h-3 w-36" />
+                    <Skeleton class="ml-auto h-3 w-10" />
+                    <Skeleton class="ml-auto h-3 w-20" />
+                </div>
+                <div
+                    v-for="row in 5"
+                    :key="row"
+                    class="grid grid-cols-[minmax(0,1fr)_5rem_7rem] items-center gap-4 border-b border-gray-100 px-6 py-4 last:border-b-0"
+                >
+                    <Skeleton class="h-3 w-3/4" />
+                    <Skeleton class="ml-auto h-3 w-8" />
+                    <Skeleton class="ml-auto h-3 w-14" />
+                </div>
             </div>
             <FTable
                 v-else
@@ -96,7 +149,7 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import StatsBox from '@fabriq/dashboard/StatsBox.vue'
 import Article from '@fabriq/models/Article.js'
 import File from '@fabriq/models/File.js'
@@ -105,170 +158,138 @@ import Page from '@fabriq/models/Page.js'
 import LineChart from './analytics/LineChart.vue'
 import axios from 'axios'
 import AnalyticsStats from './analytics/AnalyticsStats.vue'
+import Skeleton from './components/ui/Skeleton.vue'
 import { useConfigStore } from './stores'
 import { route } from '@/generated/helpers/route'
+import { ref, watch } from 'vue'
+import { computed } from 'vue'
+import { computedAsync } from '@vueuse/core'
+import SpinIcon from '@fabriq/icons/SpinIcon.vue'
 
-export default {
+defineOptions({
     name: 'HomeIndex',
-    components: {
-        StatsBox,
-        LineChart,
-        AnalyticsStats,
+})
+
+const configStore = useConfigStore()
+
+const chartData = ref(null)
+const analyticsPeriod = ref('7d')
+const analyticsPeriods = ref([
+    {
+        label: 'Senaste 7 dagarna',
+        value: '7d',
     },
-
-    setup () {
-        const configStore = useConfigStore()
-
-        return {
-            configStore,
-        }
+    {
+        label: 'Senaste 30 dagarna',
+        value: '30d',
     },
-
-    data () {
-        return {
-            pageCount: 0,
-            articleCount: 0,
-            imageCount: 0,
-            fileCount: 0,
-            chartData: null,
-            analyticsPeriod: '7d',
-            analyticsPeriods: [
-                {
-                    label: 'Senaste 7 dagarna',
-                    value: '7d',
-                },
-                {
-                    label: 'Senaste 30 dagarna',
-                    value: '30d',
-                },
-                {
-                    label: 'Senaste 90 dagarna',
-                    value: '3m',
-                },
-            ],
-
-            analyticsLoading: false,
-            searchConsoleData: null,
-            searchConsoleLoading: true,
-            searchConsoleColumns: [
-                {
-                    key: 'query',
-                    title: 'Vanligaste frågorna',
-                },
-                {
-                    key: 'clicks',
-                    title: 'Klick',
-                    thClasses: 'text-right',
-                    tdClasses: 'text-right',
-                },
-                {
-                    key: 'impressions',
-                    title: 'Exponeringar',
-                    thClasses: 'text-right',
-                    tdClasses: 'text-right',
-                },
-            ],
-        }
+    {
+        label: 'Senaste 90 dagarna',
+        value: '3m',
     },
+])
 
-    computed: {
-        config() {
-            return this.configStore.config
-        },
-
-        searchTermsRows () {
-            return (this.searchConsoleData?.rows ?? []).map(row => ({
-                query: row.keys?.[0] ?? '',
-                clicks: row.clicks,
-                impressions: row.impressions,
-            }))
-        },
+const analyticsLoading = ref(false)
+const searchConsoleData = ref(null)
+const searchConsoleLoading = ref(true)
+const searchConsoleColumns = ref([
+    {
+        key: 'query',
+        title: 'Vanligaste frågorna',
     },
-
-    watch: {
-        'config.loaded' (loaded) {
-            if (loaded) {
-                if (this.config.search_console_analytics) {
-                    this.fetchSearchConsole()
-                }
-
-                if (this.config.web_analytics) {
-                    this.fetchAnalytics()
-                }
-            }
-        },
+    {
+        key: 'clicks',
+        title: 'Klick',
+        thClasses: 'text-right',
+        tdClasses: 'text-right',
     },
-
-    activated () {
-        this.fetchPageCount()
-        this.fetchArticleCount()
-        this.fetchFileCount()
-        this.fetchImageCount()
+    {
+        key: 'impressions',
+        title: 'Exponeringar',
+        thClasses: 'text-right',
+        tdClasses: 'text-right',
     },
+])
+
+const config = computed(() => {
+    return configStore.config
+})
+
+const searchTermsRows = computed(() =>  {
+    return (searchConsoleData.value?.rows ?? []).map(row => ({
+        query: row.keys?.[0] ?? '',
+        clicks: row.clicks,
+        impressions: row.impressions,
+    }))
+})
+
+watch(() => config.value.loaded, (loaded) => {
+    if (!loaded) {
+        return
+    }
+
+    if (config.value.search_console_analytics) {
+        fetchSearchConsole()
+    }
+
+    if (config.value.web_analytics) {
+        fetchAnalytics()
+    }
+
+}, { immediate: true })
+
+const counts = computedAsync(async() => {
+    const [ page, article, image, file ] = await Promise.all([
+        Page.count(),
+        Article.count(),
+        Image.count(),
+        File.count(),
+    ])
+
+    return {
+        page: page.data.count,
+        article: article.data.count,
+        image: image.data.count,
+        file: file.data.count,
+    }
+}, {})
+
+function changeAnalyticsPeriod (period) {
+    analyticsPeriod.value = period
+    fetchAnalytics()
+    fetchSearchConsole()
+}
+
+async function fetchAnalytics () {
+    analyticsLoading.value = true
+
+    try {
+        const { data } = await axios.get(route('analytics.web-analytics'), {
+            params: {
+                period: analyticsPeriod.value,
+            },
+        })
+
+        chartData.value = data
+    } finally {
+        analyticsLoading.value = false
+    }
+}
+
+async function fetchSearchConsole () {
+    searchConsoleLoading.value = true
 
 
-    methods: {
-        async fetchPageCount () {
-            const { data } = await Page.count()
+    try {
+        const { data } = await axios.get(route('analytics.search-console'), {
+            params: {
+                period: analyticsPeriod.value,
+            },
+        })
 
-            this.pageCount = data.count
-        },
-
-        async fetchArticleCount () {
-            const { data } = await Article.count()
-
-            this.articleCount = data.count
-        },
-
-        async fetchImageCount () {
-            const { data } = await Image.count()
-
-            this.imageCount = data.count
-        },
-
-        async fetchFileCount () {
-            const { data } = await File.count()
-
-            this.fileCount = data.count
-        },
-
-        async changeAnalyticsPeriod (period) {
-            this.analyticsPeriod = period
-            await this.fetchAnalytics()
-            await this.fetchSearchConsole()
-        },
-
-        async fetchAnalytics () {
-            this.analyticsLoading = true
-
-            try {
-                const { data } = await axios.get(route('analytics.web-analytics'), {
-                    params: {
-                        period: this.analyticsPeriod,
-                    },
-                })
-
-                this.chartData = data
-            } finally {
-                this.analyticsLoading = false
-            }
-        },
-
-        async fetchSearchConsole () {
-            this.searchConsoleLoading = true
-
-            try {
-                const { data } = await axios.get(route('analytics.search-console'), {
-                    params: {
-                        period: this.analyticsPeriod,
-                    },
-                })
-
-                this.searchConsoleData = data
-            } finally {
-                this.searchConsoleLoading = false
-            }
-        },
-    },
+        searchConsoleData.value = data
+    } finally {
+        searchConsoleLoading.value = false
+    }
 }
 </script>
