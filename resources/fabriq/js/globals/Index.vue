@@ -45,7 +45,7 @@
                     class="px-2 my-1 group"
                 >
                     <RouterLink
-                        class="border border-gray-200 flex rounded-lg items-center justify-between px-5 py-3 text-sm font-medium text-gray-800 transition-colors hover:bg-gray-50 hover:text-royal-700 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-royal-600"
+                        class="flex items-center w-full justify-between  text-sm border border-gray-300 rounded group py-2 px-4 mb-2 group-hover:bg-gray-50"
                         :to="{ name: 'globals.edit', params: { handle: section.handle } }"
                     >
                         {{ section.name }}
