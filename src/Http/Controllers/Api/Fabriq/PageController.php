@@ -127,6 +127,9 @@ class PageController extends Controller
         $page->name = $request->name;
         $page->template_id = $request->template_id;
         $page->parent_id = $pageRoot->id;
+        $page->sortindex = ((int) Fabriq::getModelClass('page')
+            ->where('parent_id', $pageRoot->id)
+            ->max('sortindex')) + 10;
         $page->updated_by = $request->user()->id;
         $page->save();
 

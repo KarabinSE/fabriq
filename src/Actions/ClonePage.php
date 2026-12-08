@@ -14,6 +14,9 @@ class ClonePage
         $page->name = ($pageName) ? $pageName : 'Kopia av '.$sourcePage->name;
         $page->template_id = $sourcePage->template_id;
         $page->parent_id = $root->id;
+        $page->sortindex = ((int) $page::query()
+            ->where('parent_id', $root->id)
+            ->max('sortindex')) + 10;
         $page->locked = $sourcePage->locked;
         $page->updated_by = auth()->user()->id ?? null;
         $page->save();

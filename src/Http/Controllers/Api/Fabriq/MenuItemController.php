@@ -97,6 +97,9 @@ class MenuItemController extends Controller
             ->create([
                 'page_id' => $request->input('item.page_id'),
                 'parent_id' => $menuItemRoot->id,
+                'sortindex' => ((int) Fabriq::getModelClass('menuItem')
+                    ->where('parent_id', $menuItemRoot->id)
+                    ->max('sortindex')) + 10,
                 'menu_id' => $menuId,
                 'locale' => $menuItemRoot->locale,
                 'type' => $request->input('item.type'),
