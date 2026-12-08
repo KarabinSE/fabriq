@@ -5,9 +5,9 @@ description: Invalidate consumer caches when referenced Fabriq or application re
 
 # Reference indexing and cache invalidation
 
-Fabriq indexes references in block content and translated content definitions. When a referenced resource changes, Fabriq sends a cache-expiration webhook containing the affected owners' cache keys. The consuming application is responsible for caching and for handling the webhook; Fabriq does not add a page cache.
+Fabriq indexes references in block content and translated content definitions. When a referenced resource changes, Fabriq can send a cache-expiration webhook, invalidate an opt-in Laravel response cache, or do both.
 
-Images, files, videos, internal page buttons and smart blocks are supported out of the box. Block children and translations are indexed too. Configure `FABRIQ_WEBHOOK_ENABLED`, `FABRIQ_WEBHOOK_ENDPOINT` and a secret in `FABRIQ_WEBHOOK_SECRET`, and configure webhook delivery and retries for your application.
+Images, files, videos, internal page buttons and smart blocks are supported out of the box. Block children and translations are indexed too. For webhooks, configure `FABRIQ_WEBHOOK_ENABLED`, `FABRIQ_WEBHOOK_ENDPOINT` and a secret in `FABRIQ_WEBHOOK_SECRET`, and configure webhook delivery and retries for your application.
 
 After migrating, build the indexes:
 
@@ -16,6 +16,63 @@ php artisan fabriq:rebuild-block-references
 ```
 
 Deploy the index-writing code and reference registrations to **all writers** first, restart long-running workers, and pause block and content writes during the rebuild. Run only one rebuild at a time. Repeat it after imports, changing registered field mappings or template field types, or repairing an index.
+
+## Laravel response cache
+
+Fabriq requires PHP 8.4 and Laravel 12 or 13. Set `FABRIQ_RESPONSE_CACHE_ENABLED=true` to enable response invalidation. Fabriq merges its `fabriq.responsecache` defaults into Spatie's `responsecache` configuration, including its locale-aware hasher. Other Spatie settings remain available in `config/responsecache.php`; publish that file with `php artisan vendor:publish --tag="responsecache-config"` if you need to change them. Fabriq's defaults take precedence over matching Spatie settings and can be overridden in `fabriq.responsecache`.
+
+Set `RESPONSE_CACHE_DRIVER` to a shared, tag-capable store such as Redis. Every writer and response-serving Laravel instance must use the same store and prefix. Leave `responsecache.cache.tag` empty. File and database cache stores do not support tags. Never use the in-memory array store across processes.
+
+Opt individual public routes in explicitly:
+
+```php
+use Carbon\CarbonInterval;
+use Spatie\ResponseCache\Middlewares\CacheResponse;
+use Spatie\ResponseCache\Middlewares\FlexibleCacheResponse;
+
+Route::middleware('locale')->group(function () {
+    Route::get('pages/{slug}', [PageController::class, 'show'])
+        ->middleware(CacheResponse::for(
+            lifetime: CarbonInterval::hour(),
+            tags: 'fabriq_pages',
+        ));
+
+    Route::get('news', [NewsController::class, 'index'])
+        ->middleware(FlexibleCacheResponse::for(
+            lifetime: CarbonInterval::minutes(10),
+            grace: CarbonInterval::minute(),
+            tags: 'fabriq_articles',
+        ));
+
+    // Menus
+    Route::get('menus/{slug}', [MenuController::class, 'show'])->name('menus.show')
+        ->middleware(CacheResponse::for(
+            lifetime: CarbonInterval::days(7),
+            tags: 'fabriq_menu',
+        ));
+});
+```
+
+For route-level Spatie middleware and cache attributes, the Fabriq hasher snapshots invalidation tokens before the controller runs. A route tagged `fabriq_pages` depends on the shared `fabriq_pages` key and on `fabriq_pages_slug_<slug>` derived from its `{slug}` parameter. Saving one page therefore invalidates its slug and any indexed referring pages, without invalidating unrelated page responses. An explicitly emitted shared `fabriq_pages` key still invalidates all page responses. Slug keys apply to all locale and query variants.
+
+Tags other than `fabriq_pages` correspond to exact emitted keys. Declare every shared dependency a response includes; for example, a page containing the main menu can use `['fabriq_pages', 'fabriq_menu', 'fabriq_menu_main']`. The generic menu key and the menu-specific key are both needed because different menu and page changes emit different keys. A page containing the footer global section can additionally use `fabriq_globals_handle_footer`. A change to a declared shared dependency invalidates every response that uses it. Page lists need an explicitly emitted and declared shared key; individual page edits do not automatically emit `fabriq_pages`.
+
+The default page mapping is visible in the Fabriq config under `response_cache.route_keys`. Customize or add mappings there; the default also applies if the setting is omitted. For example, use the following when a page route uses `{pageSlug}` instead of `{slug}`, or to add a menu-detail route tagged `menu_by_slug`:
+
+```php
+'route_keys' => [
+    'fabriq_pages' => ['parameter' => 'slug', 'prefix' => 'fabriq_pages_slug_'],
+    'fabriq_menu' => ['parameter' => 'slug', 'prefix' => 'fabriq_menu_slug_', 'shared' => 'fabriq_menu'],
+],
+```
+
+Mappings use the original route parameter before model binding. A missing or empty parameter is an error; don't use the page-detail tag on a route without its configured parameter. The optional `shared` key adds another dependency. Use distinct route tags with their own mappings when different routes use different parameter names.
+
+The tokens prevent an in-flight response or flexible refresh from restoring an invalidated response. Fabriq advances the exact emitted keys rather than flushing Spatie's static route tags. Old responses remain in the cache until their lifetime expires; token metadata is retained indefinitely. Use finite lifetimes, including the flexible grace period. Direct Spatie cache-clearing commands do not advance these tokens and therefore do not provide the same in-flight protection. Spatie's URL-based `forget` cannot reconstruct the captured tokens.
+
+The hasher retains Spatie's host, normalized URL, method and user suffix, and adds the resolved locale and dependency tokens. It does not automatically vary by other headers, cookies, tenant, scheme or port. Run locale and authentication middleware first, and only cache routes whose responses are safe for the resulting key. Do not cache previews or admin routes. Untagged routes and global middleware without route-level configuration do not get token-based invalidation. Replacing the Fabriq hasher also removes its locale separation and token protection unless the replacement implements them.
+
+Response invalidation is deferred until the default database connection commits; rolled-back changes are not invalidated. Writes on other connections require their own after-commit coordination. When response caching is enabled, Fabriq bypasses its page and menu repository caches to avoid serving older underlying data. Existing webhooks remain independently controlled by `FABRIQ_WEBHOOK_ENABLED`. Response caching does not invalidate a separate frontend cache, browser cache or CDN.
 
 ## Register an application resource
 
@@ -94,7 +151,7 @@ For relationship moves or bulk changes, explicitly notify both the old and new a
 
 ## Batching writes
 
-Routes registered with `Fabriq::routes()` batch notifications automatically. Webhooks are dispatched after the route has finished its writes and before the middleware returns the response. A page editor save uses separate content and block requests, so it can still dispatch one webhook per request.
+Routes registered with `Fabriq::routes()` batch notifications automatically. Webhooks are dispatched after the route has finished its writes and before the middleware returns the response. Response-cache invalidations sent through the batch are combined; direct page metadata and draft-content invalidations are not. Response-cache invalidation waits for an active default-connection transaction to commit. A page editor save uses separate content and block requests, so it can still dispatch one webhook per request.
 
 For custom routes, add `Karabin\Fabriq\Http\Middleware\BatchCacheWebhooks` to the route or route group. For a job, command or other multi-write operation, use the same scoped batcher:
 
@@ -107,7 +164,7 @@ app(CacheWebhookBatcher::class)->defer(function () use ($product, $category) {
 });
 ```
 
-Batches nest, combine duplicate keys and tags, and resolve referenced owners after the writes. Outside a batch, model events dispatch immediately. A batch that fails still flushes completed changes and propagates the error; it is not a database transaction. Fabriq does not wait for a transaction started by the application, so choose the batch boundary accordingly.
+Batches nest, combine duplicate keys and tags, and resolve referenced owners after the writes. Outside a batch, model events dispatch immediately. A batch that fails still flushes completed changes and propagates the error; it is not a database transaction. Webhook delivery does not wait for an application transaction, so choose its batch boundary accordingly.
 
 ## Limitations
 

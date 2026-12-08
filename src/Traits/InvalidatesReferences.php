@@ -30,7 +30,7 @@ trait InvalidatesReferences
     protected static function bootInvalidatesReferences(): void
     {
         static::updating(function ($model) {
-            if (config('fabriq.webhooks.enabled')) {
+            if (app(CacheWebhookBatcher::class)->enabled()) {
                 $original = clone $model;
                 $original->setRawAttributes($model->getRawOriginal(), true);
                 $model->previousReferenceCacheKeys = app(CacheBuster::class)->getCacheKeys($original)->all();
@@ -40,7 +40,7 @@ trait InvalidatesReferences
         static::saved(function ($model) {
             app(CacheWebhookBatcher::class)->defer(function () use ($model) {
                 $invalidator = app(BlockReferenceInvalidator::class);
-                if (config('fabriq.webhooks.enabled')) {
+                if (app(CacheWebhookBatcher::class)->enabled()) {
                     $invalidator->keysChanged([
                         ...$model->previousReferenceCacheKeys,
                         ...app(CacheBuster::class)->getCacheKeys($model)->all(),
@@ -52,7 +52,7 @@ trait InvalidatesReferences
         });
 
         static::deleting(function ($model) {
-            if (! config('fabriq.webhooks.enabled')) {
+            if (! app(CacheWebhookBatcher::class)->enabled()) {
                 return;
             }
             $model->previousReferenceCacheKeys = app(CacheBuster::class)->getCacheKeys($model)->all();

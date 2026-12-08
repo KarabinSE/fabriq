@@ -23,6 +23,7 @@ use Karabin\Fabriq\Data\SmartBlockData;
 use Karabin\Fabriq\Data\TagData;
 use Karabin\Fabriq\Data\UserData;
 use Karabin\Fabriq\Data\VideoData;
+use Karabin\Fabriq\Http\Cache\FabriqResponseHasher;
 use Karabin\Fabriq\Jobs\GenerateResponsiveImagesJob;
 use Karabin\Fabriq\Models\Article;
 use Karabin\Fabriq\Models\Block;
@@ -231,6 +232,20 @@ return [
         'enabled' => env('FABRIQ_WEBHOOK_ENABLED', true),
         'secret' => env('FABRIQ_WEBHOOK_SECRET', 'very_secret'),
         'endpoint' => env('FABRIQ_WEBHOOK_ENDPOINT'),
+    ],
+
+    'response_cache' => [
+        'enabled' => env('RESPONSE_CACHE_ENABLED', true),
+        'route_keys' => [
+            'fabriq_pages' => [
+                'parameter' => 'slug',
+                'prefix' => 'fabriq_pages_slug_',
+            ],
+        ],
+    ],
+
+    'responsecache' => [
+        'hasher' => FabriqResponseHasher::class,
     ],
 
     'services' => [

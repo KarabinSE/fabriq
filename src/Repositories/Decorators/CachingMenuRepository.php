@@ -35,6 +35,10 @@ class CachingMenuRepository implements MenuRepositoryInterface
      */
     public function findBySlug(string $slug)
     {
+        if (config('fabriq.response_cache.enabled')) {
+            return $this->repository->findBySlug($slug);
+        }
+
         $locale = app()->getLocale();
         $menu = $this->cache->tags(['fabriq_menu'])
             ->rememberForever('fabriq_menu_'.$slug.'_'.$locale, function () use ($slug, $locale) {

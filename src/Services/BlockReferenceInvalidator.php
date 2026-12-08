@@ -19,7 +19,7 @@ class BlockReferenceInvalidator
         if ($id <= 0) {
             throw new InvalidArgumentException('Reference IDs must be positive integers.');
         }
-        if (! config('fabriq.webhooks.enabled')) {
+        if (! app(CacheWebhookBatcher::class)->enabled()) {
             return;
         }
 
@@ -120,7 +120,7 @@ class BlockReferenceInvalidator
 
     public function pageChanged(int $id, array $additionalKeys = []): void
     {
-        if (! config('fabriq.webhooks.enabled')) {
+        if (! app(CacheWebhookBatcher::class)->enabled()) {
             return;
         }
 
@@ -137,7 +137,7 @@ class BlockReferenceInvalidator
 
     public function ownerBlocksChanged(string $modelType, int $modelId): void
     {
-        if (! config('fabriq.webhooks.enabled')) {
+        if (! app(CacheWebhookBatcher::class)->enabled()) {
             return;
         }
 
@@ -176,7 +176,7 @@ class BlockReferenceInvalidator
 
     public function keysChanged(array $keys): void
     {
-        if (config('fabriq.webhooks.enabled') && $keys !== []) {
+        if (app(CacheWebhookBatcher::class)->enabled() && $keys !== []) {
             $this->invalidatePages([], $keys);
         }
     }

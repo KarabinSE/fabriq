@@ -9,9 +9,11 @@ use Karabin\Fabriq\Events\ContentUpdated;
 use Karabin\Fabriq\Models\I18nDefinition;
 use Karabin\Fabriq\Observers\BlockReferenceMenuItemObserver;
 use Karabin\Fabriq\Services\BlockReferenceInvalidator;
+use Karabin\Fabriq\Services\CacheBuster;
 use Karabin\Fabriq\Services\CacheWebhookBatcher;
 use Karabin\Fabriq\Services\DefinitionReferenceIndex;
 use Karabin\Fabriq\Services\ReferenceRegistry;
+use Karabin\Fabriq\Services\ResponseCacheInvalidator;
 use Karabin\Fabriq\Traits\InvalidatesReferences;
 
 class ReferenceEventServiceProvider extends ServiceProvider
@@ -39,7 +41,13 @@ class ReferenceEventServiceProvider extends ServiceProvider
         });
 
         $pageClass = Fabriq::getFqnModel('page');
-        $pageClass::updated(fn (Model $page) => app(BlockReferenceInvalidator::class)->resourceChanged('page', (int) $page->getKey()));
+        $pageClass::updated(function (Model $page) {
+            $invalidator = app(BlockReferenceInvalidator::class);
+            if (config('fabriq.response_cache.enabled')) {
+                app(ResponseCacheInvalidator::class)->invalidate(app(CacheBuster::class)->getCacheKeys($page)->all());
+            }
+            $invalidator->resourceChanged('page', (int) $page->getKey());
+        });
 
         foreach (['image', 'file', 'video'] as $type) {
             $class = Fabriq::getFqnModel($type);
