@@ -110,7 +110,7 @@ class FabriqCoreServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__.'/../config/fabriq.php', 'fabriq');
+        $this->replaceConfigRecursivelyFrom(__DIR__.'/../config/fabriq.php', 'fabriq');
         $this->mergeConfigFrom(__DIR__.'/../config/fortify.php', 'fortify');
         $this->mergeConfigFrom(__DIR__.'/../config/data.php', 'data');
         $this->mergeConfigFrom(__DIR__.'/../config/google.php', 'google');
