@@ -104,7 +104,7 @@
                     v-model="content.preamble"
                     label="Ingress"
                     name="preamble"
-                    type="textarea"
+                    input-type="textarea"
                     class="col-span-2"
                     placeholder="Skriv en ingress här..."
                 />

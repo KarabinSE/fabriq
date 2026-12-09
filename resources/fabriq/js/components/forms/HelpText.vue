@@ -1,6 +1,6 @@
 <template>
     <p
-        class="mt-2 font-sans text-xs italic text-gray-600"
+        class="mt-1 font-sans text-xs text-gray-500"
     >
         <slot />
     </p>

@@ -355,7 +355,7 @@
                             <div class="p-4">
                                 <FInput
                                     v-model="embedCode"
-                                    type="textarea"
+                                    input-type="textarea"
                                     class="w-64 mb-4 font-mono text-xs"
                                     label="Embed-kod"
                                     name="embed"

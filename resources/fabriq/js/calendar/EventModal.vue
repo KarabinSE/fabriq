@@ -29,7 +29,7 @@
                     name="start_time"
                     mask="##:##"
                     label="Tid"
-                    type="text"
+                    input-type="text"
                 >
                     <template #icon>
                         <ClockIcon class="w-4 h-4" />
@@ -43,7 +43,7 @@
                         v-model="createEvent.end_time"
                         mask="##:##"
                         name="end_time"
-                        type="text"
+                        input-type="text"
                     >
                         <template #icon>
                             <ClockIcon class="w-4 h-4" />
@@ -98,7 +98,7 @@
                                 name="description"
                                 label="Beskrivning "
                                 placeholder="Beskriv händelsen"
-                                textarea
+                                input-type="textarea"
                             />
                             <button
                                 type="submit"

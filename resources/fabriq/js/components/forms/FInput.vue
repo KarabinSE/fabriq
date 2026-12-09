@@ -58,20 +58,22 @@
         </div>
 
         <textarea
-            v-else-if="type === 'textarea'"
+            v-else-if="inputType === 'textarea'"
             ref="textarea"
             v-model="modelValue"
             :disabled
             :name="name"
             :placeholder="placeholder"
             :readonly="readOnly"
-            class="field-sizing-content flex-1 block w-full rounded px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-300 ease-out appearance-none leading-none border focus:outline-none border-gray-300 hover:border-gray-400 focus:!border-gray-800"
-            :rows="rows"
+            :style="{
+                '--f-rows': `${rows}lh`
+            }"
+            class="field-sizing-content min-h-[calc(var(--f-rows)+22px)] flex-1 block w-full rounded px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-300 ease-out appearance-none border focus:outline-none border-gray-300 hover:border-gray-400 focus:!border-gray-800"
             v-bind="$attrs"
         />
 
         <span
-            v-else-if="inputType === 'input'"
+            v-else-if="inputType === 'text'"
             class="relative flex items-center"
         >
             <div
@@ -132,10 +134,6 @@ defineOptions({
 })
 
 const props = defineProps({
-    textarea: {
-        type: Boolean,
-        default: false,
-    },
     disabled: {
         type: Boolean,
         default: false,
@@ -162,7 +160,7 @@ const props = defineProps({
     },
     inputType: {
         type: String,
-        default: 'input',
+        default: 'text',
     },
     options: {
         type: Array,

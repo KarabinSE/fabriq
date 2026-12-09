@@ -33,11 +33,12 @@ import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
 import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
 import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 import UiStatsCard from '@fabriq/components/ui/UiStatsCard.vue'
-import FMediaInput from './forms/FMediaInput.vue'
-import FColorPicker from './forms/FColorPicker.vue'
-import FArrowPicker from './forms/FArrowPicker.vue'
-import FChildren from './forms/FChildren.vue'
+import FMediaInput from '@fabriq/components/forms/FMediaInput.vue'
+import FColorPicker from '@fabriq/components/forms/FColorPicker.vue'
+import FArrowPicker from '@fabriq/components/forms/FArrowPicker.vue'
+import FChildren from '@fabriq/components/forms/FChildren.vue'
 import SlideUpDown from '@fabriq/plugins/SlideUpDown.vue'
+import FDynamicField from '@fabriq/components/forms/FDynamicField.vue'
 
 const commonComponents = [
     UiLogo,
@@ -81,6 +82,7 @@ const commonComponents = [
     FArrowPicker,
     FChildren,
     SlideUpDown,
+    FDynamicField,
 ]
 
 export default {
