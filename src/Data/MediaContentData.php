@@ -11,7 +11,7 @@ class MediaContentData extends Data
     public function __construct(
         public string $type,
         public bool $fullscreen,
-        public Optional|ImageContentData|Collection|null $image,
+        public Optional|Data|Collection|null $image,
         public Optional|VideoContentData|Collection|null $video,
     ) {}
 }
