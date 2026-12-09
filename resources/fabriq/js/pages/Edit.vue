@@ -29,7 +29,6 @@
                             <RouterLink
                                 :to="{name: 'pages.edit', params: {id: page.template.data.source_model_id}}"
                                 class="flex items-center text-sm link"
-                                @click="showBlockTypeModal"
                             >
                                 Redigera mall
                             </RouterLink>
@@ -64,35 +63,38 @@
                             </template>
                             <div
                                 v-if="Object.keys(pageStore.activeLocaleContent).length > 0"
-                                class="grid grid-cols-3 gap-6"
+                                class="grid @xl/card:grid-cols-12 gap-6"
                             >
                                 <FInput
                                     v-model="page.name"
                                     label="Namn"
                                     name="name"
                                     help-text="Internt namn"
+                                    class="@xl/card:col-span-4"
                                 />
+
                                 <FInput
                                     v-model="pageStore.activeLocaleContent.page_title"
                                     name="*.page_title"
                                     label="Sidtitel"
                                     help-text="Visas utåt i menyer"
+                                    class="@xl/card:col-span-4"
                                 />
+
                                 <FInput
                                     v-model="page.template.data.name"
                                     label="Sidtyp"
                                     name="template.data.name"
                                     disabled
+                                    class="@xl/card:col-span-4"
                                 />
-                                <PagePaths
-                                    :paths="paths"
-                                    class="flex col-span-3 space-x-6 lg:col-span-2"
-                                />
+
+                                <PagePaths class="@xl/card:col-span-6" />
                             </div>
                         </UiCard>
 
                         <div
-                            v-for="(fieldGroup, group) in filteredGroupedFields"
+                            v-for="(fieldGroup, group) in pageStore.filteredGroupedFields"
                             :key="'g' + group"
                         >
                             <UiCard
@@ -102,100 +104,101 @@
                                 collapsible
                             >
                                 <template #header>
-                                    <h3 class>
-                                        <span v-if="group === 'meta'">Meta-fält</span>
-                                        <span v-else-if="group === 'main_content'">Sidtypsegenskaper</span>
+                                    <h2>
+                                        <span v-if="group === 'main_content'">Sidtypsegenskaper</span>
                                         <span v-else>{{ group }}</span>
-                                    </h3>
+                                    </h2>
                                 </template>
 
-                                <div class="grid grid-cols-12 gap-x-6">
-                                    <div
+                                <div class="grid @xl/card:grid-cols-12 gap-6">
+                                    <FDynamicField
                                         v-for="(field, fieldIndex) in fieldGroup"
                                         :key="'f' + fieldIndex"
-                                        :class="[field.options ? field.options.classes : 'col-span-12']"
-                                    >
-                                        <FInput
-                                            v-if="field.type == 'text'"
-                                            v-model="pageStore.activeLocaleContent[field.key]"
-                                            :label="field.name"
-                                            :name="field.key"
-                                            class="mb-6"
-                                        />
-                                        <div v-else-if="field.type == 'textarea'">
-                                            <FInput
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                :label="field.name"
-                                                class="mb-6"
-                                                :name="field.key"
-                                                textarea
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="field.type == 'html'"
-                                            class="mb-6"
-                                        >
-                                            <FEditor
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                :label="field.name"
-                                                :name="field.key"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="field.type == 'image'"
-                                            class="mb-6"
-                                        >
-                                            <FImageInput
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                :label="field.name"
-                                                :group="field.options.group"
-                                                :name="field.key"
-                                                :field-key="field.key"
-                                                :model-id="page.id"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="field.type == 'video'"
-                                            class="mb-6"
-                                        >
-                                            <FVideoInput
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                :label="field.name"
-                                                :name="field.key"
-                                                :group="field.options.group"
-                                                :field-key="field.key"
-                                                :model-id="page.id"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="field.type == 'button'"
-                                            class="mb-6"
-                                        >
-                                            <div>
-                                                <FLabel :name="field.key">
-                                                    Knapp
-                                                </FLabel>
-                                            </div>
-                                            <FButtonItem
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                class="col-span-12 lg:col-span-8"
-                                            />
-                                        </div>
-                                        <div
-                                            v-else-if="field.type == 'switch'"
-                                            class="mb-6"
-                                        >
-                                            <FSwitch
-                                                v-model="pageStore.activeLocaleContent[field.key]"
-                                                column-layout
-                                            >
-                                                {{ field.name }}
-                                            </FSwitch>
-                                        </div>
-                                    </div>
+                                        v-model="pageStore.activeLocaleContent[field.key]"
+                                        :class="[
+                                            field.options?.classes ?? '',
+                                            '@max-xl/card:col-span-full!'
+                                        ]"
+                                        :field
+                                        :model-id="page.id"
+                                    />
+                                    <pre>{{ fieldGroup }}</pre>
                                 </div>
                             </UiCard>
                         </div>
+
+                        <UiCard
+                            group="meta"
+                            sync-groups
+                            collapsible
+                        >
+                            <template #header>
+                                <div class="flex items-center gap-3">
+                                    <h3>Meta-fält</h3>
+                                    <CircleExclamationIcon
+                                        v-if="!metaLengthsOptimal"
+                                        v-tooltip="{
+                                            html: true,
+                                            content: metaWarningTooltip
+                                        }"
+                                        class="size-4.5 text-amber-600 mt-0.5"
+                                    />
+                                </div>
+                            </template>
+
+                            <div
+                                v-if="pageStore.metaFields"
+                                class="flex flex-col @xl/card:flex-row gap-6"
+                            >
+                                <div class="flex flex-col gap-6 basis-3/5">
+                                    <div>
+                                        <div class="flex justify-between items-baseline">
+                                            <FLabel>Meta-titel</FLabel>
+                                            <span
+                                                :class="['text-xs', metaTitleLengthColor]"
+                                            >
+                                                {{ pageStore.activeLocaleContent.meta_title?.length ?? 0 }} tecken
+                                            </span>
+                                        </div>
+
+                                        <FInput
+                                            v-model="pageStore.activeLocaleContent.meta_title"
+                                            name="meta_title"
+                                            help-text="Sikta på 50–60 tecken. Kortare titlar kan ge mindre utrymme i sökresultatet, längre titlar kan kapas."
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between items-baseline">
+                                            <FLabel>Meta-beskrivning</FLabel>
+                                            <span
+                                                :class="['text-xs', metaDescriptionLengthColor]"
+                                            >
+                                                {{ pageStore.activeLocaleContent.meta_description?.length ?? 0 }} tecken
+                                            </span>
+                                        </div>
+                                        <FInput
+                                            v-model="pageStore.activeLocaleContent.meta_description"
+                                            name="meta_description"
+                                            help-text="Sikta på 120–160 tecken så att beskrivningen får plats och ger en tydlig sammanfattning i sökresultatet."
+                                            input-type="textarea"
+                                            :rows="4"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="flex-1 @xl/card:min-w-xs">
+                                    <FImageInput
+                                        v-model="pageStore.activeLocaleContent.meta_og_image"
+                                        label="Meta-bild"
+                                        name="meta_og_image"
+                                    />
+                                    <HelpText>
+                                        Välj en bild som representerar sidan när den delas i sociala medier. Inlägg med bild får fler klick.
+                                    </HelpText>
+                                </div>
+                            </div>
+                        </UiCard>
 
                         <BlockList
                             :key="'blocks-' + configStore.activeLocale"
@@ -249,145 +252,147 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import BlockList from '@fabriq/blocks/BlockList.vue'
 import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue'
 import PagePaths from '@fabriq/pages/PagePaths.vue'
-import { usePageStore, useConfigStore, useUiStore } from '@fabriq/stores/index.js'
+import { usePageStore, useConfigStore } from '@fabriq/stores/index.js'
 
 import PagePreview from './PagePreview.vue'
+import CircleExclamationIcon from '@fabriq/icons/CircleExclamationIcon.vue'
 import { usePreviewStore } from '@fabriq/stores/preview.js'
 import { useVfm } from 'vue-final-modal'
 import { toast } from '@fabriq/components/toast/toast.js'
 import { useEventBus } from '@fabriq/services/eventBus'
+import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { computed, nextTick, onActivated, ref } from 'vue'
+import { cn } from '@fabriq/helpers/utils.js'
 
+defineOptions({ name: 'PagesEdit' })
 
-export default {
-    name: 'PagesEdit',
-    components: {
-        PagePaths,
-        RefreshObjectModal,
-        BlockList,
-        PagePreview,
-    },
+onBeforeRouteLeave((from, to, next) =>{
+    previewStore.reset()
+    vfm.close('block-type-modal')
+    eventBus.off('page-updated-echo', askToUpdatePage)
+    next()
+})
 
-    beforeRouteLeave (from, to, next) {
-        this.previewStore.reset()
-        this.vfm.close('block-type-modal')
-        this.eventBus.off('page-updated-echo', this.askToUpdatePage)
-        next()
-    },
+const pageStore = usePageStore()
+const configStore = useConfigStore()
+const route = useRoute()
+const previewStore = usePreviewStore()
+const vfm = useVfm()
+const eventBus = useEventBus()
 
-    setup () {
-        const pageStore = usePageStore()
-        const configStore = useConfigStore()
-        const uiStore = useUiStore()
-        const previewStore = usePreviewStore()
-        const vfm = useVfm()
-        const eventBus = useEventBus()
+const pageId = ref(0)
+const repeaterKeys = ref(['boxes'])
 
-        return {
-            vfm,
-            pageStore,
-            configStore,
-            uiStore,
-            previewStore,
-            eventBus,
+const page = computed(() => pageStore.page)
+const locales = computed(() => configStore.supportedLocales)
+const devMode = computed(() => configStore.devMode)
+const metaTitleLengthColor = computed(() => {
+    const length = pageStore.activeLocaleContent.meta_title?.length ?? 0
+
+    if (length > 60) {
+        return 'text-red-600'
+    }
+
+    if (length >= 50) {
+        return 'text-green-600'
+    }
+
+    return 'text-amber-600'
+})
+const metaDescriptionLengthColor = computed(() => {
+    const length = pageStore.activeLocaleContent.meta_description?.length ?? 0
+
+    if (length > 160) {
+        return 'text-red-600'
+    }
+
+    if (length >= 120) {
+        return 'text-green-600'
+    }
+
+    return 'text-amber-600'
+})
+const metaLengthsOptimal = computed(() => {
+    const titleLength = pageStore.activeLocaleContent.meta_title?.length ?? 0
+    const descriptionLength = pageStore.activeLocaleContent.meta_description?.length ?? 0
+
+    return titleLength >= 50 && titleLength <= 60
+        && descriptionLength >= 120 && descriptionLength <= 160
+        && Boolean(pageStore.activeLocaleContent.meta_og_image)
+})
+const metaWarningTooltip = computed(() => {
+    const warnings = []
+    const titleLength = pageStore.activeLocaleContent.meta_title?.length ?? 0
+    const descriptionLength = pageStore.activeLocaleContent.meta_description?.length ?? 0
+
+    if (titleLength < 50 || titleLength > 60) {
+        warnings.push('Meta-titel bör vara 50–60 tecken')
+    }
+
+    if (descriptionLength < 120 || descriptionLength > 160) {
+        warnings.push('Meta-beskrivning bör vara 120–160 tecken')
+    }
+
+    if (!pageStore.activeLocaleContent.meta_og_image) {
+        warnings.push('Välj en meta-bild')
+    }
+
+    return warnings.join('<br>')
+})
+
+const saveButtonText = computed(() => {
+    if(!page.value.published && pageStore.wasInitiallyPublished) {
+        return 'Spara & avpublicera'
+    }
+
+    if(page.value.published && !pageStore.wasInitiallyPublished) {
+        return 'Spara & publicera'
+    }
+
+    return 'Spara'
+})
+
+onActivated(() => {
+    pageId.value = route.params.id
+    eventBus.on('page-updated-echo', askToUpdatePage)
+    pageStore.resetPage()
+    pageStore.fetchPage(pageId.value)
+    nextTick(() => {
+        if (route.query.openComments) {
+            eventBus.emit('open-comment-section')
         }
-    },
+    })
 
-    data () {
-        return {
-            active: false,
-            pageId: 0,
-            paths: [],
-            drag: false,
-            showBlockTypeModal: false,
-            repeaterKeys: ['boxes'],
-        }
-    },
+})
 
-    computed: {
-        page() {
-            return this.pageStore.page
-        },
+function askToUpdatePage(event) {
+    vfm.open('RefreshObjectModal', event)
+}
 
-        openCards() {
-            return this.uiStore.openCards
-        },
-
-        locales () {
-            return this.configStore.supportedLocales
-        },
-
-        devMode () {
-            return this.configStore.devMode
-        },
-
-        filteredGroupedFields () {
-            return this.pageStore.filteredGroupedFields
-        },
-
-        saveButtonText() {
-            if(!this.page.published && this.pageStore.wasInitiallyPublished) {
-                return 'Spara & avpublicera'
-            }
-
-            if(this.page.published && !this.pageStore.wasInitiallyPublished) {
-                return 'Spara & publicera'
-            }
-
-            return 'Spara'
-        },
-    },
-
-    async activated () {
-        this.pageId = this.$route.params.id
-        this.eventBus.on('page-updated-echo', this.askToUpdatePage)
-        this.pageStore.resetPage()
-        this.pageStore.fetchPage(this.pageId)
-        this.$nextTick(() => {
-            if (this.$route.query.openComments) {
-                this.eventBus.emit('open-comment-section')
-            }
+async function updateContent () {
+    try {
+        await pageStore.update(pageId.value)
+        toast.success({
+            title: 'Utkastet har sparats',
         })
-    },
+        eventBus.emit('page-updated')
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-    methods: {
-        closePreview() {
-            this.previewStore.hidePreview()
-        },
+function setLanguage (key) {
+    configStore.setActiveLocale(key)
+    nextTick(() => {
+        eventBus.emit('page-updated')
+    })
+}
 
-        askToUpdatePage(event) {
-            this.vfm.open('RefreshObjectModal', event)
-        },
-
-        openAllCards () {
-            this.eventBus.emit('open-all-cards')
-        },
-
-        async updateContent () {
-            try {
-                await this.pageStore.update(this.pageId)
-                toast.success({
-                    title: 'Utkastet har sparats',
-                })
-                this.eventBus.emit('page-updated')
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        setLanguage (key) {
-            this.configStore.setActiveLocale(key)
-            this.$nextTick(() => {
-                this.eventBus.emit('page-updated')
-            })
-        },
-
-        async openPreviewWindow() {
-            this.previewStore.showPreview()
-        },
-    },
+async function openPreviewWindow() {
+    previewStore.showPreview()
 }
 </script>

@@ -70,13 +70,24 @@ export const usePageStore = defineStore('page', () => {
         set: (newContent) => localizedContent.value[config.activeLocale] = newContent,
     })
 
+    const metaFields = computed( () => {
+        if (!groupedFields.value || typeof groupedFields.value !== 'object') {
+            return {}
+        }
+
+        return Object.fromEntries(
+            Object.entries(groupedFields.value).filter(([groupKey]) => groupKey === 'meta'),
+        )?.meta
+    })
+
+    // filters out meta and main_content
     const filteredGroupedFields = computed( () => {
         if (!groupedFields.value || typeof groupedFields.value !== 'object') {
             return {}
         }
 
         return Object.fromEntries(
-            Object.entries(groupedFields.value).filter(([groupKey]) => groupKey !== 'main_content'),
+            Object.entries(groupedFields.value).filter(([groupKey]) => !['meta', 'main_content'].includes(groupKey)),
         )
     })
 
@@ -226,6 +237,7 @@ export const usePageStore = defineStore('page', () => {
         fetchPage,
         localizedContent,
         filteredGroupedFields,
+        metaFields,
         wasInitiallyPublished,
         blocks: reactive({
             flat: blocks,

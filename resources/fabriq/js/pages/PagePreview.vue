@@ -108,150 +108,89 @@
     </Transition>
 </template>
 
-<script>
-import { useConfigStore, usePageStore, usePreviewStore, useUiStore } from '@fabriq/stores'
-import { useDebounceFn } from '@vueuse/core'
+<script setup>
+import { useConfigStore, usePageStore, usePreviewStore } from '@fabriq/stores'
 import BlockList from '@fabriq/blocks/BlockList.vue'
 import { useStorage } from '@vueuse/core'
-import { useVfm } from 'vue-final-modal'
-import BlockTypeModal from '@fabriq/pages/BlockTypeModal.vue'
-import { createModal } from '@fabriq/helpers/utils'
+import { useTemplateRef, computed, ref } from 'vue'
 
-export default {
-    name: 'PagePreview',
-    components: {
-        BlockList,
-    },
+defineOptions({ name: 'PagePreview' })
 
-    emits: ['save'],
+const emit = defineEmits(['save'])
 
-    setup () {
-        const vfm = useVfm()
-        const pageStore = usePageStore()
-        const configStore = useConfigStore()
-        const uiStore = useUiStore()
-        const previewStore = usePreviewStore()
+const pageStore = usePageStore()
+const configStore = useConfigStore()
+const previewStore = usePreviewStore()
 
-        const resizeStorage = useStorage('preview-resize-width', {
-            width: 700,
-        })
+const resizeStorage = useStorage('preview-resize-width', {
+    width: 700,
+})
 
-        return {
-            vfm,
-            pageStore,
-            configStore,
-            uiStore,
-            previewStore,
-            resizeStorage,
-        }
-    },
+const previewStyles = ref({
+    width: resizeStorage.width + 'px',
+})
 
-    data() {
-        return {
-            previewStyles: {
-                width: this.resizeStorage.width + 'px',
-            },
+const page = computed(() => pageStore.page)
+const previewUrl = computed(() => previewStore.url)
+const previewVisible = computed(() => previewStore.visible)
+const showModal = computed(() => previewUrl.value && previewVisible.value)
 
-            popoutWindow: null,
-            dragging: false,
-        }
-    },
+const saveButtonText = computed(() => {
+    if(!page.value.published && pageStore.wasInitiallyPublished) {
+        return 'Spara & avpublicera'
+    }
 
-    computed: {
-        page() {
-            return this.pageStore.page
-        },
+    if(page.value.published && !pageStore.wasInitiallyPublished) {
+        return 'Spara & publicera'
+    }
 
-        previewUrl() {
-            return this.previewStore.url
-        },
+    return 'Spara'
+})
 
-        previewVisible() {
-            return this.previewStore.visible
-        },
-
-        localizedContent() {
-            return this.pageStore.localizedContent
-        },
-
-        devMode() {
-            return this.configStore.devMode
-        },
-
-        showModal() {
-            return this.previewUrl && this.previewVisible
-        },
-
-        saveButtonText() {
-            if(!this.page.published && this.pageStore.wasInitiallyPublished) {
-                return 'Spara & avpublicera'
-            }
-
-            if(this.page.published && !this.pageStore.wasInitiallyPublished) {
-                return 'Spara & publicera'
-            }
-
-            return 'Spara'
-        },
-    },
-
-    methods: {
-        async updateContent() {
-            this.$emit('save')
-        },
-
-
-        calcResize(event) {
-            const mouseX = event.pageX
-
-            const padding = 29 // gaps and padding etc. To align mouse with handle
-            const newWidth = window.innerWidth - mouseX - padding
-
-            // just use min-w on the elements to clamp it..
-            this.previewStyles.width = `${newWidth}px`
-            this.resizeStorage.width = newWidth
-        },
-
-        startResize() {
-            document.body.classList.add('cursor-ew-resize')
-            document.body.classList.add('pointer-events-none')
-            document.body.classList.add('select-none')
-            this.$refs.resizeHandle.classList.add('bg-gray-400!')
-            window.addEventListener('mousemove', this.calcResize)
-            window.addEventListener('mouseup', this.stopResize)
-        },
-
-        stopResize () {
-            document.body.classList.remove('cursor-ew-resize')
-            document.body.classList.remove('pointer-events-none')
-            document.body.classList.remove('select-none')
-            this.$refs.resizeHandle.classList.remove('bg-gray-400!')
-            window.removeEventListener('mousemove', this.calcResize)
-            window.removeEventListener('mouseup', this.stopResize)
-        },
-
-        showBlockTypeModal() {
-            createModal(BlockTypeModal)
-        },
-
-        closePreview() {
-            this.previewStore.hidePreview()
-        },
-
-        setPreviewIframe() {
-            this.previewStore.setIframe(this.$refs.previewIframe)
-        },
-
-        createPopout() {
-            /**
-             * cant post message to cross origin
-             */
-            // this.popoutWindow = window.open(this.previewStore.url, `Förhandsgranskning`, 'popup')
-            // this.previewStore.setIframe(this.popoutWindow)
-            // this.previewStore.toggleVisible()
-        },
-    },
+async function updateContent() {
+    emit('save')
 }
+
+const resizeHandle = useTemplateRef('resizeHandle')
+const previewIframe = useTemplateRef('previewIframe')
+
+function calcResize(event) {
+    const mouseX = event.pageX
+
+    const padding = 29 // gaps and padding etc. To align mouse with handle
+    const newWidth = window.innerWidth - mouseX - padding
+
+    // just use min-w on the elements to clamp it..
+    previewStyles.value.width = `${newWidth}px`
+    resizeStorage.value.width = newWidth
+}
+
+function startResize() {
+    document.body.classList.add('cursor-ew-resize')
+    document.body.classList.add('pointer-events-none')
+    document.body.classList.add('select-none')
+    resizeHandle.value.classList.add('bg-gray-400!')
+    window.addEventListener('mousemove', calcResize)
+    window.addEventListener('mouseup', stopResize)
+}
+
+function stopResize () {
+    document.body.classList.remove('cursor-ew-resize')
+    document.body.classList.remove('pointer-events-none')
+    document.body.classList.remove('select-none')
+    resizeHandle.value.classList.remove('bg-gray-400!')
+    window.removeEventListener('mousemove', calcResize)
+    window.removeEventListener('mouseup', stopResize)
+}
+
+function closePreview() {
+    previewStore.hidePreview()
+}
+
+function setPreviewIframe() {
+    previewStore.setIframe(previewIframe)
+}
+
 </script>
 
 <style scoped>
