@@ -133,7 +133,7 @@
                         >
                             <template #header>
                                 <div class="flex items-center gap-3">
-                                    <h3>Meta-fält</h3>
+                                    <h3>SEO - Sökmotoroptimering</h3>
                                     <CircleExclamationIcon
                                         v-if="!metaLengthsOptimal"
                                         v-tooltip="{
@@ -152,7 +152,9 @@
                                 <div class="flex flex-col gap-6 basis-3/5">
                                     <div>
                                         <div class="flex justify-between items-baseline">
-                                            <FLabel>Meta-titel</FLabel>
+                                            <FLabel name="meta_title">
+                                                Titel
+                                            </FLabel>
                                             <span
                                                 :class="['text-xs', metaTitleLengthColor]"
                                             >
@@ -162,14 +164,15 @@
 
                                         <FInput
                                             v-model="pageStore.activeLocaleContent.meta_title"
-                                            name="meta_title"
                                             help-text="Sikta på 50–60 tecken. Kortare titlar kan ge mindre utrymme i sökresultatet, längre titlar kan kapas."
                                         />
                                     </div>
 
                                     <div>
                                         <div class="flex justify-between items-baseline">
-                                            <FLabel>Meta-beskrivning</FLabel>
+                                            <FLabel name="meta_description">
+                                                Beskrivning
+                                            </FLabel>
                                             <span
                                                 :class="['text-xs', metaDescriptionLengthColor]"
                                             >
@@ -178,7 +181,7 @@
                                         </div>
                                         <FInput
                                             v-model="pageStore.activeLocaleContent.meta_description"
-                                            name="meta_description"
+
                                             help-text="Sikta på 120–160 tecken så att beskrivningen får plats och ger en tydlig sammanfattning i sökresultatet."
                                             input-type="textarea"
                                             :rows="4"
@@ -189,7 +192,7 @@
                                 <div class="flex-1 @xl/card:min-w-xs">
                                     <FImageInput
                                         v-model="pageStore.activeLocaleContent.meta_og_image"
-                                        label="Meta-bild"
+                                        label="Bild"
                                         name="meta_og_image"
                                     />
                                     <HelpText>
@@ -265,7 +268,6 @@ import { toast } from '@fabriq/components/toast/toast.js'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { computed, nextTick, onActivated, ref } from 'vue'
-import { cn } from '@fabriq/helpers/utils.js'
 
 defineOptions({ name: 'PagesEdit' })
 
@@ -329,15 +331,15 @@ const metaWarningTooltip = computed(() => {
     const descriptionLength = pageStore.activeLocaleContent.meta_description?.length ?? 0
 
     if (titleLength < 50 || titleLength > 60) {
-        warnings.push('Meta-titel bör vara 50–60 tecken')
+        warnings.push('Titel bör vara 50–60 tecken')
     }
 
     if (descriptionLength < 120 || descriptionLength > 160) {
-        warnings.push('Meta-beskrivning bör vara 120–160 tecken')
+        warnings.push('Beskrivning bör vara 120–160 tecken')
     }
 
     if (!pageStore.activeLocaleContent.meta_og_image) {
-        warnings.push('Välj en meta-bild')
+        warnings.push('Välj en bild')
     }
 
     return warnings.join('<br>')
