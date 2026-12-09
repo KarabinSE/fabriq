@@ -141,12 +141,17 @@ class FabriqCoreServiceProvider extends ServiceProvider
         );
 
         if ($this->app->get('config')->get('fabriq.response_cache.enabled')) {
+            $responseCacheConfig = array_replace_recursive(
+                $this->app->get('config')->get('responsecache', []),
+                $this->app->get('config')->get('fabriq.responsecache', []),
+                [
+                    'cache' => $this->app->get('config')->get('fabriq.response_cache.cache', []),
+                ],
+            );
+
             $this->app->get('config')->set(
                 'responsecache',
-                array_merge(
-                    $this->app->get('config')->get('responsecache', []),
-                    $this->app->get('config')->get('fabriq.responsecache', []),
-                ),
+                $responseCacheConfig,
             );
         }
 

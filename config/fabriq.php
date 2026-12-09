@@ -236,6 +236,9 @@ return [
 
     'response_cache' => [
         'enabled' => env('RESPONSE_CACHE_ENABLED', true),
+        'cache' => [
+            'store' => env('RESPONSE_CACHE_DRIVER', 'redis'),
+        ],
         'route_keys' => [
             'fabriq_pages' => [
                 'parameter' => 'slug',
