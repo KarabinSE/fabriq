@@ -207,50 +207,10 @@
                         />
                     </div>
 
-                    <div class="@4xl:sticky top-6 w-full @4xl:max-w-sm">
-                        <UiCard>
-                            <div class="flex flex-col">
-                                <div class="flex flex-col items-stretch gap-4">
-                                    <FButton
-                                        class="flex-1 px-6 py-2.5 leading-none text-sm fabriq-btn btn-link"
-                                        back-button="pages.index"
-                                        :click="pageStore.resetPage"
-                                    >
-                                        Avbryt
-                                    </FButton>
-                                    <FButton
-                                        :click="updateContent"
-                                        class="flex-1 px-6 py-2.5 leading-none text-sm fabriq-btn btn-royal whitespace-nowrap @4xl:min-w-[10rem]"
-                                    >
-                                        <span v-text="saveButtonText" />
-                                    </FButton>
-                                </div>
-
-                                <hr class="my-5">
-
-                                <FSwitch
-                                    v-model="page.published"
-                                >
-                                    Publicerad
-                                </FSwitch>
-                            </div>
-                        </UiCard>
-
-                        <div class="flex pt-5">
-                            <FButton
-                                :click="openPreviewWindow"
-                                spinner-color="text-royal-500"
-                                class="flex-1 px-6 py-2.5 leading-none text-sm fabriq-btn btn-outline-royal bg-white"
-                            >
-                                Öppna förhandsgranskning
-                            </FButton>
-                        </div>
-                    </div>
+                    <PageControls />
                 </div>
             </div>
         </div>
-
-        <PagePreview @save="updateContent" />
     </div>
 </template>
 
@@ -268,6 +228,7 @@ import { toast } from '@fabriq/components/toast/toast.js'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { computed, nextTick, onActivated, ref } from 'vue'
+import PageControls from '@fabriq/pages/PageControls.vue'
 
 defineOptions({ name: 'PagesEdit' })
 
