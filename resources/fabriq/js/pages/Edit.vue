@@ -122,7 +122,6 @@
                                         :field
                                         :model-id="page.id"
                                     />
-                                    <pre>{{ fieldGroup }}</pre>
                                 </div>
                             </UiCard>
                         </div>
