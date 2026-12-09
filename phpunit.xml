@@ -15,6 +15,7 @@
     <env name="FFPROBE_PATH" value="ffprobe"/>
     <env name="FABRIQ_WEBHOOK_ENABLED" value="false"/>
     <env name="RESPONSE_CACHE_ENABLED" value="false"/>
+    <env name="RESPONSE_CACHE_DRIVER" value="array"/>
   </php>
   <source>
     <include>

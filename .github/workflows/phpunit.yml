@@ -12,6 +12,7 @@ jobs:
       BROADCAST_DRIVER: log
       FABRIQ_WEBHOOK_ENABLED: false
       RESPONSE_CACHE_ENABLED: false
+      RESPONSE_CACHE_DRIVER: array
 
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     services:
