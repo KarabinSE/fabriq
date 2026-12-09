@@ -42,13 +42,13 @@
                     >
                         <span v-text="saveButtonText" />
                     </FButton>
-                    <FButton
-                        :click="openPreviewWindow"
+                    <button
                         spinner-color="text-royal-500"
                         class="w-full justify-center px-5 py-4 text-sm fabriq-btn btn-outline-royal bg-white"
+                        @click="openPreviewWindow"
                     >
                         Öppna förhandsgranskning
-                    </FButton>
+                    </button>
                 </div>
 
                 <div class="border-t border-gray-100 pt-4">

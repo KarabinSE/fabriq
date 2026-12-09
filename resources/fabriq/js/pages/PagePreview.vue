@@ -133,7 +133,7 @@ const previewStyles = ref({
 const page = computed(() => pageStore.page)
 const previewUrl = computed(() => previewStore.url)
 const previewVisible = computed(() => previewStore.visible)
-const showModal = computed(() => previewUrl.value && previewVisible.value)
+const showModal = computed(() => previewVisible.value)
 
 const saveButtonText = computed(() => {
     if(!page.value.published && pageStore.wasInitiallyPublished) {
@@ -198,15 +198,12 @@ function setPreviewIframe() {
     transition: opacity 200ms ease;
 }
 
-.preview-shell-enter {
-    opacity: 0;
-}
-
 .preview-shell-leave-active {
     transition: opacity 500ms ease;
 }
 
-.preview-shell-leave-to {
+.preview-shell-leave-to,
+.preview-shell-enter-from {
     opacity: 0;
 }
 
@@ -240,19 +237,16 @@ function setPreviewIframe() {
     transition: opacity 300ms ease, transform 300ms ease;
 }
 
-.slide-top-enter-active,
 .slide-right-leave-active {
     transition-delay: 100ms;
 }
 
-.slide-right-enter-active,
 .slide-top-leave-active,
-.slide-left-enter-active,
 .slide-left-leave-active {
     transition-delay: 200ms;
 }
 
-.slide-top-enter {
+.slide-top-enter-from {
     opacity: 0;
     transform: translateY(-3rem);
 }
@@ -262,7 +256,7 @@ function setPreviewIframe() {
     transform: translateY(3rem);
 }
 
-.slide-left-enter {
+.slide-left-enter-from {
     opacity: 0;
     transform: translateX(-3rem);
 }
@@ -272,7 +266,7 @@ function setPreviewIframe() {
     transform: translateX(3rem);
 }
 
-.slide-right-enter {
+.slide-right-enter-from {
     opacity: 0;
     transform: translateX(3rem);
 }
