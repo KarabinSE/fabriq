@@ -36,7 +36,7 @@ class PageTemplateSeeder extends Seeder
             'key' => 'meta_description',
             'options' => ['classes' => 'col-span-5'],
             'group' => 'meta',
-            'type' => 'text',
+            'type' => 'textarea',
             'sort_index' => 20,
             'translated' => true,
         ]);
