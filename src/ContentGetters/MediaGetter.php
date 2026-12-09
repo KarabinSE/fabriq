@@ -3,10 +3,10 @@
 namespace Karabin\Fabriq\ContentGetters;
 
 use Illuminate\Support\Collection;
-use Karabin\Fabriq\Data\ImageContentData;
 use Karabin\Fabriq\Data\MediaContentData;
 use Karabin\Fabriq\Data\VideoContentData;
 use Karabin\Fabriq\Models\ContentValue;
+use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Optional;
 
 class MediaGetter implements GetterInterface
@@ -51,7 +51,7 @@ class MediaGetter implements GetterInterface
         );
     }
 
-    private static function getImage(mixed $value): ImageContentData|Collection|null
+    private static function getImage(mixed $value): Data|Collection|null
     {
         return ImageGetter::get(new ContentValue(['value' => $value]));
     }
