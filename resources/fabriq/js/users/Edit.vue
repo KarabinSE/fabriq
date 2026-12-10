@@ -50,7 +50,7 @@
                         :disabled="currentUser.id === user.id"
                         :help-text=" currentUser.id === user.id ? 'Du kan inte ändra dina egna roller' : ''"
                         label="Roller"
-                        mode="multiple"
+                        mode="tags"
                         name="roles"
                         :options="roles"
                         option-label="display_name"

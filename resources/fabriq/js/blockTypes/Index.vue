@@ -27,7 +27,7 @@
                     <FSelect
                         v-model="activeItem.options.hidden_for"
                         label="Dold för"
-                        mode="multiple"
+                        mode="tags"
                         :options="templates"
                         option-label="name"
                         value-key="slug"
@@ -36,7 +36,7 @@
                     <FSelect
                         v-model="activeItem.options.recommended_for"
                         label="Rekommenderad för"
-                        mode="multiple"
+                        mode="tags"
                         :options="templates"
                         option-label="name"
                         value-key="slug"
@@ -45,7 +45,7 @@
                     <FSelect
                         v-model="activeItem.options.visible_for"
                         label="Synlig för"
-                        mode="multiple"
+                        mode="tags"
                         :options="templates"
                         option-label="name"
                         value-key="slug"

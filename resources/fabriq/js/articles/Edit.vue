@@ -81,7 +81,7 @@
                                 label="Avpubliceringstid"
                                 name="unpublishes_at"
                                 placeholder="Klicka för att välja tid"
-                                mode="dateTime"
+                                mode="date"
                                 clearable
                                 class="mb-3"
                             >

@@ -71,11 +71,11 @@
 }
 
 .multiselect-dropdown {
-    @apply w-full z-1000 max-h-72 border rounded shadow-lg min-w-max translate-y-1.5 overflow-clip;
+    @apply w-full z-1000 max-h-72 border rounded shadow-lg min-w-max translate-y-1.5 overflow-clip p-1;
 }
 
 .multiselect-options {
-    @apply overflow-y-auto scrollbar-thin p-1;
+    @apply overflow-y-auto scrollbar-thin;
 }
 
 .multiselect-dropdown.is-top {
