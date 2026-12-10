@@ -23,7 +23,7 @@
             :can-clear="canClear"
             :can-deselect="clearable"
             :placeholder="placeholder"
-            :create-option="mode === 'tags'"
+            :create-option="!!createOption"
             :on-create="createOption"
             :append-new-option="pushTags"
             :append-to-body="true"
