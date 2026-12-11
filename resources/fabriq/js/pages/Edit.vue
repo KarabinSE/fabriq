@@ -229,7 +229,6 @@ defineOptions({ name: 'PagesEdit' })
 onBeforeRouteLeave((from, to, next) =>{
     previewStore.reset()
     vfm.close('block-type-modal')
-    eventBus.off('page-updated-echo', askToUpdatePage)
     next()
 })
 
