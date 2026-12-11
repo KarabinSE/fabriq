@@ -1,18 +1,5 @@
 <template>
     <div>
-        <RefreshObjectModal>
-            <template #title>
-                Sidan har uppdaterats
-            </template>
-            <template #default="{ params }">
-                <p
-                    v-if="params.model"
-                    class="text-sm"
-                >
-                    Sidan har uppdaterats av <span class="font-medium">{{ params.model.updatedByName }}</span>, därför behöver sidan laddas om.
-                </p>
-            </template>
-        </RefreshObjectModal>
         <div>
             <UiSectionHeader>
                 <div class="flex items-center gap-2 min-h-10">
@@ -220,7 +207,6 @@ import FLabel from '@fabriq/components/forms/FLabel.vue'
 import FDynamicField from '@fabriq/components/forms/FDynamicField.vue'
 
 import BlockList from '@fabriq/blocks/BlockList.vue'
-import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue'
 import PagePaths from '@fabriq/pages/PagePaths.vue'
 import { usePageStore, useConfigStore } from '@fabriq/stores/index.js'
 
@@ -316,20 +302,9 @@ const metaWarningTooltip = computed(() => {
 
 onActivated(() => {
     pageId.value = route.params.id
-    eventBus.on('page-updated-echo', askToUpdatePage)
     pageStore.resetPage()
     pageStore.fetchPage(pageId.value)
-    nextTick(() => {
-        if (route.query.openComments) {
-            eventBus.emit('open-comment-section')
-        }
-    })
-
 })
-
-function askToUpdatePage(event) {
-    vfm.open('RefreshObjectModal', event)
-}
 
 function setLanguage (key) {
     configStore.setActiveLocale(key)

@@ -90,9 +90,6 @@ const devMode = computed({
 
 const isDev = computed(() => userStore.isDev)
 const menuItems = computed(() => menuStore.fullMenuItems)
-const user = computed(() => userStore.user)
-
-const notifications = computed(() => userStore.notifications)
 
 async function bustCache () {
     try {

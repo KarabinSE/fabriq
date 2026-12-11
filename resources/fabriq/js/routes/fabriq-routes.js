@@ -4,7 +4,6 @@ import BlockTypesIndex from '@fabriq/blockTypes/Index.vue'
 import CalendarIndex from '@fabriq/calendar/Index.vue'
 import ContactEdit from '@fabriq/contacts/Edit.vue'
 import ContactIndex from '@fabriq/contacts/Index.vue'
-import Dashboard from '@fabriq/dashboard/Dashboard.vue'
 import NotFound from '@fabriq/errors/NotFound.vue'
 import FilesIndex from '@fabriq/files/Index.vue'
 import Home from '@fabriq/Home.vue'
@@ -61,15 +60,6 @@ export default [
             roles: ['*'],
         },
     },
-    // {
-    //     path: '/admin/dashboard',
-    //     name: 'dashboard.index',
-    //     component: Dashboard,
-    //     meta: {
-    //         middleware: RolesMiddleware,
-    //         roles: ['admin']
-    //     }
-    // },
     {
         path: '/admin/pages',
         name: 'pages.index',
@@ -104,7 +94,6 @@ export default [
         meta: {
             middleware: [RolesMiddleware, BroadcastMiddleware],
             roles: ['admin'],
-            commentable: true,
             broadcastName: 'page',
         },
     },
