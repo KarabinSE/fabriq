@@ -240,12 +240,26 @@ import { createModal } from '@fabriq/helpers/utils'
 import FileModal from '@fabriq/files/FileModal.vue'
 
 export default {
-    components: { FButton, FConfirmDropdown, FModal, FSearchInput, FSelect, FUpload, FTable, UiBadge, UiCard, UiImagePresenter, UiSectionHeader },
     name: 'FilesIndex',
+    components: {
+        FButton,
+        FConfirmDropdown,
+        FModal,
+        FSearchInput,
+        FSelect,
+        FUpload,
+        FTable,
+        UiBadge,
+        UiCard,
+        UiImagePresenter,
+        UiSectionHeader,
+    },
+
     beforeRouteLeave (from, to, next) {
         this.eventBus.off('file-updated', this.fetchFiles)
         this.uploadInit = false
-        next()
+
+        return
     },
 
     setup() {

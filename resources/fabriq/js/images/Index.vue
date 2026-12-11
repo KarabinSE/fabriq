@@ -511,7 +511,8 @@ async function fetchImageTags () {
 onBeforeRouteLeave((from, to, next) => {
     eventBus.off('image-updated', fetchImages)
     uploadInit.value = false
-    next()
+
+    return
 })
 
 </script>

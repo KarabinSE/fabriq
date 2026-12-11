@@ -164,13 +164,28 @@ import Tag from '@fabriq/models/Tag.js'
 import { useConfigStore } from '@fabriq/stores'
 
 export default {
-    components: { FButton, FEditor, FImageInput, FInput, FLabel, FSelect, FSwitch, FTab, FTabs, UiBadge, UiCard, UiSectionHeader },
     name: 'ContactsEdit',
+    components: {
+        FButton,
+        FEditor,
+        FImageInput,
+        FInput,
+        FLabel,
+        FSelect,
+        FSwitch,
+        FTab,
+        FTabs,
+        UiBadge,
+        UiCard,
+        UiSectionHeader,
+    },
+
     beforeRouteLeave (from, to, next) {
         setTimeout(() => {
             this.contact.id = 0
         }, 300)
-        next()
+
+        return
     },
 
     setup () {

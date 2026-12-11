@@ -229,7 +229,8 @@ defineOptions({ name: 'PagesEdit' })
 onBeforeRouteLeave((from, to, next) =>{
     previewStore.reset()
     vfm.close('block-type-modal')
-    next()
+
+    return
 })
 
 const pageStore = usePageStore()

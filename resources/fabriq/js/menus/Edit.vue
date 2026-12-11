@@ -163,11 +163,21 @@ import { createModal } from '@fabriq/helpers/utils'
 
 export default {
     name: 'MenusEdit',
-    components: { Draggable, FButton, FConfirmDropdown, FTab, FTabs, UiBadge, UiCard, UiSectionHeader },
+    components: {
+        Draggable,
+        FButton,
+        FConfirmDropdown,
+        FTab,
+        FTabs,
+        UiBadge,
+        UiCard,
+        UiSectionHeader,
+    },
 
     beforeRouteLeave (from, to, next) {
         this.vfm.close('menu-item-modal')
-        next()
+
+        return
     },
 
     setup () {

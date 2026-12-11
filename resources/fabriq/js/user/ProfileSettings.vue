@@ -139,10 +139,18 @@ import AuthenticatedUser from '@fabriq/models/AuthenticatedUser.js'
 import { useUserStore } from '@fabriq/stores'
 
 export default {
-    components: { FButton, FInput, FLabel, FUpload, UiCard, UiSectionHeader },
     name: 'ProfileSettings',
+    components: {
+        FButton,
+        FInput,
+        FLabel,
+        FUpload,
+        UiCard,
+        UiSectionHeader,
+    },
+
     beforeRouteLeave (from, to, next) {
-        next()
+        return
     },
 
     setup () {

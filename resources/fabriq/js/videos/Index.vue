@@ -235,12 +235,26 @@ import { createModal } from '@fabriq/helpers/utils'
 import VideoModal from '@fabriq/videos/VideoModal.vue'
 
 export default {
-    components: { FButton, FConfirmDropdown, FModal, FSearchInput, FSelect, FUpload, FTable, UiBadge, UiCard, UiImagePresenter, UiSectionHeader },
     name: 'VideosIndex',
+    components: {
+        FButton,
+        FConfirmDropdown,
+        FModal,
+        FSearchInput,
+        FSelect,
+        FUpload,
+        FTable,
+        UiBadge,
+        UiCard,
+        UiImagePresenter,
+        UiSectionHeader,
+    },
+
     beforeRouteLeave (from, to, next) {
         this.eventBus.off('file-updated', this.fetchVideos)
         this.uploadInit = false
-        next()
+
+        return
     },
 
     setup() {

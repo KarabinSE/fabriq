@@ -189,12 +189,23 @@ import { useVfm } from 'vue-final-modal'
 
 export default {
     name: 'SmartBlocksEdit',
-    components: { Draggable, FButton, FButtonSwitch, FConfirmDropdown, FInput, FTab, FTabs, UiCard, UiSectionHeader },
+    components: {
+        Draggable,
+        FButton,
+        FButtonSwitch,
+        FConfirmDropdown,
+        FInput,
+        FTab,
+        FTabs,
+        UiCard,
+        UiSectionHeader,
+    },
 
     beforeRouteLeave (from, to, next) {
         this.vfm.close('block-type-modal')
         this.eventBus.off('block-type-added', this.blockTypeAdded)
-        next()
+
+        return
     },
 
     setup () {
