@@ -216,11 +216,37 @@
 import Draggable from 'vuedraggable'
 import { useClipboard } from '@vueuse/core'
 import { toast } from '@fabriq/components/toast/toast'
+import FButtonItem from '@fabriq/components/forms/FButtonItem.vue'
+import FButtonList from '@fabriq/components/forms/FButtonList.vue'
+import FButtonSwitch from '@fabriq/components/forms/FButtonSwitch.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FEditor from '@fabriq/components/forms/FEditor.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import FVideoInput from '@fabriq/components/forms/FVideoInput.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiDashedBox from '@fabriq/components/ui/UiDashedBox.vue'
 
 export default {
     name: 'CardBlock',
     components: {
         Draggable,
+        FButtonItem,
+        FButtonList,
+        FButtonSwitch,
+        FConfirmDropdown,
+        FEditor,
+        FImageInput,
+        FInput,
+        FLabel,
+        FSelect,
+        FSwitch,
+        FVideoInput,
+        UiCard,
+        UiDashedBox,
     },
 
     props: {
@@ -298,15 +324,15 @@ export default {
 
             if (!item.name) {
                 newItem = {
-                    id: 'i' + Math.random().toString(20).substr(2, 6),
-                    name: 'Kort ' + (this.localContent.children.length + 1),
+                    id: `i${  Math.random().toString(20).substr(2, 6)}`,
+                    name: `Kort ${  this.localContent.children.length + 1}`,
                     newlyAdded: true,
                 }
             } else {
                 newItem = JSON.parse(JSON.stringify(item))
 
-                newItem.id = 'i' + Math.random().toString(20).substr(2, 6)
-                newItem.name = 'Kopia av ' + newItem.name
+                newItem.id = `i${  Math.random().toString(20).substr(2, 6)}`
+                newItem.name = `Kopia av ${  newItem.name}`
             }
 
             this.localContent.children.push(newItem)
@@ -327,7 +353,7 @@ export default {
         },
 
         async copyBlockId(id) {
-            await this.copy('#' + id)
+            await this.copy(`#${  id}`)
 
             this.copySuccess()
         },

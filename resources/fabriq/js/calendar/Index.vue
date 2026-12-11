@@ -126,6 +126,10 @@
 </template>
 
 <script>
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import EventModal from '@fabriq/calendar/EventModal.vue'
 import Event from '@fabriq/models/Event.js'
 import { endOfMonth, format, startOfMonth } from 'date-fns'
@@ -136,9 +140,7 @@ import { toast } from '@fabriq/components/toast/toast'
 
 export default {
     name: 'CalendarIndex',
-    components: {
-        EventModal,
-    },
+    components: { EventModal, FConfirmDropdown, UiCard, UiSectionHeader },
 
     setup () {
         const configStore = useConfigStore()

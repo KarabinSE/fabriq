@@ -73,7 +73,11 @@
 </template>
 
 <script>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+
 export default {
+    components: { FLabel, HelpText },
     name: 'FSwitch',
     props: {
         modelValue: {

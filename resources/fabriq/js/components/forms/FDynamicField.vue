@@ -69,6 +69,14 @@
 </template>
 
 <script setup>
+import FButtonItem from '@fabriq/components/forms/FButtonItem.vue'
+import FEditor from '@fabriq/components/forms/FEditor.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import FVideoInput from '@fabriq/components/forms/FVideoInput.vue'
+
 defineOptions({
     name: 'FDynamicField',
     inheritAttrs: false,

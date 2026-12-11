@@ -117,6 +117,13 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+
 import Download from '@fabriq/models/Download.js'
 import Video from '@fabriq/models/Video.js'
 import Tag from '@fabriq/models/Tag.js'
@@ -125,6 +132,7 @@ import { toast } from '@fabriq/components/toast/toast'
 import { useEventBus } from '@fabriq/services/eventBus'
 
 export default {
+    components: { FButton, FConfirmDropdown, FInput, FModal, FSelect, UiBadge },
     name: 'VideoModal',
     props: {
         item: {

@@ -142,6 +142,14 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { Draggable } from '@he-tree/vue'
 import '@he-tree/vue/style/default.css'
 import FileIcon from '@fabriq/icons/FileIcon.vue'
@@ -155,9 +163,7 @@ import { createModal } from '@fabriq/helpers/utils'
 
 export default {
     name: 'MenusEdit',
-    components: {
-        Draggable,
-    },
+    components: { Draggable, FButton, FConfirmDropdown, FTab, FTabs, UiBadge, UiCard, UiSectionHeader },
 
     beforeRouteLeave (from, to, next) {
         this.vfm.close('menu-item-modal')

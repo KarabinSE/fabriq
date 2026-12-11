@@ -227,18 +227,14 @@
                                     </div>
                                 </div>
                             </template>
-                            <div class="px-3 sm:px-4 py-3 sm:py-4">
-                                <KeepAlive>
-                                    <Component
-                                        :is="block.block_type.component_name"
-                                        v-model:name="block.name"
-                                        v-model:content="block.content"
-                                        v-model:children="block.children"
-                                        :block
-                                        :index="blockIndex"
-                                    />
-                                </KeepAlive>
-                            </div>
+                            <Component
+                                :is="block.block_type.component_name"
+                                v-model:name="block.name"
+                                v-model:content="block.content"
+                                v-model:children="block.children"
+                                :block
+                                :index="blockIndex"
+                            />
                         </UiCard>
                     </template>
                 </Draggable>
@@ -248,29 +244,31 @@
 </template>
 
 <script setup>
+import FButtonSwitch from '@fabriq/components/forms/FButtonSwitch.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
+
 import ImageIcon from '@fabriq/icons/ImageIcon.vue'
 import BlockType from '@fabriq/models/BlockType'
 import { useConfigStore, usePageStore, usePreviewStore } from '@fabriq/stores'
 import { useClipboard } from '@vueuse/core'
 import CrosshairsIcon from '@fabriq/icons/CrosshairsIcon.vue'
 import { toast } from '@fabriq/components/toast/toast'
-import { onBeforeMount, ref } from 'vue'
-import { computed } from 'vue'
+import { onBeforeMount, ref, computed } from 'vue'
 import BlockTypeModal from '@fabriq/pages/BlockTypeModal.vue'
 import Draggable from 'vuedraggable'
 import { cn, createModal } from '@fabriq/helpers/utils'
 
-const configStore = useConfigStore()
-const pageStore = usePageStore()
-const previewStore = usePreviewStore()
-
-const props = defineProps({
+defineProps({
     withPreviewBlockLocator: {
         type: Boolean,
         default: false,
     },
 })
-
+const configStore = useConfigStore()
+const pageStore = usePageStore()
+const previewStore = usePreviewStore()
 
 const { copy } = useClipboard({
     legacy: true,
@@ -334,7 +332,7 @@ async function fetchBlockTypes() {
 
 async function copyBlockId(id) {
     try {
-        await copy('#' + id)
+        await copy(`#${  id}`)
         toast.success({
             title: 'Blockets ID har kopierats',
             message: 'Klistra in som en extern länk i fältet till kontrollen du önskar länka blocket till.',

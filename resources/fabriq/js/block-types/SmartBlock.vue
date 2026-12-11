@@ -57,9 +57,14 @@
 </template>
 
 <script>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+
 import SmartBlock from '@fabriq/models/SmartBlock'
 
 export default {
+    components: { FInput, FSelect, FSwitch },
     name: 'SmartBlock',
     props: {
         index: {

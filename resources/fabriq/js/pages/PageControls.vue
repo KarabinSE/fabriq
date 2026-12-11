@@ -68,6 +68,11 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import PagePreview from '@fabriq/pages/PagePreview.vue'
 import { useEventBus } from '@fabriq/services/eventBus'

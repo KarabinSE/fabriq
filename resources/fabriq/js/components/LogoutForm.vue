@@ -23,12 +23,15 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+
 import Cookies from 'js-cookie'
 import axios from 'axios'
 import { route } from '@/generated/helpers/route'
 
 export default {
     name: 'LogoutForm',
+    components: { FButton },
     data () {
         return {
             csrfToken: '',

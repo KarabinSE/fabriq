@@ -108,6 +108,9 @@
 </template>
 
 <script setup>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+
 import { DatePicker } from 'v-calendar'
 import { computed, ref } from 'vue'
 import { isPast, isToday } from 'date-fns'
@@ -295,7 +298,7 @@ function clearDates() {
 </script>
 
 <style>
-@reference '@fabriq/../css/fabriq.css';
+@reference '@/../css/app.css';
 
 .vc-time-month, .vc-time-day {
     @apply text-royal-300;

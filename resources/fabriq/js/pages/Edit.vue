@@ -215,6 +215,10 @@
 </template>
 
 <script setup>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FDynamicField from '@fabriq/components/forms/FDynamicField.vue'
+
 import BlockList from '@fabriq/blocks/BlockList.vue'
 import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue'
 import PagePaths from '@fabriq/pages/PagePaths.vue'
@@ -229,6 +233,12 @@ import { useEventBus } from '@fabriq/services/eventBus'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import { computed, nextTick, onActivated, ref } from 'vue'
 import PageControls from '@fabriq/pages/PageControls.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 defineOptions({ name: 'PagesEdit' })
 

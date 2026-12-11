@@ -180,6 +180,15 @@
 </template>
 
 <script>
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import EditModal from '@fabriq/blockTypes/EditModal.vue'
 import FBlockTypeImageInput from '@fabriq/components/forms/FBlockTypeImageInput.vue'
 import { toast } from '@fabriq/components/toast/toast'
@@ -205,10 +214,7 @@ function defaultOptionsStructure () {
 
 export default {
     name: 'BlockTypesIndex',
-    components: {
-        EditModal,
-        FBlockTypeImageInput,
-    },
+    components: { EditModal, FBlockTypeImageInput, FConfirmDropdown, FInput, FSelect, FSwitch, CreateModal, FTable, UiCard, UiSectionHeader },
 
     setup() {
         const vfm = useVfm()

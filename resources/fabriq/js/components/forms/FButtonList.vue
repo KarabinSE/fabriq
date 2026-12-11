@@ -86,6 +86,11 @@
 </template>
 
 <script setup>
+import FButtonItem from '@fabriq/components/forms/FButtonItem.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import UiDashedBox from '@fabriq/components/ui/UiDashedBox.vue'
+
 import PageTree from '@fabriq/models/PageTree.js'
 import { onBeforeMount, ref, watch, watchEffect } from 'vue'
 import { computed } from 'vue'

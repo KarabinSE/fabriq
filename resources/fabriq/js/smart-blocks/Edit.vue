@@ -167,6 +167,15 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FButtonSwitch from '@fabriq/components/forms/FButtonSwitch.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import SmartBlock from '@fabriq/models/SmartBlock.js'
 import Draggable from 'vuedraggable'
 import { useConfigStore } from '@fabriq/stores'
@@ -180,9 +189,7 @@ import { useVfm } from 'vue-final-modal'
 
 export default {
     name: 'SmartBlocksEdit',
-    components: {
-        Draggable,
-    },
+    components: { Draggable, FButton, FButtonSwitch, FConfirmDropdown, FInput, FTab, FTabs, UiCard, UiSectionHeader },
 
     beforeRouteLeave (from, to, next) {
         this.vfm.close('block-type-modal')

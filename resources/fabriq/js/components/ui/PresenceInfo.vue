@@ -81,6 +81,10 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+import UiAvatar from '@fabriq/components/ui/UiAvatar.vue'
+
 import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue'
 import { toast } from '@fabriq/components/toast/toast'
 import axios from 'axios'
@@ -89,9 +93,7 @@ import { useEventBus } from '@fabriq/services/eventBus'
 
 export default {
     name: 'PresenceInfo',
-    components: {
-        RefreshObjectModal,
-    },
+    components: { RefreshObjectModal, FButton, HelpText, UiAvatar },
 
     setup() {
         const vfm = useVfm()

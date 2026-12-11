@@ -136,6 +136,14 @@
 </template>
 
 <script>
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { Draggable } from '@he-tree/vue'
 import '@he-tree/vue/style/default.css'
 import Page from '@fabriq/models/Page.js'
@@ -154,9 +162,7 @@ function defaultCreationObject () {
 
 export default {
     name: 'PagesIndex',
-    components: {
-        Draggable,
-    },
+    components: { Draggable, FConfirmDropdown, FInput, FSelect, CreateModal, UiBadge, UiCard, UiSectionHeader },
 
     setup() {
         const vfm = useVfm()

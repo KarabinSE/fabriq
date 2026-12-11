@@ -155,6 +155,17 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import Contact from '@fabriq/models/Contact.js'
 import SortModal from './SortModal.vue'
 import { useVfm } from 'vue-final-modal'
@@ -168,9 +179,7 @@ function defaultCreationObject () {
 
 export default {
     name: 'ContactsIndex',
-    components: {
-        SortModal,
-    },
+    components: { SortModal, FButton, FConfirmDropdown, FInput, FSearchInput, CreateModal, FTable, UiBadge, UiCard, UiImagePresenter, UiSectionHeader },
 
     setup() {
         const vfm = useVfm()

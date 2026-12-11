@@ -133,6 +133,11 @@
 </template>
 
 <script>
+import FButtonSwitch from '@fabriq/components/forms/FButtonSwitch.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiDashedBox from '@fabriq/components/ui/UiDashedBox.vue'
+
 import Draggable from 'vuedraggable'
 import { useClipboard } from '@vueuse/core'
 import { Block } from '@fabriq/models/Block'
@@ -140,9 +145,7 @@ import { toast } from '@fabriq/components/toast/toast'
 
 export default {
     name: 'FChildren',
-    components: {
-        Draggable,
-    },
+    components: { Draggable, FButtonSwitch, FConfirmDropdown, UiCard, UiDashedBox },
 
     inheritAttrs: false,
     props: {

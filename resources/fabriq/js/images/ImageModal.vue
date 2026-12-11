@@ -179,6 +179,15 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Download from '@fabriq/models/Download.js'
 import Image from '@fabriq/models/Image.js'

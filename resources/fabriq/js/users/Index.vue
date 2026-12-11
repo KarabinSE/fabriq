@@ -170,6 +170,17 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 function newUserObject() {
     return {
         name: '',
@@ -187,6 +198,7 @@ import { useVfm } from 'vue-final-modal'
 import { toast } from '@fabriq/components/toast/toast'
 
 export default {
+    components: { FButton, FConfirmDropdown, FInput, FSearchInput, FSwitch, CreateModal, FTable, UiBadge, UiCard, UiSectionHeader },
     name: 'UsersIndex',
     setup() {
         const vfm = useVfm()

@@ -88,6 +88,10 @@
 </template>
 
 <script setup>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 import VideoModal from '@fabriq/videos/VideoModal.vue'
 import Video from '@fabriq/models/Video.js'
 import { computed, onMounted, onUnmounted } from 'vue'

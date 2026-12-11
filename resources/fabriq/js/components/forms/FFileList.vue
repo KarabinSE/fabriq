@@ -70,7 +70,12 @@
 </template>
 
 <script>
+import FFileInput from '@fabriq/components/forms/FFileInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import UiDashedBox from '@fabriq/components/ui/UiDashedBox.vue'
+
 export default {
+    components: { FFileInput, FInput, UiDashedBox },
     name: 'FFileList',
 
     props: {

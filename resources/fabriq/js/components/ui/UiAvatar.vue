@@ -6,7 +6,10 @@
 </template>
 
 <script>
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 export default {
+    components: { UiImagePresenter },
     name: 'UiAvatar',
     props: {
         user: {

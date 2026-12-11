@@ -112,6 +112,14 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import axios from 'axios'
 import { computed, onActivated, ref } from 'vue'
 import { useRoute } from 'vue-router'

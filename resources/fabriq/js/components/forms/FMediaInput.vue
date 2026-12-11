@@ -36,6 +36,10 @@
 </template>
 
 <script setup>
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FVideoInput from '@fabriq/components/forms/FVideoInput.vue'
+
 import { Media } from '@fabriq/models/Media'
 
 defineOptions({

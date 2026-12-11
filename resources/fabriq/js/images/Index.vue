@@ -251,6 +251,18 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import AddImageFromUrlModal from '@fabriq/images/AddImageFromUrlModal.vue'
 import ImageModal from '@fabriq/images/ImageModal.vue'

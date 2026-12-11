@@ -119,10 +119,21 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FDatePicker from '@fabriq/components/forms/FDatePicker.vue'
+import FEditor from '@fabriq/components/forms/FEditor.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Article from '@fabriq/models/Article.js'
 
 export default {
+    components: { FButton, FDatePicker, FEditor, FImageInput, FInput, FLabel, FSwitch, UiCard, UiSectionHeader },
     name: 'ArticlesEdit',
     data () {
         return {

@@ -131,6 +131,14 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FDatePicker from '@fabriq/components/forms/FDatePicker.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Event from '@fabriq/models/Event.js'
 import { useConfigStore } from '@fabriq/stores'
@@ -153,6 +161,7 @@ function defaultMainCreationObject () {
 }
 
 export default {
+    components: { FButton, FDatePicker, FInput, FLabel, FModal, FTab, FTabs },
     name: 'EventModal',
 
     props: {

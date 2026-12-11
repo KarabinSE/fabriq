@@ -650,8 +650,15 @@
     </div>
 </template>
 
-<script>
-// import CustomIframe from '@fabriq/components/forms/extensions/CustomIframe.js'
+<script setup>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import FileAPI from '@fabriq/models/File.js'
 import ImageAPI from '@fabriq/models/Image.js'
@@ -670,6 +677,22 @@ import { useEventBus } from '@fabriq/services/eventBus'
 import { Dropdown } from 'floating-vue'
 import { createModal } from '@fabriq/helpers/utils'
 import FMediaPicker from '@fabriq/components/forms/FMediaPicker.vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import PresentationScreenIcon from '@fabriq/icons/PresentationScreenIcon.vue'
+import AngleDownIcon from '@fabriq/icons/AngleDownIcon.vue'
+import TextSlashIcon from '@fabriq/icons/TextSlashIcon.vue'
+import LinkIcon from '@fabriq/icons/LinkIcon.vue'
+import BoldIcon from '@fabriq/icons/BoldIcon.vue'
+import ItalicIcon from '@fabriq/icons/ItalicIcon.vue'
+import StrikeThroughIcon from '@fabriq/icons/StrikeThroughIcon.vue'
+import UnderlineIcon from '@fabriq/icons/UnderlineIcon.vue'
+import AlignLeftIcon from '@fabriq/icons/AlignLeftIcon.vue'
+import AlignCenterIcon from '@fabriq/icons/AlignCenterIcon.vue'
+import AlignRightIcon from '@fabriq/icons/AlignRightIcon.vue'
+import AlignJustifyIcon from '@fabriq/icons/AlignJustifyIcon.vue'
+import UlListIcon from '@fabriq/icons/UlListIcon.vue'
+import OlListIcon from '@fabriq/icons/OlListIcon.vue'
+import ChevronDownIcon from '@fabriq/icons/ChevronDownIcon.vue'
 
 
 const CustomImage = Image.extend({

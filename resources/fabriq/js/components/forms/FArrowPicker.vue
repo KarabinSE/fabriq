@@ -43,6 +43,8 @@ export const buttonArrows = [
 </script>
 
 <script setup>
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+
 import ArrowPresenter from '@fabriq/components/forms/ArrowPresenter.vue'
 
 const props = defineProps({

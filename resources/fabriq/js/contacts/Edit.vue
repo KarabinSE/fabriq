@@ -145,12 +145,26 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FEditor from '@fabriq/components/forms/FEditor.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Contact from '@fabriq/models/Contact.js'
 import Tag from '@fabriq/models/Tag.js'
 import { useConfigStore } from '@fabriq/stores'
 
 export default {
+    components: { FButton, FEditor, FImageInput, FInput, FLabel, FSelect, FSwitch, FTab, FTabs, UiBadge, UiCard, UiSectionHeader },
     name: 'ContactsEdit',
     beforeRouteLeave (from, to, next) {
         setTimeout(() => {

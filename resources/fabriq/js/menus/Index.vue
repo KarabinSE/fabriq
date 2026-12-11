@@ -47,9 +47,14 @@
 </template>
 
 <script>
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import Menu from '@fabriq/models/Menu.js'
 
 export default {
+    components: { FTable, UiCard, UiSectionHeader },
     name: 'MenusIndex',
     data () {
         return {

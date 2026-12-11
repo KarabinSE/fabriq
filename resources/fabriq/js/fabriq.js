@@ -6,7 +6,6 @@ import 'v-calendar/style.css'
 
 import VCalendar from 'v-calendar'
 import BlockTypes from '@fabriq/block-types/index.js'
-import commonComponents from '@fabriq/components/common-components.js'
 import clickOutside from '@fabriq/directives/click-outside'
 import icons from '@fabriq/icons/index.js'
 
@@ -20,8 +19,7 @@ import { createPinia } from 'pinia'
 import { createVfm } from 'vue-final-modal'
 import Notifications from 'notiwind'
 import { autoAnimatePlugin } from '@formkit/auto-animate/vue'
-import { hasInjectionContext, inject, provide } from 'vue'
-import { reactive } from 'vue'
+import { hasInjectionContext, inject, reactive } from 'vue'
 
 const defaultColorsSchema = {
     button: [
@@ -93,7 +91,6 @@ const fabriqPlugin = {
             .use(vfm)
             .use(FontAwesomePlugin)
             .use(BlockTypes)
-            .use(commonComponents)
             .use(icons)
             .use(eventBus)
             .use(Notifications)

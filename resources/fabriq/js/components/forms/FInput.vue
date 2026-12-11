@@ -126,6 +126,9 @@
 </template>
 
 <script setup>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+
 import { computed, useSlots } from 'vue'
 import { useId } from 'vue'
 

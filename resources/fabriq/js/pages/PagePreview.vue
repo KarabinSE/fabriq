@@ -109,6 +109,8 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+
 import { useConfigStore, usePageStore, usePreviewStore } from '@fabriq/stores'
 import BlockList from '@fabriq/blocks/BlockList.vue'
 import { useStorage } from '@vueuse/core'

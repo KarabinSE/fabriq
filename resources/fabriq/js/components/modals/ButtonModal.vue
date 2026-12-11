@@ -112,6 +112,12 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FFileInput from '@fabriq/components/forms/FFileInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+
 import FArrowPicker from '@fabriq/components/forms/FArrowPicker.vue'
 import FLinkTypePicker from '@fabriq/components/forms/FLinkTypePicker.vue'
 import FColorPicker from '@fabriq/components/forms/FColorPicker.vue'

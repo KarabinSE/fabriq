@@ -155,6 +155,11 @@
 </template>
 
 <script setup>
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+
 import StatsBox from '@fabriq/dashboard/StatsBox.vue'
 import Article from '@fabriq/models/Article.js'
 import File from '@fabriq/models/File.js'

@@ -21,6 +21,9 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Page from '@fabriq/models/Page.js'
 import { useClipboard } from '@vueuse/core'

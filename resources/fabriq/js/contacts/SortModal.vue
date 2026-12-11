@@ -42,6 +42,9 @@
 </template>
 
 <script>
+import FModal from '@fabriq/components/forms/FModal.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+
 import { route } from '@/generated/helpers/route'
 import { toast } from '@fabriq/components/toast/toast'
 import Contact from '@fabriq/models/Contact'
@@ -51,9 +54,7 @@ import Draggable from 'vuedraggable'
 export default {
     name: 'SortModal',
 
-    components: {
-        Draggable,
-    },
+    components: { Draggable, FModal, UiBadge },
 
     props: {
         item: {

@@ -33,11 +33,21 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Image from '@fabriq/models/Image.js'
 
 export default {
     name: 'AddImageFromUrlModal',
+    components: {
+        FButton,
+        FInput,
+        FModal,
+    },
+
     props: {
         name: {
             type: String,

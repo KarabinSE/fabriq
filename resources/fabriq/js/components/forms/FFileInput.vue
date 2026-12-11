@@ -48,6 +48,8 @@
 </template>
 
 <script>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+
 import File from '@fabriq/models/File.js'
 import { useVfm } from 'vue-final-modal'
 import { useEventBus } from '@fabriq/services/eventBus'
@@ -56,6 +58,7 @@ import { createModal } from '@fabriq/helpers/utils'
 import FileModal from '@fabriq/files/FileModal.vue'
 
 export default {
+    components: { FLabel },
     name: 'FFileInput',
 
     props: {

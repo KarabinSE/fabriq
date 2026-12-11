@@ -81,6 +81,13 @@
 </template>
 
 <script>
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import SmartBlock from '@fabriq/models/SmartBlock.js'
 import * as formatters from '@fabriq/utils/formatters'
@@ -93,6 +100,7 @@ function defaultCreationObject () {
 }
 
 export default {
+    components: { FConfirmDropdown, FInput, CreateModal, FTable, UiCard, UiSectionHeader },
     name: 'SmartBlocksIndex',
 
     setup() {

@@ -127,11 +127,19 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import AuthenticatedUser from '@fabriq/models/AuthenticatedUser.js'
 import { useUserStore } from '@fabriq/stores'
 
 export default {
+    components: { FButton, FInput, FLabel, FUpload, UiCard, UiSectionHeader },
     name: 'ProfileSettings',
     beforeRouteLeave (from, to, next) {
         next()

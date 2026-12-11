@@ -58,6 +58,9 @@
 </template>
 
 <script setup>
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import { computedAsync } from '@vueuse/core'
 import axios from 'axios'
 

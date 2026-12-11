@@ -1,7 +1,9 @@
-@layer vfm;
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@layer vfm;
 @import './theme.css';
 @import './multiselect.css';
+@import './shad.css';
 @plugin "@tailwindcss/typography";
 
 @source '../js/**/*.{js,vue}';
@@ -30,11 +32,11 @@
 
     a,
     .link {
-        @apply font-semibold transition-colors duration-200 rounded-sm text-royal-500 hover:text-royal-700 focus:outline-none;
+        @apply font-semibold transition-colors duration-100 rounded-sm text-royal-500 hover:text-royal-700 focus:outline-none;
     }
 
     .fabriq-input {
-        @apply relative flex-1 block w-full px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-200 ease-out rounded-sm appearance-none ring-1 ring-gray-300;
+        @apply relative flex-1 block w-full px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-100 ease-out rounded-sm appearance-none ring-1 ring-gray-300;
     }
 
     .fabriq-input:disabled {
@@ -70,7 +72,7 @@
     }
 
     .fabriq-btn {
-        @apply text-sm font-semibold leading-none transition-colors duration-300 border-2 rounded-sm focus:outline-none focus:ring-2;
+        @apply text-sm font-semibold leading-none transition-colors duration-100 border-2 rounded-sm focus:outline-none focus:ring-2;
     }
 
     .btn-outline-royal {
