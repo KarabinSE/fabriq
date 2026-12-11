@@ -56,122 +56,52 @@
                                 thin
                             />
                         </RouterLink>
-                        <RouterLink
-                            class="relative block"
-                            :to="{name: 'notifications.index'}"
-                        >
-                            <div
-                                v-if="notifications.length > 0"
-                                class="absolute top-0 right-0 w-3 h-3 -mt-1 -mr-1 bg-red-400 rounded-full dot"
-                            />
-                            <UiAvatar
-                                :user="user"
-                                class="inline-block object-cover rounded-lg h-9 w-9"
-                            />
-                        </RouterLink>
                         <div>
                             <LogoutForm />
                         </div>
                     </div>
-                    <!-- <a class="shrink-0 block w-full group" href="#">
-                            <div class="flex items-center">
-                                <div>
-                                    <img
-                                        alt
-                                        class="inline-block rounded-full h-9 w-9"
-                                        :src="`https://unavatar.io/${user.email}`"
-                                    >
-                                </div>
-                                <div class="ml-3">
-                                    <p
-                                        class="text-sm font-medium text-gray-700 group-hover:text-gray-900"
-                                    >{{ user.name }}</p>
-                                    <p
-                                        class="text-xs font-medium text-gray-500 group-hover:text-gray-700"
-                                    >View profile</p>
-                                </div>
-                            </div>
-                        </a> -->
                 </div>
             </div>
         </div>
     </div>
 </template>
 
-<script>
-import UiLogo from '@fabriq/components/Logo.vue'
+<script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+
 import LogoutForm from '@fabriq/components/LogoutForm.vue'
 import { toast } from '@fabriq/components/toast/toast'
 import Developer from '@fabriq/models/Developer.js'
-import { useConfigStore, useUserStore, useRouteHistoryStore, useMenuStore } from '@fabriq/stores'
+import { useConfigStore, useUserStore, useMenuStore } from '@fabriq/stores'
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 
-export default {
-    name: 'UiDesktopSidebar',
-    components: {
-        UiLogo,
-        LogoutForm,
-    },
+const configStore = useConfigStore()
 
-    setup() {
-        const configStore = useConfigStore()
+const userStore = useUserStore()
 
-        const userStore = useUserStore()
+const menuStore = useMenuStore()
 
-        const menuStore = useMenuStore()
+const devMode = computed({
+    get: () => configStore.devMode,
+    set: (value) =>  configStore.setDevMode(value),
+})
 
-        const routeHistoryStore = useRouteHistoryStore()
+const isDev = computed(() => userStore.isDev)
+const menuItems = computed(() => menuStore.fullMenuItems)
+const user = computed(() => userStore.user)
 
-        return {
-            configStore,
-            userStore,
-            menuStore,
-            routeHistoryStore,
-        }
-    },
+const notifications = computed(() => userStore.notifications)
 
-    computed: {
-        devMode: {
-            get () {
-                return this.configStore.devMode
-            },
-
-            set (value) {
-                this.configStore.setDevMode(value)
-            },
-        },
-
-        isDev () {
-            return this.userStore.isDev
-        },
-
-        lastRoute () {
-            return this.routeHistoryStore.lastRoute
-        },
-
-        menuItems () {
-            return this.menuStore.fullMenuItems
-        },
-
-        user () {
-            return this.userStore.user
-        },
-
-        notifications () {
-            return this.userStore.notifications
-        },
-    },
-
-    methods: {
-        async bustCache () {
-            try {
-                await Developer.bustCache()
-                toast.success({
-                    title: 'Cache was nuked successfully! 😵',
-                })
-            } catch (error) {
-                console.error(error)
-            }
-        },
-    },
+async function bustCache () {
+    try {
+        await Developer.bustCache()
+        toast.success({
+            title: 'Cache was nuked successfully! 😵',
+        })
+    } catch (error) {
+        console.error(error)
+    }
 }
 </script>

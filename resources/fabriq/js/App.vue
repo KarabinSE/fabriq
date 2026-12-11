@@ -28,11 +28,6 @@
                         </RouterView>
                     </div>
                 </div>
-                <Transition name="fade">
-                    <div v-if="$route.meta.commentable">
-                        <CommentSection />
-                    </div>
-                </Transition>
             </main>
         </div>
     </div>
@@ -42,7 +37,6 @@
 import UiSidebar from '@fabriq/components/ui/UiSidebar.vue'
 import UiTopbar from '@fabriq/components/ui/UiTopbar.vue'
 import UiDesktopSidebar from '@fabriq/components/ui/UiDesktopSidebar.vue'
-import CommentSection from '@fabriq/comments/CommentSection.vue'
 import { useConfigStore, useUserStore } from '@fabriq/stores'
 import { KeepAlive } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
@@ -55,7 +49,6 @@ export default {
         UiSidebar,
         UiDesktopSidebar,
         UiTopbar,
-        CommentSection,
         ModalsContainer,
         ToastArea,
     },

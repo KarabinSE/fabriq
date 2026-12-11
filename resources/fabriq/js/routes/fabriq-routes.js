@@ -15,7 +15,6 @@ import MenusEdit from '@fabriq/menus/Edit.vue'
 import MenusIndex from '@fabriq/menus/Index.vue'
 import BroadcastMiddleware from '@fabriq/middleware/broadcast-middleware'
 import RolesMiddleware from '@fabriq/middleware/roles-middleware.js'
-import NotificationIndex from '@fabriq/notifications/Index.vue'
 import PagesEdit from '@fabriq/pages/Edit.vue'
 import PagesIndex from '@fabriq/pages/Index.vue'
 import SmartBlocksEdit from '@fabriq/smart-blocks/Edit.vue'
@@ -122,15 +121,6 @@ export default [
         path: '/admin/users/:id/edit',
         name: 'users.edit',
         component: UsersEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/notifications',
-        name: 'notifications.index',
-        component: NotificationIndex,
         meta: {
             middleware: RolesMiddleware,
             roles: ['admin'],
