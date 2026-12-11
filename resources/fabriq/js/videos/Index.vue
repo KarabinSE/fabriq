@@ -254,7 +254,7 @@ export default {
         this.eventBus.off('file-updated', this.fetchVideos)
         this.uploadInit = false
 
-        return
+        next()
     },
 
     setup() {

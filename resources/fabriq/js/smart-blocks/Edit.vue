@@ -205,7 +205,7 @@ export default {
         this.vfm.close('block-type-modal')
         this.eventBus.off('block-type-added', this.blockTypeAdded)
 
-        return
+        next()
     },
 
     setup () {

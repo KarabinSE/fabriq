@@ -150,7 +150,7 @@ export default {
     },
 
     beforeRouteLeave (from, to, next) {
-        return
+        next()
     },
 
     setup () {

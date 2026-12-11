@@ -177,7 +177,7 @@ export default {
     beforeRouteLeave (from, to, next) {
         this.vfm.close('menu-item-modal')
 
-        return
+        next()
     },
 
     setup () {

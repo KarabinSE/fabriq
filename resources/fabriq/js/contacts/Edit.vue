@@ -185,7 +185,7 @@ export default {
             this.contact.id = 0
         }, 300)
 
-        return
+        next()
     },
 
     setup () {

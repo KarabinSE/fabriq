@@ -259,7 +259,7 @@ export default {
         this.eventBus.off('file-updated', this.fetchFiles)
         this.uploadInit = false
 
-        return
+        next()
     },
 
     setup() {

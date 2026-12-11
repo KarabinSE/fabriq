@@ -512,7 +512,7 @@ onBeforeRouteLeave((from, to, next) => {
     eventBus.off('image-updated', fetchImages)
     uploadInit.value = false
 
-    return
+    next()
 })
 
 </script>
