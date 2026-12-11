@@ -3,61 +3,69 @@
         class="mt-4 bg-white rounded card @container/card"
         :class="noShadow ? 'border border-gray-200' : 'shadow-md'"
     >
-        <div
-            v-if="hasHeaderSlot"
-            :class="cn(
-                'flex items-center leading-none transition-colors duration-500 border-b justify-between cursor-pointer',
-                padding && 'px-4 md:px-6',
-                collapsedActive ? 'border-gray-200' : 'border-transparent',
-                cHeaderClasses,
-            )"
-            @click="toggleCollapsible"
+        <Accordion
+            v-if="collapsible"
+            v-model="accordionValue"
+            type="single"
+            collapsible
+            :unmount-on-hide="!hasMounted"
         >
-            <div class="text-xl font-light text-gray-700 w-full min-w-0">
-                <slot name="header" />
-            </div>
-            <div
-                v-if="collapsible"
-                class="shrink-0 pl-4"
+            <AccordionItem
+                value="card"
+                class="border-0"
             >
-                <AngleDownIcon
-                    class="block size-4 @xl/card:size-5 text-gray-800 transition-[colors,rotate] duration-300"
-                    :class="open ? '-rotate-180' : 'rotate-0'"
-                />
+                <AccordionTrigger
+                    v-if="hasHeaderSlot"
+                    :class="cn(
+                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-xl font-light text-gray-700 hover:no-underline w-full',
+                        padding && 'px-4 md:px-6',
+                        collapsedActive ? 'border-gray-200' : 'border-transparent',
+                        cHeaderClasses,
+                    )"
+                    :disabled="!hasHeaderSlot"
+                >
+                    <span class="w-full min-w-0">
+                        <slot name="header" />
+                    </span>
+                </AccordionTrigger>
+
+                <AccordionContent
+                    :class="cn(padding && 'p-6', 'duration-500')"
+                >
+                    <slot />
+                </AccordionContent>
+            </AccordionItem>
+        </Accordion>
+
+        <template v-else>
+            <div
+                v-if="hasHeaderSlot"
+                :class="cn(
+                    'flex items-center leading-none transition-colors duration-500 border-b justify-between',
+                    padding && 'px-4 md:px-6',
+                    cHeaderClasses,
+                )"
+            >
+                <div class="text-xl font-light text-gray-700 w-full min-w-0">
+                    <slot name="header" />
+                </div>
             </div>
-        </div>
-        <div
-            v-if="! collapsible"
-            :class="cn(padding && 'p-6')"
-        >
-            <slot />
-        </div>
-        <SlideUpDown
-            v-else
-            v-model="open"
-            duration="500"
-        >
             <div :class="cn(padding && 'p-6')">
                 <slot />
             </div>
-        </SlideUpDown>
+        </template>
     </div>
 </template>
 
 <script setup>
-import SlideUpDown from '@fabriq/plugins/SlideUpDown.vue'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@fabriq/components/ui/accordion'
 import { useUiStore } from '@fabriq/stores'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { cn } from '@fabriq/helpers/utils'
-import { onMounted, onUnmounted, ref, useSlots } from 'vue'
-import { computed } from 'vue'
+import {
+    onMounted, onUnmounted, ref, useSlots, computed,
+} from 'vue'
 
-
-const uiStore = useUiStore()
-const eventBus = useEventBus()
-const slots = useSlots()
-
-const emit = defineEmits(['before-open', 'before-close'])
 
 defineOptions({
     name: 'UiCard',
@@ -101,9 +109,32 @@ const props = defineProps({
     },
 })
 
+const emit = defineEmits(['before-open', 'before-close'])
+const hasMounted = ref(false)
+
+onMounted(() => {
+    // lazy load the content, since FEditor content mounts after height is calculated
+    setTimeout(() => {
+        hasMounted.value = true
+    }, 1)
+})
+
+const uiStore = useUiStore()
+const eventBus = useEventBus()
+const slots = useSlots()
+
 const open = ref(false)
-const delayOpen = ref(false)
-const animationDuration = ref(500)
+const accordionValue = computed({
+    get: () => open.value ? 'card' : '',
+    set: value => {
+        if (props.identifier) {
+            uiStore.toggleOpenCard(props.identifier)
+        }
+
+
+        (value ? openCollapsible : closeCollapsible)()
+    },
+})
 
 const hasHeaderSlot = computed(() => !!slots.header)
 const collapsedActive = computed(() => props.collapsible && open.value)
@@ -131,11 +162,7 @@ onMounted(() => {
     }
 
     if (props.identifier && uiStore.openCards.includes(props.identifier)) {
-        animationDuration.value = 0
         open.value = true
-        setTimeout(() => {
-            animationDuration.value = 500
-        }, 100)
     }
 })
 
@@ -171,13 +198,4 @@ function closeCollapsible (shouldEmit = true) {
     open.value = false
 }
 
-function toggleCollapsible () {
-    if (props.identifier) {
-        uiStore.toggleOpenCard(props.identifier)
-    }
-
-    open.value
-        ? closeCollapsible()
-        : openCollapsible()
-}
 </script>

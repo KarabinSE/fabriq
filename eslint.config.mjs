@@ -1,4 +1,5 @@
 import vue from 'eslint-plugin-vue'
+import globals from 'globals'
 
 export default [
     ...vue.configs['flat/recommended'],
@@ -12,6 +13,12 @@ export default [
         },
     },
     {
+        languageOptions: {
+            sourceType: 'module',
+            globals: {
+                ...globals.browser,
+            },
+        },
         rules: {
             'vue/no-v-text-v-html-on-component': ['warn', {
                 'allow': ['H1', 'H2', 'H3', 'H4', 'H5', 'H6'],
