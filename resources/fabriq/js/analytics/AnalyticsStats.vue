@@ -79,8 +79,8 @@
 import UiCard from '@fabriq/components/ui/UiCard.vue'
 
 export default {
-    components: { UiCard },
     name: 'AnalyticsStats',
+    components: { UiCard },
 
     props: {
         data: {

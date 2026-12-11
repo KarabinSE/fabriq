@@ -1,7 +1,9 @@
 <template>
     <div
-        class="mt-4 bg-white rounded card @container/card"
-        :class="noShadow ? 'border border-gray-200' : 'shadow-md'"
+        :class="cn(
+            'mt-4 bg-white rounded card @container/card ring ring-gray-200',
+            noShadow ? '' : 'shadow-lg shadow-gray-200'
+        )"
     >
         <Accordion
             v-if="collapsible"

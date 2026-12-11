@@ -9,7 +9,21 @@
 @source '../js/**/*.{js,vue}';
 @source '../views/**/*.blade.php';
 
+:root {
+    --menu-mobile-height: 4rem;
+    --menu-expanded: 18rem;
+    --menu-collapsed: 3.3rem;
+}
+
+.lucide {
+    stroke-width: 1.25;
+}
+
 @layer base {
+    html {
+        @apply bg-linear-115 from-white from-20% to-royal-400;
+    }
+
     .fade-enter-active,
     .fade-leave-active {
         transition: opacity 0.2s ease;

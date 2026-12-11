@@ -1,124 +1,78 @@
 <template>
-    <div class="flex h-screen overflow-hidden antialiased bg-gray-50">
-        <UiSidebar />
-        <UiDesktopSidebar />
-        <UiTopbar />
-        <ModalsContainer />
-        <ToastArea />
+    <ModalsContainer />
+    <ToastArea />
 
-        <div class="flex flex-col flex-1 w-0 mt-12 overflow-hidden lg:mt-0">
-            <main
-                class="relative flex-1 overflow-y-auto focus:outline-none scrollbar-gutter-stable"
-                tabindex="0"
-            >
-                <div class="py-6">
-                    <div class="px-4 pb-24 mx-auto max-w-10xl sm:px-6 md:px-8">
-                        <RouterView v-slot="{ Component }">
-                            <Transition
-                                mode="out-in"
-                                name="fade"
-                            >
-                                <KeepAlive>
-                                    <component
-                                        :is="Component"
-                                        :key="$route.fullPath"
-                                    />
-                                </KeepAlive>
-                            </Transition>
-                        </RouterView>
-                    </div>
+    <div class="flex-1 lg:grid lg:grid-cols-[var(--nav-width)_auto] min-h-0 duration-500 overflow-hidden h-screen">
+        <Navigation />
+
+        <main
+            class="relative flex-1 focus:outline-none rounded border bg-white/90 overflow-hidden m-2 ml-0"
+            tabindex="0"
+        >
+            <div class="py-6 overflow-y-auto scrollbar-gutter-stable h-full">
+                <div class="px-4 pb-24 mx-auto max-w-10xl sm:px-6 md:px-8">
+                    <RouterView v-slot="{ Component }">
+                        <Transition
+                            mode="out-in"
+                            name="fade"
+                        >
+                            <KeepAlive>
+                                <component
+                                    :is="Component"
+                                    :key="route.fullPath"
+                                />
+                            </KeepAlive>
+                        </Transition>
+                    </RouterView>
                 </div>
-            </main>
-        </div>
+            </div>
+        </main>
     </div>
 </template>
 
-<script>
-import UiSidebar from '@fabriq/components/ui/UiSidebar.vue'
-import UiTopbar from '@fabriq/components/ui/UiTopbar.vue'
-import UiDesktopSidebar from '@fabriq/components/ui/UiDesktopSidebar.vue'
+<script setup>
 import { useConfigStore, useUserStore } from '@fabriq/stores'
-import { KeepAlive } from 'vue'
+import { computed, KeepAlive, onBeforeMount } from 'vue'
 import { ModalsContainer } from 'vue-final-modal'
 import ToastArea from '@fabriq/components/toast/ToastArea.vue'
-import { useEventBus } from '@fabriq/services/eventBus'
+import { useRoute } from 'vue-router'
+import Navigation from '@fabriq/components/navigation/Navigation.vue'
 
-export default {
-    name: 'App',
-    components: {
-        UiSidebar,
-        UiDesktopSidebar,
-        UiTopbar,
-        ModalsContainer,
-        ToastArea,
-    },
+const userStore = useUserStore()
+const configStore = useConfigStore()
+const route = useRoute()
 
-    setup () {
-        const userStore = useUserStore()
-        const eventBus = useEventBus()
-        const configStore = useConfigStore()
+const activeLocale = computed({
+    get: () => configStore.activeLocale,
+    set: (value) =>  configStore.setActiveLocale(value),
+})
 
-        return {
-            userStore,
-            configStore,
-            eventBus,
-        }
-    },
+onBeforeMount(async () => {
+    activeLocale.value = 'sv'
+    startPoll()
+    await Promise.all([
+        userStore.index(),
+        configStore.index(),
+    ])
+})
 
-    data () {
-        return {
-            countdown: 0,
-            cancelReload: false,
-        }
-    },
+function startPoll () {
+    // if($echo) {
+    //     // Listen to private user events
 
-    computed: {
-        user () {
-            return this.userStore.user
-        },
+    //     listenToEchoEvents()
 
-        userRoles () {
-            return this.userStore.roles
-        },
+    //     return
+    // }
+}
 
-        activeLocale: {
-            get () {
-                return this.configStore.activeLocale
-            },
+function listenToEchoEvents() {
+    // const wsPrefix = window.fabriqCms.pusher.ws_prefix
 
-            set (value) {
-                this.configStore.setActiveLocale(value)
-            },
-        },
-    },
-
-    async created () {
-        this.activeLocale = 'sv'
-        await this.userStore.index()
-        this.configStore.index()
-        this.startPoll()
-    },
-
-    methods: {
-        startPoll () {
-            if(this.$echo) {
-                // Listen to private user events
-
-                this.listenToEchoEvents()
-
-                return
-            }
-        },
-
-        listenToEchoEvents() {
-            const wsPrefix = window.fabriqCms.pusher.ws_prefix
-
-            this.$echo.channel(`${wsPrefix}.media`)
-                .listen('.media-finished-processing', (event) => {
-                    console.log(event)
-                    this.eventBus.emit('media-finished-processing', event)
-                })
-        },
-    },
+    // $echo.channel(`${wsPrefix}.media`)
+    //     .listen('.media-finished-processing', (event) => {
+    //         console.log(event)
+    //         eventBus.emit('media-finished-processing', event)
+    //     })
 }
 </script>

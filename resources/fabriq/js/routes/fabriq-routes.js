@@ -62,76 +62,96 @@ export default [
     },
     {
         path: '/admin/pages',
-        name: 'pages.index',
-        component: PagesIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'pages.index',
+                component: PagesIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'pages.edit',
+                component: PagesEdit,
+                meta: {
+                    middleware: [RolesMiddleware, BroadcastMiddleware],
+                    roles: ['admin'],
+                    broadcastName: 'page',
+                },
+            },
+        ],
     },
     {
         path: '/admin/globals',
-        name: 'globals.index',
-        component: GlobalsIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/globals/:handle/edit',
-        name: 'globals.edit',
-        component: GlobalsEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/pages/:id/edit',
-        name: 'pages.edit',
-        component: PagesEdit,
-        meta: {
-            middleware: [RolesMiddleware, BroadcastMiddleware],
-            roles: ['admin'],
-            broadcastName: 'page',
-        },
+        children: [
+            {
+                path: '',
+                name: 'globals.index',
+                component: GlobalsIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':handle/edit',
+                name: 'globals.edit',
+                component: GlobalsEdit,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/users',
-        name: 'users.index',
-        component: UsersIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/users/:id/edit',
-        name: 'users.edit',
-        component: UsersEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'users.index',
+                component: UsersIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'users.edit',
+                component: UsersEdit,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/menus',
-        name: 'menus.index',
-        component: MenusIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/menus/:id/edit',
-        name: 'menus.edit',
-        component: MenusEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'menus.index',
+                component: MenusIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'menus.edit',
+                component: MenusEdit,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/media/images',
@@ -144,21 +164,26 @@ export default [
     },
     {
         path: '/admin/articles',
-        name: 'articles.index',
-        component: ArticlesIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/articles/:id/edit',
-        name: 'articles.edit',
-        component: ArticlesEdit,
-        meta: {
-            middleware: [RolesMiddleware],
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'articles.index',
+                component: ArticlesIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'articles.edit',
+                component: ArticlesEdit,
+                meta: {
+                    middleware: [RolesMiddleware],
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/calendar',
@@ -171,21 +196,26 @@ export default [
     },
     {
         path: '/admin/contacts',
-        name: 'contacts.index',
-        component: ContactIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/contacts/:id/edit',
-        name: 'contacts.edit',
-        component: ContactEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'contacts.index',
+                component: ContactIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'contacts.edit',
+                component: ContactEdit,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/media/files',
@@ -207,39 +237,49 @@ export default [
     },
     {
         path: '/admin/smart-blocks',
-        name: 'smartBlocks.index',
-        component: SmartBlocksIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
-    },
-    {
-        path: '/admin/smart-blocks/:id/edit',
-        name: 'smartBlocks.edit',
-        component: SmartBlocksEdit,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'smartBlocks.index',
+                component: SmartBlocksIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'smartBlocks.edit',
+                component: SmartBlocksEdit,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['admin'],
+                },
+            },
+        ],
     },
     {
         path: '/admin/block-types',
-        name: 'blockTypes.index',
-        component: BlockTypesIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['dev'],
-        },
-    },
-    {
-        path: '/admin/block-types/:id/edit',
-        name: 'blockTypes.edit',
-        component: BlockTypesIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['dev'],
-        },
+        children: [
+            {
+                path: '',
+                name: 'blockTypes.index',
+                component: BlockTypesIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['dev'],
+                },
+            },
+            {
+                path: ':id/edit',
+                name: 'blockTypes.edit',
+                component: BlockTypesIndex,
+                meta: {
+                    middleware: RolesMiddleware,
+                    roles: ['dev'],
+                },
+            },
+        ],
     },
     {
         name: 'errors.404',

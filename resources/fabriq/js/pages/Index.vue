@@ -45,93 +45,85 @@
                 object
             />
         </CreateModal>
-        <UiCard
-            class="pb-4"
+
+        <div
+            v-if="pageTree.length === 0"
+            class="flex items-center justify-center h-48 border-2 bg-white border-dashed rounded border-royal-200"
         >
-            <template #header>
-                <div class="flex justify-between ">
-                    Sidor
+            <div class="flex flex-col items-center">
+                <div class="mb-4 text-xl font-light">
+                    Inga sidor har lagts till ännu
+                </div>
+                <button
+                    class="flex items-center text-sm link"
+                    @click="vfm.open('createPageModal')"
+                >
+                    <PlusIcon class="size-5 mr-2" />Lägg till sida
+                </button>
+            </div>
+        </div>
+        <Draggable
+            v-model="pageTree"
+            tree-line
+            trigger-class="drag-item"
+            keep-placholder
+            @change="updateTree"
+        >
+            <template
+                #default="{ node }"
+            >
+                <div class="flex items-center w-full justify-between  text-sm border border-gray-300 rounded group py-2 pl-2 pr-4 mb-2 bg-white">
+                    <div class="flex items-center">
+                        <GripVerticalIcon class="w-4 h-4 ml-1 mr-2 text-gray-300 drag-item cursor-grab" />
+
+                        <div
+                            :class="node.published ? 'bg-green-400' : 'bg-gray-300'"
+                            class="w-2 h-2 rounded-full mr-2"
+                        />
+                        <RouterLink :to="{ name: 'pages.edit', params: {id: node.id } }">
+                            {{ node.name }}
+                        </RouterLink>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-end space-x-4 ">
+                            <div class="font-medium text-gray-400">
+                                <UiBadge class="mr-8">
+                                    {{ node.template.name }}
+                                </UiBadge>
+                            </div>
+                            <button
+                                v-tooltip="'Klona sida'"
+                                class="focus:outline-none"
+                                @click.stop="clonePage(item)"
+                            >
+                                <CloneIcon
+                                    thin
+                                    class="h-5"
+                                />
+                            </button>
+                            <RouterLink
+                                :to="{name: 'pages.edit', params: {id: node.id }}"
+                                class="flex items-center justify-end link"
+                            >
+                                <PenToSquareIcon
+                                    thin
+                                    class="w-5 h-5 text-gray-800"
+                                />
+                            </RouterLink>
+                            <FConfirmDropdown
+                                confirm-question="Vill du ta bort denna sida?"
+                                @confirmed="deletePage(node)"
+                            >
+                                <TrashIcon
+                                    class="w-5 h-5 mt-1 text-gray-800 hover:text-red-500"
+                                    thin
+                                />
+                            </FConfirmDropdown>
+                        </div>
+                    </div>
                 </div>
             </template>
-            <div
-                v-if="pageTree.length === 0"
-                class="flex items-center justify-center h-48 border-2 border-dashed rounded border-royal-200"
-            >
-                <div class="flex flex-col items-center">
-                    <div class="mb-4 text-xl font-light">
-                        Inga sidor har lagts till ännu
-                    </div>
-                    <button
-                        class="flex items-center text-sm link"
-                        @click="vfm.open('createPageModal')"
-                    >
-                        <PlusIcon class="size-5 mr-2" />Lägg till sida
-                    </button>
-                </div>
-            </div>
-            <Draggable
-                v-model="pageTree"
-                tree-line
-                trigger-class="drag-item"
-                keep-placholder
-                @change="updateTree"
-            >
-                <template
-                    #default="{ node }"
-                >
-                    <div class="flex items-center w-full justify-between  text-sm border border-gray-300 rounded group py-2 px-2 mb-2">
-                        <div class="flex items-center">
-                            <GripVerticalIcon class="w-4 h-4 ml-1 mr-2 text-gray-300 drag-item cursor-grab" />
-
-                            <div
-                                :class="node.published ? 'bg-green-400' : 'bg-gray-300'"
-                                class="w-2 h-2 rounded-full mr-2"
-                            />
-                            <RouterLink :to="{ name: 'pages.edit', params: {id: node.id } }">
-                                {{ node.name }}
-                            </RouterLink>
-                        </div>
-                        <div>
-                            <div class="flex items-center justify-end space-x-4 ">
-                                <div class="font-medium text-gray-400">
-                                    <UiBadge class="mr-8">
-                                        {{ node.template.name }}
-                                    </UiBadge>
-                                </div>
-                                <button
-                                    v-tooltip="'Klona sida'"
-                                    class="focus:outline-none"
-                                    @click.stop="clonePage(item)"
-                                >
-                                    <CloneIcon
-                                        thin
-                                        class="h-5"
-                                    />
-                                </button>
-                                <RouterLink
-                                    :to="{name: 'pages.edit', params: {id: node.id }}"
-                                    class="flex items-center justify-end link"
-                                >
-                                    <PenToSquareIcon
-                                        thin
-                                        class="w-5 h-5 text-gray-800"
-                                    />
-                                </RouterLink>
-                                <FConfirmDropdown
-                                    confirm-question="Vill du ta bort denna sida?"
-                                    @confirmed="deletePage(node)"
-                                >
-                                    <TrashIcon
-                                        class="w-5 h-5 mt-1 text-gray-800 hover:text-red-500"
-                                        thin
-                                    />
-                                </FConfirmDropdown>
-                            </div>
-                        </div>
-                    </div>
-                </template>
-            </Draggable>
-        </UiCard>
+        </Draggable>
     </div>
 </template>
 
@@ -141,7 +133,6 @@ import FInput from '@fabriq/components/forms/FInput.vue'
 import FSelect from '@fabriq/components/forms/FSelect.vue'
 import CreateModal from '@fabriq/components/modals/CreateModal.vue'
 import UiBadge from '@fabriq/components/ui/UiBadge.vue'
-import UiCard from '@fabriq/components/ui/UiCard.vue'
 import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 import { Draggable } from '@he-tree/vue'
@@ -169,7 +160,6 @@ export default {
         FSelect,
         CreateModal,
         UiBadge,
-        UiCard,
         UiSectionHeader,
     },
 
