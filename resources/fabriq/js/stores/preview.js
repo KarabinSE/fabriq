@@ -65,7 +65,7 @@ export const usePreviewStore = defineStore('preview', () => {
 
             previewUrl.value = data.preview_url
 
-            if(previewVisible.value) {
+            if(iframeReference.value) {
                 postToIframe(iframeReference.value)
             }
         } catch (error) {
@@ -75,7 +75,9 @@ export const usePreviewStore = defineStore('preview', () => {
 
     function postToIframe() {
         if(!iframeReference.value) {
-            throw new MissingIFrameError()
+            console.trace(new MissingIFrameError())
+
+            return
         }
 
         const targetOrigin = new URL(previewUrl.value).origin

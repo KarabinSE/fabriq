@@ -68,13 +68,18 @@
                             <div class="flex preview-panel-right relative @4xl/preview:min-w-sm">
                                 <!-- resize handle -->
                                 <div
-                                    class="hidden @4xl/preview:flex items-center cursor-ew-resize pr-1.5 group"
+                                    ref="resizeHandle"
+                                    :class="[
+                                        'hidden @4xl/preview:flex items-center cursor-ew-resize mx-2 px-1.5 group relative',
+                                        '*:delay-200 *:transition-colors *:pointer-events-none',
+                                        '*:absolute *:-translate-x-1/2 *:left-1/2',
+                                    ]"
                                     @mousedown="startResize"
                                 >
-                                    <div
-                                        ref="resizeHandle"
-                                        class="h-10 w-1.5 rounded-md bg-gray-200 group-hover:bg-gray-300 transition-colors"
-                                    />
+                                    <div class="w-2 py-2 rounded-md bg-gray-200 flex justify-center items-center group-data-active:brightness-90 z-1">
+                                        <EllipsisIcon class="text-gray-500 rotate-90 -mx-0.5" />
+                                    </div>
+                                    <div class="inset-bs-12 inset-be-4 w-[3px] rounded-full group-hover:bg-gray-200 group-data-active:bg-gray-200 z-0" />
                                 </div>
 
                                 <div
@@ -168,19 +173,19 @@ function calcResize(event) {
 }
 
 function startResize() {
-    document.body.classList.add('cursor-ew-resize')
-    document.body.classList.add('pointer-events-none')
-    document.body.classList.add('select-none')
-    resizeHandle.value.classList.add('bg-gray-400!')
+    document.documentElement.classList.add('cursor-ew-resize')
+    document.documentElement.classList.add('pointer-events-none')
+    document.documentElement.classList.add('select-none')
+    resizeHandle.value.setAttribute('data-active', 'true')
     window.addEventListener('mousemove', calcResize)
     window.addEventListener('mouseup', stopResize)
 }
 
 function stopResize () {
-    document.body.classList.remove('cursor-ew-resize')
-    document.body.classList.remove('pointer-events-none')
-    document.body.classList.remove('select-none')
-    resizeHandle.value.classList.remove('bg-gray-400!')
+    document.documentElement.classList.remove('cursor-ew-resize')
+    document.documentElement.classList.remove('pointer-events-none')
+    document.documentElement.classList.remove('select-none')
+    resizeHandle.value.removeAttribute('data-active')
     window.removeEventListener('mousemove', calcResize)
     window.removeEventListener('mouseup', stopResize)
 }

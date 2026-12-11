@@ -10,10 +10,9 @@
         <div
             class="py-2 bg-gray- border border-b-0 border-gray-200 rounded-t-xl"
         >
-            <div class="text-gray-600 f-menu-bar focus:outline-none ring-gray-300 focus:ring-gray-800">
+            <div class="f-menu-bar **:text-gray-600 focus:outline-none ring-gray-300 focus:ring-gray-800">
                 <div
-                    :class="{'sticky top-0': sticky}"
-                    class="flex flex-wrap items-center px-2 gap-1 "
+                    class="flex flex-wrap items-center px-2 gap-1 [&_svg]:stroke-2"
                 >
                     <button
                         v-tooltip="'Fetstil'"
@@ -40,7 +39,7 @@
                         class="leading-none menubar__button"
                         @click="editor.chain().focus().toggleStrike().run()"
                     >
-                        <StrikeThroughIcon class="size-4" />
+                        <StrikethroughIcon class="size-4" />
                     </button>
                     <button
                         v-tooltip="'Understruken'"
@@ -66,7 +65,7 @@
                             class="leading-none menubar__button"
                             type="button"
                         >
-                            <LinkIcon class="size-5" />
+                            <LinkIcon class="size-4" />
                         </button>
 
                         <template #popper="{ hide }">
@@ -154,7 +153,7 @@
                     >
                         <TextSlashIcon class="size-4" />
                     </button>
-                    <div class="h-6 bg-gray-300 w-px mx-1" />
+                    <!-- <div class="h-6 bg-gray-300 w-px mx-1" /> -->
                     <Dropdown
                         ref="headingDropdown"
                         strategy="fixed"
@@ -176,7 +175,7 @@
                                 class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                 aria-label="Välj rubriknivå"
                             >
-                                <AngleDownIcon class="size-2.5" />
+                                <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
                             </button>
                         </div>
 
@@ -224,7 +223,7 @@
                         </template>
                     </Dropdown>
 
-                    <div class="h-6 bg-gray-300 w-px mx-1" />
+                    <!-- <div class="h-6 bg-gray-300 w-px mx-1" /> -->
                     <Dropdown
                         strategy="fixed"
                         placement="bottom-start"
@@ -249,7 +248,7 @@
                                 class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                 aria-label="Välj textjustering"
                             >
-                                <AngleDownIcon class="size-2.5" />
+                                <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
                             </button>
                         </div>
                         <template #popper="{ hide }">
@@ -313,7 +312,7 @@
                                 class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                 aria-label="Välj listtyp"
                             >
-                                <AngleDownIcon class="size-2.5" />
+                                <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
                             </button>
                         </div>
                         <template #popper="{ hide }">
@@ -338,7 +337,7 @@
                         </template>
                     </Dropdown>
 
-                    <div class="h-6 bg-gray-300 w-px mx-1" />
+                    <!-- <div class="h-6 bg-gray-300 w-px mx-1" /> -->
                     <button
                         v-tooltip="'Infoga bild'"
                         class="menubar__button"
@@ -402,7 +401,7 @@
 
                     <div
                         v-if="editor.isActive('table')"
-                        class="flex flex-wrap items-center px-2 space-x-2 table-controls"
+                        class="flex flex-wrap items-center px-2 gap-1 table-controls [&_svg]:stroke-2"
                     >
                         <p class="-ml-2 text-xs leading-none">
                             Tabellkontroller
@@ -414,7 +413,7 @@
                         >
                             <svg
                                 viewBox="0 0 24 24"
-                                class="size-5"
+                                class="size-4"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
                             >
@@ -433,7 +432,7 @@
                             </svg>
                         </button>
                         <button
-                            v-tooltip="'Lägg till kolumn före denna'"
+                            v-tooltip="'Lägg till kolumn till vänster'"
                             class="menubar__button"
                             tabindex="-1"
                             @click="editor.chain().focus().addColumnBefore().run()"
@@ -441,7 +440,7 @@
                             <svg
                                 width="24"
                                 height="24"
-                                class="size-5"
+                                class="size-4"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -459,7 +458,7 @@
                             </svg>
                         </button>
                         <button
-                            v-tooltip="'Lägg till kolumn efter denna'"
+                            v-tooltip="'Lägg till kolumn till höger'"
                             class="menubar__button"
                             tabindex="-1"
                             @click="editor.chain().focus().addColumnAfter().run()"
@@ -467,7 +466,7 @@
                             <svg
                                 width="24"
                                 height="24"
-                                class="size-5"
+                                class="size-4"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -493,7 +492,7 @@
                             <svg
                                 width="24"
                                 height="24"
-                                class="size-5"
+                                class="size-4"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
@@ -520,7 +519,7 @@
                                 width="24"
                                 height="24"
                                 viewBox="0 0 24 24"
-                                class="size-5"
+                                class="size-4"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
                             >
@@ -546,7 +545,7 @@
                             <TableHeadIcon class="size-4" />
                         </button>
                         <button
-                            v-tooltip="'Lägg till rad efer'"
+                            v-tooltip="'Lägg till rad under'"
                             class="menubar__button"
                             tabindex="-1"
                             @click="editor.chain().focus().addRowAfter().run()"
@@ -556,7 +555,7 @@
                                 height="24"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                class="size-5"
+                                class="size-4"
                                 xmlns="http://www.w3.org/2000/svg"
                             >
                                 <path
@@ -583,7 +582,7 @@
                                 width="24"
                                 height="24"
                                 viewBox="0 0 24 24"
-                                class="size-5"
+                                class="size-4"
                                 fill="none"
                                 xmlns="http://www.w3.org/2000/svg"
                             >
@@ -606,14 +605,14 @@
                         >
                             <svg
                                 id="icon--delete_row"
-                                class="h-4 fill-current"
+                                class="size-4 fill-current"
                                 viewBox="0 0 24 24"
                             >
                                 <path d="M2 19a3 3 0 003 3h14a3 3 0 003-3V5a3 3 0 00-3-3H5a3 3 0 00-3 3v14zm-2 0V5a5 5 0 015-5h14a5 5 0 015 5v14a5 5 0 01-5 5H5a5 5 0 01-5-5zm12-9a1 1 0 011 1v2a1 1 0 01-2 0v-2a1 1 0 011-1zm0 6a1 1 0 011 1v3a1 1 0 01-2 0v-3a1 1 0 011-1zm0-13a1 1 0 011 1v3a1 1 0 01-2 0V4a1 1 0 011-1z" />
                             </svg>
                         </button>
                     </div>
-                    <div class="h-6 bg-gray-300 w-px mx-1" />
+                    <!-- <div class="h-6 bg-gray-300 w-px mx-1" /> -->
 
                     <button
                         v-tooltip="'Ångra'"
@@ -635,13 +634,14 @@
                 </div>
             </div>
         </div>
+
         <EditorContent
-            :data-disabled="inputDisabled"
-            :disabled="inputDisabled"
+            :data-disabled="disabled"
+            :disabled="disabled"
             :editor="editor"
             :class="[
-                'f-editor w-full duration-300 ease-out border border-gray-300 rounded-b focus:outline-none hover:border-gray-400 focus-within:!border-gray-800 ring-inset ring-gray-800',
-                inputDisabled ? 'pointer-events-none bg-gray-50 cursor-not-allowed' : 'bg-white'
+                'f-editor w-full duration-300 ease-out border border-gray-300 rounded-b focus:outline-none hover:border-gray-400 focus-within:border-gray-800! ring-inset ring-gray-800',
+                disabled ? 'pointer-events-none bg-gray-50 cursor-not-allowed' : 'bg-white'
             ]"
         />
         <HelpText v-if="helpText">
@@ -664,531 +664,479 @@ import FileAPI from '@fabriq/models/File.js'
 import ImageAPI from '@fabriq/models/Image.js'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
-import Table from '@tiptap/extension-table'
-import TableCell from '@tiptap/extension-table-cell'
-import TableHeader from '@tiptap/extension-table-header'
-import TableRow from '@tiptap/extension-table-row'
+import { TableKit } from '@tiptap/extension-table'
 import TextAlign from '@tiptap/extension-text-align'
 import Typography from '@tiptap/extension-typography'
-import Underline from '@tiptap/extension-underline'
 import StarterKit from '@tiptap/starter-kit'
-import { Editor, EditorContent } from '@tiptap/vue-3'
+import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { Dropdown } from 'floating-vue'
 import { createModal } from '@fabriq/helpers/utils'
 import FMediaPicker from '@fabriq/components/forms/FMediaPicker.vue'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import PresentationScreenIcon from '@fabriq/icons/PresentationScreenIcon.vue'
-import AngleDownIcon from '@fabriq/icons/AngleDownIcon.vue'
-import TextSlashIcon from '@fabriq/icons/TextSlashIcon.vue'
-import LinkIcon from '@fabriq/icons/LinkIcon.vue'
-import BoldIcon from '@fabriq/icons/BoldIcon.vue'
-import ItalicIcon from '@fabriq/icons/ItalicIcon.vue'
-import StrikeThroughIcon from '@fabriq/icons/StrikeThroughIcon.vue'
-import UnderlineIcon from '@fabriq/icons/UnderlineIcon.vue'
 import AlignLeftIcon from '@fabriq/icons/AlignLeftIcon.vue'
 import AlignCenterIcon from '@fabriq/icons/AlignCenterIcon.vue'
 import AlignRightIcon from '@fabriq/icons/AlignRightIcon.vue'
 import AlignJustifyIcon from '@fabriq/icons/AlignJustifyIcon.vue'
 import UlListIcon from '@fabriq/icons/UlListIcon.vue'
 import OlListIcon from '@fabriq/icons/OlListIcon.vue'
-import ChevronDownIcon from '@fabriq/icons/ChevronDownIcon.vue'
+import { ChevronDown } from '@lucide/vue'
+import { BoldIcon } from '@lucide/vue'
+import { ItalicIcon } from '@lucide/vue'
+import { StrikethroughIcon } from '@lucide/vue'
+import { UnderlineIcon } from '@lucide/vue'
+import { LinkIcon } from '@lucide/vue'
 
+defineOptions({ name: 'FEditor' })
 
-const CustomImage = Image.extend({
-    addAttributes () {
-        return {
-            src: {
-                default: null,
-            },
-            alt: {
-                default: null,
-            },
-            title: {
-                default: null,
-            },
-            height: {
-                default: null,
-            },
-            width: {
-                default: null,
-            },
-            srcset: {
-                default: null,
-            },
-            onload: {
-                default: null,
-            },
-            sizes: {
-                default: null,
-            },
-        }
+defineProps({
+    label: {
+        type: String,
+        default: 'Innehåll',
+    },
+    sticky: {
+        type: Boolean,
+        default: false,
+    },
+    name: {
+        type: String,
+        default: 'name',
+    },
+    helpText: {
+        type: String,
+        default: '',
+    },
+    disabled: {
+        type: Boolean,
+        default: false,
     },
 })
+
+const eventBus = useEventBus()
 
 const CustomLink = Link.extend({
     addAttributes () {
         return {
-            href: {
-                default: '',
-            },
-            src: {
-                default: null,
-            },
-            alt: {
-                default: null,
-            },
-            title: {
-                default: null,
-            },
-            target: {
-                default: '_self',
-            },
-            'data-filename': {
-                default: 'hehe',
-            },
-            'data-type': {
-                default: '',
-            },
-            download: {
-                default: null,
-            },
+            href: { default: '' },
+            src: { default: null },
+            alt: { default: null },
+            title: { default: null },
+            target: { default: '_self' },
+            'data-filename': { default: '' },
+            'data-type': { default: '' },
+            download: { default: null },
         }
     },
 })
 
-export default {
-    name: 'FEditor',
-    components: {
-        EditorContent,
-        Dropdown,
-    },
+const model = defineModel({
+    type: null,
+    required: true,
+})
 
-    props: {
-        label: {
-            type: String,
-            default: 'Innehåll',
-        },
+model.value ??= ''
 
-        modelValue: {
-            type: [String, null],
-            default: '',
-        },
+const headingDropdownRef = useTemplateRef('headingDropdown')
+const linkdropdownRef = useTemplateRef('linkdropdown')
+const iframedropdownRef = useTemplateRef('iframedropdown')
 
-        sticky: {
-            type: Boolean,
-            default: false,
-        },
-
-        alignmentControls: {
-            type: Boolean,
-            default: false,
-        },
-
-        name: {
-            type: String,
-            default: 'name',
-        },
-
-        helpText: {
-            type: String,
-            default: '',
-        },
-
-        disabled: {
-            type: Boolean,
-            default: false,
-        },
-    },
-
-    emits: ['update:model-value'],
-
-    setup() {
-        const eventBus = useEventBus()
-
-        return {
-            eventBus,
-        }
-    },
-
-    data () {
-        return {
-            editor: null,
-            linkUrl: null,
-            embedCode: '',
-            linkMenuIsActive: false,
-            linkOpenNewTab: false,
-            pop: false,
-            isEditing: false,
-            pickerOpen: false,
-            pickerType: 'image',
-            attachedFileName: '',
-            linkType: 'link',
-            tabIdentifier: Math.random().toString(20).substr(2, 6),
-        }
-    },
-
-    computed: {
-        inputDisabled() {
-            return this.disabled
-        },
-
-        currentHeadingLevel() {
-            return [1, 2, 3, 4].find(level => this.editor?.isActive('heading', {
-                level,
-            })) ?? null
-        },
-
-        headingLabel() {
-            return this.currentHeadingLevel ? `Rubrik ${this.currentHeadingLevel}` : 'Normal'
-        },
-
-        currentTextAlignment() {
-            return ['left', 'center', 'right', 'justify'].find(alignment => this.editor?.isActive({
-                textAlign: alignment,
-            })) ?? 'left'
-        },
-
-        alignmentLabel() {
-            return {
-                left: 'Vänsterställ text',
-                center: 'Centrera text',
-                right: 'Högerställ text',
-                justify: 'Justera text',
-            }[this.currentTextAlignment]
-        },
-
-        alignmentIcon() {
-            return {
-                left: 'AlignLeftIcon',
-                center: 'AlignCenterIcon',
-                right: 'AlignRightIcon',
-                justify: 'AlignJustifyIcon',
-            }[this.currentTextAlignment]
-        },
-
-        listIcon() {
-            return this.editor?.isActive('orderedList') ? 'OlListIcon' : 'UlListIcon'
-        },
-
-        listLabel() {
-            return this.editor?.isActive('orderedList') ? 'Numrerad lista' : 'Punktlista'
-        },
-    },
-
-    watch: {
-        modelValue(value) {
-            // HTML
-
-            const isSame = this.editor.getHTML() === value
-
-            if (isSame) {
-                return
-            }
-
-            this.editor.commands.setContent(value, false)
-        },
-    },
-
-    mounted () {
-        this.editor = new Editor({
-            // content: '<p>I’m running tiptap with Vue.js. 🎉</p>',
-            extensions: [
-                StarterKit,
-                Underline,
-                Table.configure({
-                    resizable: true,
-                }),
-                TableRow,
-                TableHeader,
-                TableCell,
-                CustomLink,
-                TextAlign.configure({
-                    types: ['paragraph', 'heading'],
-                }),
-                Typography,
-                CustomImage,
-                // CustomIframe
-
-            ],
-
-            onUpdate: () => {
-                // HTML
-                this.$emit('update:model-value', this.editor.getHTML())
-
-                // JSON
-                // this.$emit('update:model-value', this.editor.getJSON())
+const editor = useEditor({
+    content: model.value,
+    extensions: [
+        StarterKit.configure({
+            link: false,
+        }),
+        TableKit.configure({
+            table: { resizable: true },
+        }),
+        CustomLink.configure({
+            openOnClick: false,
+        }),
+        TextAlign.configure({
+            types: ['paragraph', 'heading'],
+        }),
+        Typography.configure(),
+        Image.configure({
+            resize: {
+                enabled: true,
+                minWidth: 50,
+                minHeight: 50,
+                alwaysPreserveAspectRatio: true,
             },
-        })
-        this.editor.commands.setContent(this.modelValue)
-    },
+        }),
+    ],
+    onUpdate: (props) => model.value = props.editor.getHTML(),
+})
 
-    unmounted () {
-        setTimeout(() => {
-            this.editor.destroy()
-        }, 1000)
-    },
+watch(model, (value) => {
+    const isSame = editor.value?.getHTML() === value
 
-    methods: {
-        toggleCurrentHeading() {
-            if (this.currentHeadingLevel) {
-                this.editor.chain().focus().setParagraph().run()
+    if (!isSame) {
+        editor.value?.commands.setContent(value)
+    }
+})
 
-                return
-            }
+const linkUrl = ref(null)
+const embedCode = ref('')
+const linkMenuIsActive = ref(false)
+const linkOpenNewTab = ref(false)
+const pickerOpen = ref(false)
+const attachedFileName = ref('')
+const linkType = ref('link')
+const tabIdentifier = ref(Math.random().toString(20).substring(2, 6))
 
-            this.$refs.headingDropdown.show()
-        },
+const currentHeadingLevel = computed(() => {
+    return [1, 2, 3, 4].find(level => editor.value?.isActive('heading', {
+        level,
+    })) ?? null
+})
 
-        setHeadingLevel(level) {
-            if (this.currentHeadingLevel === level) {
-                return
-            }
+const currentTextAlignment = computed(() => {
+    return ['left', 'center', 'right', 'justify'].find(alignment => editor.value?.isActive({
+        textAlign: alignment,
+    })) ?? 'left'
+})
 
-            this.editor.chain().focus().toggleHeading({
-                level,
-            }).run()
-        },
+const alignmentLabel = computed(() => {
+    return {
+        left: 'Vänsterställ text',
+        center: 'Centrera text',
+        right: 'Högerställ text',
+        justify: 'Justera text',
+    }[currentTextAlignment.value]
+})
 
-        toggleCurrentList() {
-            if (this.editor.isActive('orderedList')) {
-                this.editor.chain().focus().toggleOrderedList().run()
+const alignmentIcon = computed(() => {
+    return {
+        left: AlignLeftIcon,
+        center: AlignCenterIcon,
+        right: AlignRightIcon,
+        justify: AlignJustifyIcon,
+    }[currentTextAlignment.value]
+})
 
-                return
-            }
+const headingLabel = computed(() => currentHeadingLevel.value ? `Rubrik ${currentHeadingLevel.value}` : 'Normal')
+const listIcon = computed(() => editor.value?.isActive('orderedList') ? UlListIcon : OlListIcon)
+const listLabel = computed(() => editor.value?.isActive('orderedList') ? 'Numrerad lista' : 'Punktlista')
 
-            this.editor.chain().focus().toggleBulletList().run()
-        },
+function toggleCurrentHeading() {
+    if (currentHeadingLevel.value) {
+        editor.value?.chain().focus().setParagraph().run()
 
-        startEditing() {
-            if(this.inputDisabled) {
-                return
-            }
+        return
+    }
 
-            this.isEditing = true
-            this.$nextTick( () => {
-                this.editor.commands.focus('end')
-            })
-        },
-
-        setLinkType (type) {
-            this.linkType = type
-        },
-
-        getLinkUrl (attributes) {
-            this.linkUrl = attributes.href
-
-            if(attributes.target === null) {
-                attributes.target  = '_self'
-            }
-
-            this.linkOpenNewTab = (attributes.target) !== '_self'
-            this.linkType = attributes.download ? 'file' : 'link'
-            this.attachedFileName = attributes['data-filename']
-            this.linkMenuIsActive = true
-            this.eventBus.emit('set-active-tab', {
-                identifier: this.tabIdentifier,
-                index: this.linkType === 'link' ? 0 : 1,
-            })
-        },
-
-        updateLink (remove = false) {
-            if (remove) {
-                this.linkUrl = null
-                this.editor.chain().focus().unsetLink().run()
-            } else {
-                console.log(this.linkOpenNewTab)
-                const linkObject = {
-                    href: this.linkUrl,
-                    target: this.linkOpenNewTab ? '_blank' : null,
-                    'data-filename': null,
-                    'data-type': null,
-                    download: null,
-                }
-
-                this.editor.chain().focus().setLink(linkObject).run()
-            }
-
-            this.$refs.linkdropdown.close()
-        },
-
-        hideLinkMenu () {
-            this.linkUrl = null
-            this.linkMenuIsActive = false
-        },
-
-        showMediaPicker() {
-            this.pickerOpen = true
-            createModal(FMediaPicker, {
-                mediaType: this.pickerType,
-                onItemPicked: this.pickItem,
-                onClosed: () => setTimeout(() => this.pickerOpen = false, 50),
-            })
-        },
-
-        addImage () {
-            this.pickerType = 'image'
-            this.showMediaPicker()
-        },
-
-        addFile () {
-            this.pickerType = 'file'
-            this.showMediaPicker()
-        },
-
-        pickItem (itemId) {
-            this.pickerType === 'image' ? this.pickImage(itemId) : this.pickFile(itemId)
-        },
-
-        async pickFile (fileId) {
-            const { data } = await FileAPI.show(fileId, {})
-            const fileObject = {
-                href: data.src,
-                target: this.linkOpenNewTab ? '_blank' : '_self',
-                'data-filename': data.file_name,
-                'data-type': data.mime_type,
-                download: data.file_name,
-            }
-
-            this.editor.chain().focus().setLink(fileObject).run()
-            toast.success({
-                title: 'Filen har blivit länkad',
-            })
-            this.pickerOpen = false
-        },
-
-        async pickImage (imageId) {
-            try {
-                const { data } = await ImageAPI.srcSet(imageId, {})
-                const imageObject = {
-                    src: data.src,
-                    height: data.height,
-                    width: data.width,
-                    onload: data.onload,
-                    srcset: data.srcset ?? null,
-                    alt: data.alt_text,
-                }
-
-                console.log(imageObject)
-                this.editor.chain().focus().setImage(imageObject).run()
-                this.pickerOpen = false
-                console.log(data)
-            } catch (error) {
-                console.error(error)
-            }
-            // if (true) {
-            //     this.editor.chain().focus().setImage({ src: url }).run()
-            // }
-        },
-
-        addIframe () {
-            const embedString = this.embedCode
-
-            if (!embedString.includes('iframe')) {
-                this.$refs.iframedropdown.close()
-                toast.warning({
-                    title: 'Pst!',
-                    message: 'Det verkar inte vara ett iframe-element som du klistrar in',
-                })
-                this.embedCode = ''
-
-                return
-            }
-
-            const parser = new DOMParser()
-            const htmlDocument = parser.parseFromString(embedString, 'text/html')
-            const iframeElement = htmlDocument.getElementsByTagName('iframe')[0]
-            let classes = ''
-
-            if (iframeElement.getAttribute('src').includes('youtube')) {
-                classes = 'aspect-video'
-            }
-
-            const data = {
-                src: iframeElement.getAttribute('src'),
-                width: iframeElement.getAttribute('width'),
-                height: iframeElement.getAttribute('height'),
-                allow: iframeElement.getAttribute('allow'),
-                embedContainerClasses: classes,
-                class: '',
-            }
-            const iframeObject = {
-                src: data.src,
-                height: data.height,
-                width: data.width,
-                class: data.class,
-                allow: data.allow,
-                embedContainerClasses: classes,
-            }
-
-            this.editor.chain().focus().setIframe(iframeObject).run()
-            this.$refs.iframedropdown.close()
-            this.embedCode = ''
-        },
-
-    },
+    headingDropdownRef.value.show()
 }
+
+function setHeadingLevel(level) {
+    if (currentHeadingLevel.value === level) {
+        return
+    }
+
+    editor.value?.chain().focus().toggleHeading({
+        level,
+    }).run()
+}
+
+function toggleCurrentList() {
+    if (editor.value?.isActive('orderedList')) {
+        editor.value?.chain().focus().toggleOrderedList().run()
+
+        return
+    }
+
+    editor.value?.chain().focus().toggleBulletList().run()
+}
+
+function setLinkType (type) {
+    linkType.value = type
+}
+
+function getLinkUrl (attributes) {
+    linkUrl.value = attributes.href
+
+    if(attributes.target === null) {
+        attributes.target  = '_self'
+    }
+
+    linkOpenNewTab.value = (attributes.target) !== '_self'
+    linkType.value = attributes.download ? 'file' : 'link'
+    attachedFileName.value = attributes['data-filename']
+    linkMenuIsActive.value = true
+    eventBus.emit('set-active-tab', {
+        identifier: tabIdentifier.value,
+        index: linkType.value === 'link' ? 0 : 1,
+    })
+}
+
+function updateLink (remove = false) {
+    if (remove) {
+        linkUrl.value = null
+        editor.value?.chain().focus().unsetLink().run()
+    } else {
+        const linkObject = {
+            href: linkUrl.value,
+            target: linkOpenNewTab.value ? '_blank' : null,
+            'data-filename': null,
+            'data-type': null,
+            download: null,
+        }
+
+        editor.value?.chain().focus().setLink(linkObject).run()
+    }
+
+    linkdropdownRef.value.close()
+}
+
+function showMediaPicker(pickerType = 'image') {
+    pickerOpen.value = true
+    const modal = createModal(FMediaPicker, {
+        mediaType: pickerType,
+        onItemPicked: (id) => {
+            if(pickerType === 'image') {
+                pickImage(id)
+            } else {
+                pickFile(id)
+            }
+
+            modal.close()
+        },
+        onClosed: () => setTimeout(() => pickerOpen.value = false, 50),
+    })
+}
+
+function addImage () {
+    showMediaPicker('image')
+}
+
+function addFile () {
+    showMediaPicker('file')
+}
+
+async function pickFile (fileId) {
+    const { data } = await FileAPI.show(fileId, {})
+    const fileObject = {
+        href: data.src,
+        target: linkOpenNewTab.value ? '_blank' : '_self',
+        'data-filename': data.file_name,
+        'data-type': data.mime_type,
+        download: data.file_name,
+    }
+
+    editor.value?.chain().focus().setLink(fileObject).run()
+    toast.success({
+        title: 'Filen har blivit länkad',
+    })
+}
+
+async function pickImage (imageId) {
+    try {
+        const { data } = await ImageAPI.srcSet(imageId, {})
+
+        const imageObject = {
+            src: data.src,
+            height: data.height,
+            width: data.width,
+            alt: data.alt_text,
+        }
+
+        editor.value?.chain().focus().setImage(imageObject).run()
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+function addIframe () {
+    if (!embedCode.value.includes('iframe')) {
+        iframedropdownRef.value.close()
+        toast.warning({
+            title: 'Pst!',
+            message: 'Det verkar inte vara ett iframe-element som du klistrar in',
+        })
+        embedCode.value = ''
+
+        return
+    }
+
+    const parser = new DOMParser()
+    const htmlDocument = parser.parseFromString(embedCode.value, 'text/html')
+    const iframeElement = htmlDocument.getElementsByTagName('iframe')[0]
+    let classes = ''
+
+    if (iframeElement.getAttribute('src').includes('youtube')) {
+        classes = 'aspect-video'
+    }
+
+    const data = {
+        src: iframeElement.getAttribute('src'),
+        width: iframeElement.getAttribute('width'),
+        height: iframeElement.getAttribute('height'),
+        allow: iframeElement.getAttribute('allow'),
+        embedContainerClasses: classes,
+        class: '',
+    }
+    const iframeObject = {
+        src: data.src,
+        height: data.height,
+        width: data.width,
+        class: data.class,
+        allow: data.allow,
+        embedContainerClasses: classes,
+    }
+
+    editor.value?.chain().focus().setIframe(iframeObject).run()
+    iframedropdownRef.value.close()
+    embedCode.value = ''
+}
+
 </script>
 
 <style>
-@reference '@fabriq/../css/fabriq.css';
-
-    .f-menu-bar button {
-        @apply focus:outline-none;
+@reference '@/../css/app.css';
+    img.ProseMirror-selectednode,
+    .ProseMirror-selectednode img {
+        @apply outline-1 outline-offset-1 outline-royal-400;
     }
 
-    img .ProseMirror-selectednode {
-        outline: 3px solid #68cef8;
+    .f-menu-bar {
+        button:focus {
+            outline: none;
+        }
+
+        .is-active {
+            background-color: color-mix(in oklab, var(--color-royal-100) 40%, transparent) !important;
+            color: var(--color-gray-800) !important;
+        }
+
+        .menubar__button {
+            @apply inline-flex size-7 shrink-0 items-center justify-center gap-1 p-0 text-gray-600 transition-colors duration-50 rounded-md hover:bg-royal-50;
+        }
+
+        .menubar__button:focus-visible {
+            outline: none;
+            --tw-ring-color: var(--color-royal-300);
+            --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+            box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+            /* @apply outline-none ring-2 ring-royal-300; */
+        }
     }
+
+
+    .ProseMirror table {
+        .selectedCell:after {
+            position: absolute;
+            z-index: 2;
+            inset: 0px;
+            content: '';
+            pointer-events: none;
+            background-color: color-mix(in oklab, var(--color-royal-100) 40%, transparent);
+            /* @apply absolute z-2 inset-0 content-[''] pointer-events-none bg-royal-100/40; */
+        }
+
+        .column-resize-handle {
+            position: absolute;
+            inset-block: 0px;
+            right: -2px;
+            width: 4px;z-index: 20;
+            background-color: var(--color-gold-300);
+            /* pointer-events: none; */
+            cursor: col-resize !important;
+            /* @apply absolute inset-y-0 -right-0.5 w-1 z-20 bg-gold-300 pointer-events-none; */
+        }
+    }
+
 
     .tiptap {
         @apply w-full p-4 focus:outline-none prose prose-sm max-w-none *:first:mt-0 *:last:mb-0;
-    }
 
-    .f-editor table {
-        @apply table-fixed w-full m-0 overflow-hidden border-collapse;
-    }
+        table {
+            table-layout: fixed;
+            width: 100%;
+            margin: 0px;
+            overflow: hidden;
+            border-collapse: collapse;
+            /* @apply table-fixed w-full m-0 overflow-hidden border-collapse; */
 
-    .f-editor table td p,
-    .f-editor table th p {
-        @apply p-1 text-sm;
-    }
+            th {
+                padding-inline: 16px;
+            }
 
-    .f-editor table td,
-    .f-editor table th {
-        @apply py-2 leading-none border border-gray-400;
-    }
+            td,
+            th {
+                position: relative;
+                padding-block: 8px;
+                border: 1px solid var(--color-gray-400);
 
-    .f-editor table th,
-    .f-editor table td {
-        position: relative;
-    }
+                p {
+                    padding: 1rem;
+                    font-size: var(--text-sm);
+                    line-height: var(--text-sm--line-height);
+                }
+            }
 
-    .f-editor table th {
-        @apply px-4;
-    }
+            tr td:first-child {
+                padding-left: 1rem;
+            }
+        }
 
-    .f-editor table tr td:first-child {
-        @apply pl-4;
-    }
+        img {
+            display: block;
+            margin: 0;
+        }
 
-    .f-menu-bar .is-active {
-        @apply bg-royal-100/40! text-gray-800!;
-    }
+        .ProseMirror-selectednode [data-resize-handle] {
+            display: block;
+        }
 
-    .f-menu-bar .menubar__button {
-        @apply inline-flex size-7 shrink-0 items-center justify-center gap-1 p-0 text-gray-600 transition-colors duration-50 rounded-md hover:bg-royal-50;
-    }
+        [data-resize-handle] {
+            display: none;
+            position: absolute;
+            border-radius: calc(infinity * 1px);
+            background-color: var(--color-royal-600);
+            z-index: 10;
 
-    .f-menu-bar .menubar__button:focus-visible {
-        @apply outline-none ring-2 ring-royal-300;
-    }
+            /* Corner handles */
+            &[data-resize-handle='top-left'],
+            &[data-resize-handle='top-right'],
+            &[data-resize-handle='bottom-left'],
+            &[data-resize-handle='bottom-right'] {
+                height: 8px;
+                width: 8px;
+            }
 
-    .ProseMirror table .selectedCell:after {
-        @apply absolute z-2 inset-0 content-[''] pointer-events-none bg-royal-100/40;
-    }
+            &[data-resize-handle='top-left'] {
+                top: 0;
+                left: 0;
+                cursor: nwse-resize;
+                translate: -50% -50%;
+            }
 
-    .ProseMirror table .column-resize-handle {
-        @apply absolute inset-y-0 -right-0.5 w-1 z-20 bg-gold-300 pointer-events-none;
+            &[data-resize-handle='top-right'] {
+                top: 0;
+                right: 0;
+                cursor: nesw-resize;
+                translate: 50% -50%;
+            }
+
+            &[data-resize-handle='bottom-left'] {
+                bottom: 0;
+                left: 0;
+                cursor: nesw-resize;
+                translate: -50% 50%;
+            }
+
+            &[data-resize-handle='bottom-right'] {
+                bottom: 0;
+                right: 0;
+                cursor: nwse-resize;
+                translate: 40% 40%;
+            }
+        }
+
+        [data-resize-state='true'] [data-resize-wrapper] {
+            /* @apply ring ring-offset-3! ring-royal-400 rounded; */
+        }
     }
 </style>

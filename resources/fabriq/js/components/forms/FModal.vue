@@ -3,7 +3,7 @@
         v-slot="api"
         :lock-scroll="false"
         class="flex items-start justify-center py-4 sm:py-12"
-        content-class="relative flex flex-col mx-4 bg-white rounded-lg shadow-lg modal-content sm:mx-0 max-h-full"
+        content-class="relative flex flex-col mx-4 bg-white rounded-lg shadow-lg max-h-[90%] sm:mx-0 max-h-full"
         :click-to-close="clickToClose"
         :esc-to-close="escToClose"
         overlay-transition="vfm-fade"
@@ -89,9 +89,3 @@ const props = defineProps ({
 })
 
 </script>
-
-<style scoped>
-::v-deep .modal-content {
-    max-height: 90% !important;
-}
-</style>

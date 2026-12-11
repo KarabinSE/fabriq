@@ -224,13 +224,11 @@ import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue
 import PagePaths from '@fabriq/pages/PagePaths.vue'
 import { usePageStore, useConfigStore } from '@fabriq/stores/index.js'
 
-import PagePreview from './PagePreview.vue'
 import CircleExclamationIcon from '@fabriq/icons/CircleExclamationIcon.vue'
 import { usePreviewStore } from '@fabriq/stores/preview.js'
 import { useVfm } from 'vue-final-modal'
-import { toast } from '@fabriq/components/toast/toast.js'
 import { useEventBus } from '@fabriq/services/eventBus'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, RouterLink, useRoute } from 'vue-router'
 import { computed, nextTick, onActivated, ref } from 'vue'
 import PageControls from '@fabriq/pages/PageControls.vue'
 import FImageInput from '@fabriq/components/forms/FImageInput.vue'
@@ -316,18 +314,6 @@ const metaWarningTooltip = computed(() => {
     return warnings.join('<br>')
 })
 
-const saveButtonText = computed(() => {
-    if(!page.value.published && pageStore.wasInitiallyPublished) {
-        return 'Spara & avpublicera'
-    }
-
-    if(page.value.published && !pageStore.wasInitiallyPublished) {
-        return 'Spara & publicera'
-    }
-
-    return 'Spara'
-})
-
 onActivated(() => {
     pageId.value = route.params.id
     eventBus.on('page-updated-echo', askToUpdatePage)
@@ -345,18 +331,6 @@ function askToUpdatePage(event) {
     vfm.open('RefreshObjectModal', event)
 }
 
-async function updateContent () {
-    try {
-        await pageStore.update(pageId.value)
-        toast.success({
-            title: 'Utkastet har sparats',
-        })
-        eventBus.emit('page-updated')
-    } catch (error) {
-        console.error(error)
-    }
-}
-
 function setLanguage (key) {
     configStore.setActiveLocale(key)
     nextTick(() => {
@@ -364,7 +338,4 @@ function setLanguage (key) {
     })
 }
 
-async function openPreviewWindow() {
-    previewStore.showPreview()
-}
 </script>

@@ -75,12 +75,12 @@ import UiCard from '@fabriq/components/ui/UiCard.vue'
 
 import { toast } from '@fabriq/components/toast/toast'
 import PagePreview from '@fabriq/pages/PagePreview.vue'
+import { createModal } from '@fabriq/helpers/utils'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { usePageStore, usePreviewStore } from '@fabriq/stores'
 import { computed } from 'vue'
 
 const pageStore = usePageStore()
-const previewStore = usePreviewStore()
 const eventBus = useEventBus()
 
 const page = computed(() => pageStore.page)
@@ -97,8 +97,13 @@ async function updateContent () {
     }
 }
 
+const previewStore = usePreviewStore()
+
 async function openPreviewWindow () {
     previewStore.showPreview()
+    // createModal(PagePreview, {
+    //     onSave: updateContent,
+    // })
 }
 
 const saveButtonText = computed(() => {

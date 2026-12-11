@@ -162,7 +162,16 @@ function defaultCreationObject () {
 
 export default {
     name: 'PagesIndex',
-    components: { Draggable, FConfirmDropdown, FInput, FSelect, CreateModal, UiBadge, UiCard, UiSectionHeader },
+    components: {
+        Draggable,
+        FConfirmDropdown,
+        FInput,
+        FSelect,
+        CreateModal,
+        UiBadge,
+        UiCard,
+        UiSectionHeader,
+    },
 
     setup() {
         const vfm = useVfm()
