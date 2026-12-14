@@ -1,7 +1,6 @@
 import ArticlesEdit from '@fabriq/articles/Edit.vue'
 import ArticlesIndex from '@fabriq/articles/Index.vue'
 import BlockTypesIndex from '@fabriq/blockTypes/Index.vue'
-import CalendarIndex from '@fabriq/calendar/Index.vue'
 import ContactEdit from '@fabriq/contacts/Edit.vue'
 import ContactIndex from '@fabriq/contacts/Index.vue'
 import NotFound from '@fabriq/errors/NotFound.vue'
@@ -184,15 +183,6 @@ export default [
                 },
             },
         ],
-    },
-    {
-        path: '/admin/calendar',
-        name: 'calendar.index',
-        component: CalendarIndex,
-        meta: {
-            middleware: RolesMiddleware,
-            roles: ['admin'],
-        },
     },
     {
         path: '/admin/contacts',
