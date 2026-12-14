@@ -149,10 +149,6 @@ export default {
         UiSectionHeader,
     },
 
-    beforeRouteLeave (from, to, next) {
-        next()
-    },
-
     setup () {
         const userStore = useUserStore()
 

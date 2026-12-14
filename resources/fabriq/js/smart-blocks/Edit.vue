@@ -201,11 +201,9 @@ export default {
         UiSectionHeader,
     },
 
-    beforeRouteLeave (from, to, next) {
+    beforeRouteLeave (from, to) {
         this.vfm.close('block-type-modal')
         this.eventBus.off('block-type-added', this.blockTypeAdded)
-
-        next()
     },
 
     setup () {

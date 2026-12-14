@@ -174,10 +174,8 @@ export default {
         UiSectionHeader,
     },
 
-    beforeRouteLeave (from, to, next) {
+    beforeRouteLeave (from, to) {
         this.vfm.close('menu-item-modal')
-
-        next()
     },
 
     setup () {

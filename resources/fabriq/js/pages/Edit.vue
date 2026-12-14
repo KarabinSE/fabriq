@@ -226,11 +226,9 @@ import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 defineOptions({ name: 'PagesEdit' })
 
-onBeforeRouteLeave((from, to, next) => {
+onBeforeRouteLeave((from, to) => {
     previewStore.reset()
     vfm.close('block-type-modal')
-
-    next()
 })
 
 const pageStore = usePageStore()

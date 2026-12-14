@@ -250,11 +250,9 @@ export default {
         UiSectionHeader,
     },
 
-    beforeRouteLeave (from, to, next) {
+    beforeRouteLeave (from, to) {
         this.eventBus.off('file-updated', this.fetchVideos)
         this.uploadInit = false
-
-        next()
     },
 
     setup() {

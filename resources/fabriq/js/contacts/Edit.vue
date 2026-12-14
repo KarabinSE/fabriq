@@ -180,14 +180,6 @@ export default {
         UiSectionHeader,
     },
 
-    beforeRouteLeave (from, to, next) {
-        setTimeout(() => {
-            this.contact.id = 0
-        }, 300)
-
-        next()
-    },
-
     setup () {
         const configStore = useConfigStore()
 
@@ -231,6 +223,7 @@ export default {
     },
 
     activated () {
+        this.contact = { name: '' }
         this.id = this.$route.params.id
         this.fetchContact()
         this.fetchTags()
@@ -271,14 +264,10 @@ export default {
 
         async updateContact () {
             try {
-                this.contact.tags = {
-                    ...this.nameTags,
-                }
-                this.contact.content = {
-                    ...this.content,
-                }
-                this.contact.localizedContent = {
-                    ...this.localizedContent,
+                this.contact = {
+                    tags: { ...this.nameTags },
+                    content: { ...this.content },
+                    localizedContent: { ...this.localizedContent },
                 }
                 await Contact.update(this.id, this.contact)
                 toast.success({
