@@ -19,7 +19,6 @@ class ConfigFeatureTest extends AdminUserTestCase
         $response->assertOk();
         $response->assertJsonStructure([
             'data' => [
-                'modules' => [],
                 'supported_locales' => [],
             ],
         ]);

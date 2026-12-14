@@ -8,7 +8,6 @@ export const useConfigStore = defineStore('config', () => {
     const initiated = ref(new Promise((r) => resolve = r))
     const config = ref({
         loaded: false,
-        modules: [],
         search_console_analytics: false,
         web_analytics: false,
         supported_locales: {
