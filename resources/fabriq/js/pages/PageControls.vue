@@ -1,5 +1,5 @@
 <template>
-    <aside class="@4xl:sticky top-6 w-full @4xl:max-w-sm">
+    <aside class="@4xl:sticky top-0 w-full @4xl:max-w-sm">
         <UiCard>
             <div class="flex flex-col gap-6">
                 <section aria-labelledby="page-status-title">
