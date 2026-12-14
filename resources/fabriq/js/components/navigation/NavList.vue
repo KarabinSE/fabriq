@@ -103,14 +103,15 @@
                         :is="sidebar.expanded ? 'div' : DropdownMenuTrigger"
                         as-child
                     >
-                        <div
+                        <UiAvatar :user />
+                        <!-- <div
                             class="rounded-full bg-gold-400 text-royal-500 flex justify-center items-center font-semibold size-10 aspect-square"
                             :style="{
                                 // '--avatar-color': `hsl(${user.name?.toLowerCase().split().reduce((a, c) => a + c.charCodeAt(0), 0) % 360}, 70%, 50%)`
                             }"
                         >
                             {{ user.name?.split(' ').map(w => w[0]).join('').toUpperCase() }}
-                        </div>
+                        </div> -->
                     </component>
 
                     <DropdownMenuContent
