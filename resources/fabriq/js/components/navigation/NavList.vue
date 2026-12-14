@@ -93,25 +93,18 @@
         </SidebarContent>
 
         <SidebarFooter class="overflow-hidden">
-            <div class="flex gap-3 justify-between w-[calc(var(--menu-expanded)-var(--spacing)*6)]">
+            <div class="flex gap-3 justify-between lg:w-[calc(var(--menu-expanded)-var(--spacing)*6)]">
                 <component
                     :is="sidebar.expanded ? RouterLink : DropdownMenu"
                     class="flex gap-3 flex-1 overflow-hidden"
                     :to="{ name: 'profile.settings' }"
+                    @click="sidebar.close()"
                 >
                     <component
                         :is="sidebar.expanded ? 'div' : DropdownMenuTrigger"
                         as-child
                     >
                         <UiAvatar :user />
-                        <!-- <div
-                            class="rounded-full bg-gold-400 text-royal-500 flex justify-center items-center font-semibold size-10 aspect-square"
-                            :style="{
-                                // '--avatar-color': `hsl(${user.name?.toLowerCase().split().reduce((a, c) => a + c.charCodeAt(0), 0) % 360}, 70%, 50%)`
-                            }"
-                        >
-                            {{ user.name?.split(' ').map(w => w[0]).join('').toUpperCase() }}
-                        </div> -->
                     </component>
 
                     <DropdownMenuContent

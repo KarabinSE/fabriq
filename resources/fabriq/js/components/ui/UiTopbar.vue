@@ -118,7 +118,11 @@ import LogoutForm from '@fabriq/components/LogoutForm.vue'
 
 export default {
     name: 'UiTopbar',
-    components: { LogoutForm, UiAvatar, UiDropdown },
+    components: {
+        LogoutForm,
+        UiAvatar,
+        UiDropdown,
+    },
 
     setup () {
         const userStore = useUserStore()
