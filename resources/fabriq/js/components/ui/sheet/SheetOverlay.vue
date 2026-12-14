@@ -1,33 +1,40 @@
+<template>
+    <DialogOverlay
+        data-slot="sheet-overlay"
+        :class="cn(
+            'fixed inset-0 z-50 bg-black/80',
+            props.class,
+        )"
+        v-bind="delegatedProps"
+    >
+        <slot />
+    </DialogOverlay>
+</template>
+
 <script setup>
-import { reactiveOmit } from "@vueuse/core";
-import { cn } from "cn";
-import { DialogOverlay } from "reka-ui";
+import { reactiveOmit } from '@vueuse/core'
+import { cn } from 'cn'
+import { DialogOverlay } from 'reka-ui'
 
 const props = defineProps({
-  forceMount: { type: Boolean, required: false },
-  asChild: { type: Boolean, required: false },
-  as: { type: [String, Object, Function], required: false },
-  class: {
-    type: [Boolean, null, String, Object, Array],
-    required: false,
-    skipCheck: true,
-  },
-});
+    forceMount: {
+        type: Boolean,
+        required: false,
+    },
+    asChild: {
+        type: Boolean,
+        required: false,
+    },
+    as: {
+        type: [String, Object, Function],
+        required: false,
+    },
+    class: {
+        type: [Boolean, null, String, Object, Array],
+        required: false,
+        skipCheck: true,
+    },
+})
 
-const delegatedProps = reactiveOmit(props, "class");
+const delegatedProps = reactiveOmit(props, 'class')
 </script>
-
-<template>
-  <DialogOverlay
-    data-slot="sheet-overlay"
-    :class="
-      cn(
-        'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/80',
-        props.class,
-      )
-    "
-    v-bind="delegatedProps"
-  >
-    <slot />
-  </DialogOverlay>
-</template>

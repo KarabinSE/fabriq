@@ -73,15 +73,14 @@ import FSwitch from '@fabriq/components/forms/FSwitch.vue'
 import LogoutForm from '@fabriq/components/LogoutForm.vue'
 import { toast } from '@fabriq/components/toast/toast'
 import Developer from '@fabriq/models/Developer.js'
-import { useConfigStore, useUserStore, useMenuStore } from '@fabriq/stores'
+import { useConfigStore, useUserStore } from '@fabriq/stores'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { navitems } from '@fabriq/components/navigation'
 
 const configStore = useConfigStore()
 
 const userStore = useUserStore()
-
-const menuStore = useMenuStore()
 
 const devMode = computed({
     get: () => configStore.devMode,
@@ -89,7 +88,7 @@ const devMode = computed({
 })
 
 const isDev = computed(() => userStore.isDev)
-const menuItems = computed(() => menuStore.fullMenuItems)
+const menuItems = computed(() => navitems)
 
 async function bustCache () {
     try {

@@ -2,15 +2,17 @@
     <ModalsContainer />
     <ToastArea />
 
-    <div class="flex-1 lg:grid lg:grid-cols-[var(--nav-width)_auto] min-h-0 duration-500 overflow-hidden h-screen">
-        <Navigation />
 
-        <main
-            class="relative flex-1 focus:outline-none rounded border bg-white/90 overflow-hidden m-2 ml-0"
-            tabindex="0"
-        >
-            <div class="py-6 overflow-y-auto scrollbar-gutter-stable h-full">
-                <div class="px-4 pb-24 mx-auto max-w-10xl sm:px-6 md:px-8">
+    <ConfigProvider
+        :scroll-body="false"
+    >
+        <div class="flex-1 flex flex-col lg:pl-(--nav-width) min-h-screen duration-500">
+            <Navigation />
+
+            <div class="relative m-2 lg:ml-0 rounded border bg-white/90 flex-1">
+                <main
+                    class="ui-container pb-24 pt-6"
+                >
                     <RouterView v-slot="{ Component }">
                         <Transition
                             mode="out-in"
@@ -24,10 +26,10 @@
                             </KeepAlive>
                         </Transition>
                     </RouterView>
-                </div>
+                </main>
             </div>
-        </main>
-    </div>
+        </div>
+    </ConfigProvider>
 </template>
 
 <script setup>
@@ -37,6 +39,7 @@ import { ModalsContainer } from 'vue-final-modal'
 import ToastArea from '@fabriq/components/toast/ToastArea.vue'
 import { useRoute } from 'vue-router'
 import Navigation from '@fabriq/components/navigation/Navigation.vue'
+import { ConfigProvider } from 'reka-ui'
 
 const userStore = useUserStore()
 const configStore = useConfigStore()

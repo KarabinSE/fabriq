@@ -6,17 +6,11 @@
             sidebar.expanded ? 'lg:rounded-l-none lg:rounded-r-xl' : ''
         ]"
     >
-        <TooltipProvider
-            :disabled="sidebar.expanded"
-            :delay-duration="500"
-        >
-            <slot />
-        </TooltipProvider>
+        <slot />
     </div>
 </template>
 
 <script setup>
-import { TooltipProvider } from '@fabriq/components/ui/tooltip'
 import { useSidebarStore } from '@fabriq/stores/sidebarStore'
 
 const sidebar = useSidebarStore()

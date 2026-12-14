@@ -12,8 +12,10 @@
                 data-slot="link"
                 active-class="text-royal-700 bg-royal-50"
                 :class="[
-                    'flex items-center p-3 gap-3 lg:py-2.5 rounded-lg hover:bg-slate-100 duration-50! transition-colors text-sm font-normal w-full overflow-hidden whitespace-nowrap',
+                    'flex items-center gap-3 lg:py-2.5 rounded-lg hover:bg-slate-100 duration-50! transition-all text-sm font-normal w-full overflow-hidden whitespace-nowrap',
+                    sidebar.expanded ? 'p-3' : 'p-2'
                 ]"
+                @click="onNavigate"
             >
                 <div
                     v-if="icon || $slots.icon"
@@ -26,8 +28,10 @@
                         />
                     </slot>
                 </div>
+
                 <slot>{{ label }}</slot>
             </TooltipTrigger>
+
             <TooltipContent
                 side="right"
                 :side-offset="5"
@@ -41,7 +45,6 @@
 <script setup>
 import { TooltipContent, TooltipTrigger, Tooltip } from '@fabriq/components/ui/tooltip'
 import { useSidebarStore } from '@fabriq/stores/sidebarStore'
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const props = defineProps({
@@ -59,16 +62,9 @@ const props = defineProps({
     },
 })
 
-const active =  computed(() => {
-    if(!props.href) {
-        return false
-    }
-
-    // const pathName = new URL(props.href).pathname
-    // const routePathName = window.location.pathname
-
-    // return routePathName.startsWith(pathName)
-})
-
 const sidebar = useSidebarStore()
+
+function onNavigate() {
+    sidebar.close()
+}
 </script>

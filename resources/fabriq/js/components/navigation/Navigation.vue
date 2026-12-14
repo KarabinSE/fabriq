@@ -1,23 +1,26 @@
 <template>
-    <!-- <div
+    <div
         v-if="sm"
-        class="flex justify-between items-center bg- borde-b shadow w-full p-5"
+        class="flex justify-between items-center shadow w-full p-5 bg-white"
     >
         <RouterLink to="home">
-            <Logo />
+            <Logo class="h-7" />
         </RouterLink>
 
-        <Sheet>
+        <Sheet
+            v-model:open="sidebar.mobileOpen"
+        >
             <SheetTrigger>
-                <MenuIcon />
+                <MenuIcon class="size-8" />
             </SheetTrigger>
-            <SheetContent class="p-0 border-0 bg-transparent">
+
+            <SheetContent>
                 <NavList class="h-full" />
             </SheetContent>
         </Sheet>
-    </div> -->
+    </div>
 
-    <NavList class="max-lg:hidden" />
+    <NavList class="max-lg:hidden fixed left-0 inset-y-0" />
 </template>
 
 <script setup>
@@ -30,7 +33,9 @@ import NavList from '@fabriq/components/navigation/NavList.vue'
 import Logo from '@fabriq/components/Logo.vue'
 import { breakpointsTailwind, useBreakpoints } from '@vueuse/core'
 import { MenuIcon } from '@lucide/vue'
+import { useSidebarStore } from '@fabriq/stores/sidebarStore'
 
 const breakpoints = useBreakpoints(breakpointsTailwind)
 const sm = breakpoints.smallerOrEqual('lg')
+const sidebar = useSidebarStore()
 </script>

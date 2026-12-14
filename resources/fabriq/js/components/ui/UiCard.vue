@@ -19,7 +19,7 @@
                 <AccordionTrigger
                     v-if="hasHeaderSlot"
                     :class="cn(
-                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-xl font-light text-gray-700 hover:no-underline w-full',
+                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-base @xl:text-xl font-light text-gray-700 hover:no-underline w-full',
                         padding && 'px-4 md:px-6',
                         collapsedActive ? 'border-gray-200' : 'border-transparent',
                         cHeaderClasses,

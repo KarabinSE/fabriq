@@ -7,15 +7,20 @@
     >
         <div
             :class="[
-                'duration-500 pt-3 border-t -mx-2',
+                'duration-500 pt-3 border-t',
             ]"
         >
-            <slot />
+            <TooltipProvider
+                :delay-duration="500"
+            >
+                <slot />
+            </TooltipProvider>
         </div>
     </div>
 </template>
 
 <script setup>
+import { TooltipProvider } from '@fabriq/components/ui/tooltip'
 import { useSidebarStore } from '@fabriq/stores/sidebarStore'
 
 const sidebar = useSidebarStore()

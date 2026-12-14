@@ -12,12 +12,17 @@
                 sidebar.expanded ? '' : 'lg:px-0 lg:py-2'
             ]"
         >
-            <slot />
+            <TooltipProvider
+                :delay-duration="500"
+            >
+                <slot />
+            </TooltipProvider>
         </div>
     </div>
 </template>
 
 <script setup>
+import { TooltipProvider } from '@fabriq/components/ui/tooltip'
 import { useSidebarStore } from '@fabriq/stores/sidebarStore'
 
 const sidebar = useSidebarStore()
