@@ -26,22 +26,19 @@
             <template #header>
                 Användarinformation
             </template>
-            <div class="grid grid-cols-12 gap-6">
-                <div class="col-span-4">
-                    <FInput
-                        v-model="localUser.name"
-                        label="Namn"
-                        rules="required|email"
-                    />
-                </div>
-                <div class="col-span-4">
-                    <FInput
-                        v-model="localUser.email"
-                        label="E-postadress"
-                        rules="required|email"
-                    />
-                </div>
-                <div class="flex flex-col justify-center col-span-4">
+            <div class="grid lg:grid-cols-3 gap-6">
+                <FInput
+                    v-model="localUser.name"
+                    label="Namn"
+                    rules="required|email"
+                />
+
+                <FInput
+                    v-model="localUser.email"
+                    label="E-postadress"
+                    rules="required|email"
+                />
+                <div class="flex flex-col justify-center">
                     <FLabel>
                         Ändra profilbild
                     </FLabel>
@@ -96,31 +93,28 @@
                         </span>
                     </span>
                 </div>
-                <hr class="w-full h-px col-span-12">
-                <h3 class="col-span-12 text-lg text-gray-500">
+                <hr class="w-full h-px col-span-full">
+                <h3 class="col-span-full text-lg text-gray-500">
                     Ändra lösenord
                 </h3>
-                <div class="col-span-4">
-                    <FInput
-                        v-model="passwordFields.password"
-                        type="password"
-                        label="Nytt lösenord"
-                    />
-                </div>
-                <div class="col-span-4">
-                    <FInput
-                        v-model="passwordFields.password_confirmation"
-                        type="password"
-                        label="Bekräfta nytt lösenord"
-                    />
-                </div>
-                <div class="col-span-4">
-                    <FInput
-                        v-model="passwordFields.current_password"
-                        type="password"
-                        label="Nuvarande lösenord"
-                    />
-                </div>
+
+                <FInput
+                    v-model="passwordFields.password"
+                    type="password"
+                    label="Nytt lösenord"
+                />
+
+                <FInput
+                    v-model="passwordFields.password_confirmation"
+                    type="password"
+                    label="Bekräfta nytt lösenord"
+                />
+
+                <FInput
+                    v-model="passwordFields.current_password"
+                    type="password"
+                    label="Nuvarande lösenord"
+                />
             </div>
         </UiCard>
     </div>
