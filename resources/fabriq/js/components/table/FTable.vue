@@ -55,7 +55,7 @@
                             v-for="(row, index) in rows"
                             :key="index"
                             :class="{'cursor-pointer': mergedOptions.clickableRows}"
-                            class="transition-colors duration-200 bg-white group hover:bg-gray-50"
+                            class="transition-colors duration-50 bg-white group hover:bg-gray-50"
                             @click="rowClicked(row)"
                         >
                             <td
@@ -76,7 +76,7 @@
                                 :key="prop.key"
                                 :class="[prop.tdClasses, 'text-gray-500']"
                             >
-                                <div class="px-6 py-4 text-sm whitespace-nowrap">
+                                <div class="px-4 py-3 text-sm whitespace-nowrap">
                                     <slot
                                         v-if="prop.dotNotated"
                                         :prop="prop.key"
