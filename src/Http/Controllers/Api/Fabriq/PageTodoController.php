@@ -22,18 +22,23 @@ class PageTodoController
                     $value = $content->get($field);
                     $length = mb_strlen((string) $value);
                     $translationKey = $field === 'meta_title' ? 'title' : 'description';
+                    $severity = 'warning';
 
                     if (blank($value)) {
-                        $message = __("fabriq::seo.$translationKey");
+                        $message = __("fabriq::seo.{$translationKey}_empty");
+                        $severity = 'error';
                     } elseif ($length < $range[0]) {
-                        $message = __("fabriq::seo.$translationKey");
+                        $message = __("fabriq::seo.{$translationKey}_non_optimal");
                     } elseif ($length > $range[1]) {
-                        $message = __("fabriq::seo.$translationKey");
+                        $message = __("fabriq::seo.{$translationKey}_non_optimal");
                     } else {
                         return [];
                     }
 
-                    return [$field => $message];
+                    return [$field => [
+                        'message' => $message,
+                        'severity' => $severity,
+                    ]];
                 });
 
                 return $issues->isEmpty() ? null : [
