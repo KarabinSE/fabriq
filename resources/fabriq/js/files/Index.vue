@@ -110,7 +110,7 @@
                             </span>
                         </FButton>
                         <FConfirmDropdown
-                            confirm-question="Vill du ta bort de markerade bilderna?"
+                            confirm-question="Vill du ta bort de markerade filerna?"
                             :disabled="!hasCheckedRows"
                             @confirmed="deleteCheckedFiles()"
                         >
