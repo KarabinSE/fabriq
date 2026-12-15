@@ -47,6 +47,8 @@ class FabriqCoreServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $this->loadTranslationsFrom(__DIR__.'/../resources/fabriq/lang', 'fabriq');
+
         Relation::morphMap([
             'fabriq_global' => GlobalSection::class,
             'fabriq_article' => Fabriq::getFqnModel('article'),

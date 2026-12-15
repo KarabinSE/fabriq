@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="@container/page">
         <div
             v-if="!config.web_analytics"
             class="grid grow grid-cols-4 gap-8 mt-16"
@@ -24,6 +24,85 @@
                 :number="counts.file ?? '-'"
                 title="Antal filer"
             />
+        </div>
+
+        <div>
+            <h2 class="font-light text-3xl md:text-4xl">
+                Att göra
+            </h2>
+
+            <UiCard
+                class="overflow-hidden rounded-xl"
+                :padding="false"
+                no-shadow
+            >
+                <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
+                    <div>
+                        <h3 class="font-medium text-gray-800">
+                            Sidor som saknar SEO
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Komplettera sidornas SEO för att hjälpa dem synas i sökresultat.
+                        </p>
+                    </div>
+                    <SpinIcon v-if="loadingTodos" class="size-5 animate-spin text-royal-500" />
+                </div>
+
+                <div
+                    v-if="loadingTodos"
+                    class="space-y-3 px-6 py-5"
+                    aria-label="Laddar SEO-sidor"
+                >
+                    <Skeleton
+                        v-for="row in 3"
+                        :key="row"
+                        class="h-12 w-full rounded-lg"
+                    />
+                </div>
+                <div
+                    v-else-if="pageTodos?.seo?.length"
+                    class="grid gap-3 p-4 @xl:grid-cols-2 @5xl:grid-cols-3"
+                >
+                    <RouterLink
+                        v-for="page in pageTodos.seo"
+                        :key="page.id"
+                        :to="{ name: 'pages.edit', params: { id: page.id } }"
+                        class="group gap-3 rounded-lg border border-gray-200 bg-white p-4 duration-50 hover:border-royal-300 hover:bg-royal-50"
+                    >
+                        <div class="flex justify-between w-full gap-2">
+                            <span class="block truncate font-medium text-gray-800">{{ page.name }}</span>
+                            <span class="shrink-0 rounded-full bg-gold-500 px-2.5 py-1 h-max text-xs/tight font-semibold text-white">Lägg till SEO</span>
+                        </div>
+
+                        <div class="mt-3 min-w-0 flex-1 space-y-2">
+                            <ul
+                                v-if="Object.keys(page.issues)?.length"
+                                class="flex flex-wrap gap-1.5"
+                            >
+                                <li
+                                    v-for="issue in page.issues"
+                                    :key="issue"
+                                    class="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
+                                >
+                                    {{ issue }}
+                                </li>
+                            </ul>
+
+                        </div>
+                    </RouterLink>
+                </div>
+                <div v-else class="px-6 py-8 text-center">
+                    <div class="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-green-50 text-green-600">
+                        <CheckIcon class="size-4 stroke-2" />
+                    </div>
+                    <p class="font-medium text-gray-800">
+                        Alla sidor har SEO
+                    </p>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Snyggt jobbat! Inget att göra här just nu.
+                    </p>
+                </div>
+            </UiCard>
         </div>
 
         <div
@@ -94,9 +173,14 @@
                 no-shadow
             >
                 <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
-                    <h3 class="text-sm font-semibold text-gray-800">
-                        Besök per källa
-                    </h3>
+                    <div>
+                        <h3 class="font-medium text-gray-800">
+                            Besök per källa
+                        </h3>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Här kan du se var besökare kommer ifrån
+                        </p>
+                    </div>
                 </div>
                 <div class="grid grid-cols-1 gap-px bg-gray-200 md:grid-cols-2 lg:grid-cols-3">
                     <div
@@ -121,9 +205,16 @@
             :padding="false"
             no-shadow
         >
-            <h3 class="px-6 py-5 text-xl font-light text-gray-800">
-                Sökfrågor som leder till din webbplats
-            </h3>
+            <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
+                <div>
+                    <h3 class="font-medium text-gray-800">
+                        Sökfrågor som leder till din webbplats
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Se vilka sökfrågor som har visat din webbplats i Google och hur många klick och exponeringar de fått.
+                    </p>
+                </div>
+            </div>
             <div
                 v-if="searchConsoleLoading"
                 class="border-t border-gray-200"
@@ -149,6 +240,7 @@
                 :rows="searchTermsRows"
                 :options="{ shadow: false, emptyText: 'Inga sökfrågor att visa' }"
                 :paginated="false"
+                class="px-5"
             />
         </UiCard>
     </div>
@@ -171,18 +263,20 @@ import AnalyticsStats from './analytics/AnalyticsStats.vue'
 import Skeleton from './components/ui/Skeleton.vue'
 import { useConfigStore } from './stores'
 import { route } from '@/generated/helpers/route'
-import { ref, watch } from 'vue'
+import { onActivated, onMounted, ref, watch } from 'vue'
 import { computed } from 'vue'
 import { computedAsync } from '@vueuse/core'
 import SpinIcon from '@fabriq/icons/SpinIcon.vue'
+import { useFetch } from '@vueuse/core'
+import { CheckIcon } from '@lucide/vue'
 
 defineOptions({
     name: 'HomeIndex',
 })
 
 const configStore = useConfigStore()
+const config = computed(() =>  configStore.config)
 
-const chartData = ref(null)
 const analyticsPeriod = ref('7d')
 const analyticsPeriods = ref([
     {
@@ -199,9 +293,6 @@ const analyticsPeriods = ref([
     },
 ])
 
-const analyticsLoading = ref(false)
-const searchConsoleData = ref(null)
-const searchConsoleLoading = ref(true)
 const searchConsoleColumns = ref([
     {
         key: 'query',
@@ -221,10 +312,6 @@ const searchConsoleColumns = ref([
     },
 ])
 
-const config = computed(() => {
-    return configStore.config
-})
-
 const searchTermsRows = computed(() =>  {
     return (searchConsoleData.value?.rows ?? []).map(row => ({
         query: row.keys?.[0] ?? '',
@@ -233,10 +320,8 @@ const searchTermsRows = computed(() =>  {
     }))
 })
 
-watch(() => config.value.loaded, (loaded) => {
-    if (!loaded) {
-        return
-    }
+onActivated(async () => {
+    await config.value.initiated
 
     if (config.value.search_console_analytics) {
         fetchSearchConsole()
@@ -246,7 +331,8 @@ watch(() => config.value.loaded, (loaded) => {
         fetchAnalytics()
     }
 
-}, { immediate: true })
+    fetchSeoTodos()
+})
 
 const counts = computedAsync(async() => {
     const [ page, article, image, file ] = await Promise.all([
@@ -270,36 +356,31 @@ function changeAnalyticsPeriod (period) {
     fetchSearchConsole()
 }
 
-async function fetchAnalytics () {
-    analyticsLoading.value = true
 
-    try {
-        const { data } = await axios.get(route('analytics.web-analytics'), {
-            params: {
-                period: analyticsPeriod.value,
-            },
-        })
+const {
+    data: chartData,
+    isFetching: analyticsLoading,
+    execute: fetchAnalytics,
+} = useFetch(computed(() => {
+    const query = new URLSearchParams({ period: analyticsPeriod.value })
 
-        chartData.value = data
-    } finally {
-        analyticsLoading.value = false
-    }
-}
+    return `${route('analytics.web-analytics')}?${query}`
+})).get().json()
 
-async function fetchSearchConsole () {
-    searchConsoleLoading.value = true
+const {
+    data: searchConsoleData,
+    isFetching: searchConsoleLoading,
+    execute: fetchSearchConsole,
+} = useFetch(computed(() => {
+    const query = new URLSearchParams({ period: analyticsPeriod.value })
 
+    return `${route('analytics.search-console')}?${query}`
+})).get().json()
 
-    try {
-        const { data } = await axios.get(route('analytics.search-console'), {
-            params: {
-                period: analyticsPeriod.value,
-            },
-        })
+const {
+    data: pageTodos,
+    isFetching: loadingTodos,
+    execute: fetchSeoTodos,
+} = useFetch(route('analytics.page-seo')).get().json()
 
-        searchConsoleData.value = data
-    } finally {
-        searchConsoleLoading.value = false
-    }
-}
 </script>

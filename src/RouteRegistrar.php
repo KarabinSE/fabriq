@@ -52,6 +52,7 @@ use Karabin\Fabriq\Http\Controllers\Api\Fabriq\UserImageController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\VideoController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\VideoUploadController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\WebAnalyticsController;
+use Karabin\Fabriq\Http\Controllers\Api\Fabriq\PageTodoController;
 use Karabin\Fabriq\Http\Controllers\Api\GlobalSectionController as PublicGlobalSectionController;
 use Karabin\Fabriq\Http\Controllers\PermalinksRedirectController;
 use Karabin\Fabriq\Http\Controllers\SpaController;
@@ -251,6 +252,7 @@ class RouteRegistrar
 
     public function forAnalytics(): void
     {
+        Route::get('seo-todos', PageTodoController::class)->name('analytics.page-seo');
         Route::get('web-analytics', WebAnalyticsController::class)->name('analytics.web-analytics');
         Route::get('search-console-analytics', SearchConsoleAnalyticsController::class)->name('analytics.search-console');
     }
