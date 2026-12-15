@@ -11,7 +11,7 @@
 
             <div class="relative m-2 lg:ml-0 rounded border bg-white/90 flex-1">
                 <main
-                    class="ui-container pb-24 pt-6"
+                    class="ui-container pb-24 pt-6 @container"
                 >
                     <RouterView v-slot="{ Component }">
                         <Transition

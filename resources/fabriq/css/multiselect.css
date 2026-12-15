@@ -1,7 +1,7 @@
 @import '@vueform/multiselect/themes/default.css';
 
 .multiselect {
-    --ms-bg: transparent;
+    --ms-bg: var(--bg-white);
 
     --ms-border-width: 0;
     --ms-border-width-active: 0;
@@ -87,5 +87,5 @@
 }
 
 .multiselect.is-open {
-    @apply rounded;
+    @apply rounded-lg!;
 }
