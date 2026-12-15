@@ -66,7 +66,7 @@ export const navitems = [
                 roles: ['admin'],
             },
             {
-                label: 'Videos',
+                label: 'Videor',
                 href: 'videos.index',
                 enabled: import.meta.env.FABRIQ_VIDEOS ?? true,
                 icon: ClapperboardIcon,
