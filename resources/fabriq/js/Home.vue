@@ -26,84 +26,7 @@
             />
         </div>
 
-        <div>
-            <h2 class="font-light text-3xl md:text-4xl">
-                Att göra
-            </h2>
-
-            <UiCard
-                class="overflow-hidden rounded-xl"
-                :padding="false"
-                no-shadow
-            >
-                <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
-                    <div>
-                        <h3 class="font-medium text-gray-800">
-                            Sidor som saknar SEO
-                        </h3>
-                        <p class="mt-1 text-sm text-gray-500">
-                            Komplettera sidornas SEO för att hjälpa dem synas i sökresultat.
-                        </p>
-                    </div>
-                    <SpinIcon v-if="loadingTodos" class="size-5 animate-spin text-royal-500" />
-                </div>
-
-                <div
-                    v-if="loadingTodos"
-                    class="space-y-3 px-6 py-5"
-                    aria-label="Laddar SEO-sidor"
-                >
-                    <Skeleton
-                        v-for="row in 3"
-                        :key="row"
-                        class="h-12 w-full rounded-lg"
-                    />
-                </div>
-                <div
-                    v-else-if="pageTodos?.seo?.length"
-                    class="grid gap-3 p-4 @xl:grid-cols-2 @5xl:grid-cols-3"
-                >
-                    <RouterLink
-                        v-for="page in pageTodos.seo"
-                        :key="page.id"
-                        :to="{ name: 'pages.edit', params: { id: page.id } }"
-                        class="group gap-3 rounded-lg border border-gray-200 bg-white p-4 duration-50 hover:border-royal-300 hover:bg-royal-50"
-                    >
-                        <div class="flex justify-between w-full gap-2">
-                            <span class="block truncate font-medium text-gray-800">{{ page.name }}</span>
-                            <span class="shrink-0 rounded-full bg-gold-500 px-2.5 py-1 h-max text-xs/tight font-semibold text-white">Lägg till SEO</span>
-                        </div>
-
-                        <div class="mt-3 min-w-0 flex-1 space-y-2">
-                            <ul
-                                v-if="Object.keys(page.issues)?.length"
-                                class="flex flex-wrap gap-1.5"
-                            >
-                                <li
-                                    v-for="issue in page.issues"
-                                    :key="issue"
-                                    class="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
-                                >
-                                    {{ issue }}
-                                </li>
-                            </ul>
-
-                        </div>
-                    </RouterLink>
-                </div>
-                <div v-else class="px-6 py-8 text-center">
-                    <div class="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-green-50 text-green-600">
-                        <CheckIcon class="size-4 stroke-2" />
-                    </div>
-                    <p class="font-medium text-gray-800">
-                        Alla sidor har SEO
-                    </p>
-                    <p class="mt-1 text-sm text-gray-500">
-                        Snyggt jobbat! Inget att göra här just nu.
-                    </p>
-                </div>
-            </UiCard>
-        </div>
+        <PageSeoTodos />
 
         <div
             v-if="config.web_analytics"
@@ -172,15 +95,13 @@
                 :padding="false"
                 no-shadow
             >
-                <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
-                    <div>
-                        <h3 class="font-medium text-gray-800">
-                            Besök per källa
-                        </h3>
-                        <p class="mt-1 text-sm text-gray-500">
-                            Här kan du se var besökare kommer ifrån
-                        </p>
-                    </div>
+                <div>
+                    <h3 class="font-medium text-gray-800">
+                        Besök per källa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-500">
+                        Här kan du se var besökare kommer ifrån
+                    </p>
                 </div>
                 <div class="grid grid-cols-1 gap-px bg-gray-200 md:grid-cols-2 lg:grid-cols-3">
                     <div
@@ -253,6 +174,7 @@ import FTable from '@fabriq/components/table/FTable.vue'
 import UiCard from '@fabriq/components/ui/UiCard.vue'
 
 import StatsBox from '@fabriq/dashboard/StatsBox.vue'
+import PageSeoTodos from './components/PageSeoTodos.vue'
 import Article from '@fabriq/models/Article.js'
 import File from '@fabriq/models/File.js'
 import Image from '@fabriq/models/Image.js'
@@ -278,7 +200,7 @@ const configStore = useConfigStore()
 const config = computed(() =>  configStore.config)
 
 const analyticsPeriod = ref('7d')
-const analyticsPeriods = ref([
+const analyticsPeriods = [
     {
         label: 'Senaste 7 dagarna',
         value: '7d',
@@ -291,9 +213,9 @@ const analyticsPeriods = ref([
         label: 'Senaste 90 dagarna',
         value: '3m',
     },
-])
+]
 
-const searchConsoleColumns = ref([
+const searchConsoleColumns = [
     {
         key: 'query',
         title: 'Vanligaste frågorna',
@@ -310,7 +232,7 @@ const searchConsoleColumns = ref([
         thClasses: 'text-right',
         tdClasses: 'text-right',
     },
-])
+]
 
 const searchTermsRows = computed(() =>  {
     return (searchConsoleData.value?.rows ?? []).map(row => ({
