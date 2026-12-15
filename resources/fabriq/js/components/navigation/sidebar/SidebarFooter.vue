@@ -11,6 +11,7 @@
             ]"
         >
             <TooltipProvider
+                :disabled="(sidebar.isMobile || sidebar.expanded)"
                 :delay-duration="500"
             >
                 <slot />

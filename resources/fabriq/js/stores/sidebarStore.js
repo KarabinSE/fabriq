@@ -1,13 +1,19 @@
+import { useBreakpoints } from '@vueuse/core'
+import { breakpointsTailwind } from '@vueuse/core'
 import { useStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const lg = 'var(--menu-expanded)'
 const sm = 'var(--menu-collapsed)'
 
 export const useSidebarStore = defineStore('sidebar', () => {
+    const breakpoints = useBreakpoints(breakpointsTailwind)
+
     const expanded = useStorage('side-bar-expanded', false)
     const mobileOpen = ref(false)
+
+    const isMobile = computed(() => breakpoints.smallerOrEqual('lg').value)
 
     function collapse() {
         expanded.value = false
@@ -37,6 +43,7 @@ export const useSidebarStore = defineStore('sidebar', () => {
     return {
         expanded,
         mobileOpen,
+        isMobile,
 
         //functions
         collapse,
