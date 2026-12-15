@@ -8,7 +8,7 @@
             @before-open="fetchVideoTags"
         >
             <template #title>
-                Kategorisera videos
+                Kategorisera videor
             </template>
             <FSelect
                 v-model="selectedTags"
@@ -41,7 +41,7 @@
             </template>
         </FModal>
         <UiSectionHeader class="mb-4">
-            Videos
+            Videor
             <template #tools>
                 <FUpload
                     v-if="uploadInit"
@@ -56,7 +56,7 @@
                             type="button"
                             class="fabriq-btn ml-10 -mr-5 btn-royal py-2.5 px-4 inline-flex items-center"
                         >
-                            Ladda upp videos
+                            Ladda upp videor
                         </button>
                     </template>
                 </FUpload>
@@ -69,7 +69,7 @@
             <template #header>
                 <div class="flex justify-between px-6">
                     <div>
-                        Uppladdade videos
+                        Uppladdade videor
                     </div>
                     <div
                         class="flex items-center space-x-6 text-sm transition duration-300"
@@ -111,7 +111,7 @@
                             </span>
                         </FButton>
                         <FConfirmDropdown
-                            confirm-question="Vill du ta bort de markerade bilderna?"
+                            confirm-question="Vill du ta bort de markerade videorna?"
                             :disabled="!hasCheckedRows"
                             @confirmed="deleteCheckedVideos()"
                         >
