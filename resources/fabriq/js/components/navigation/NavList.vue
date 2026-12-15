@@ -104,7 +104,7 @@
                         :is="sidebar.expanded ? 'div' : DropdownMenuTrigger"
                         as-child
                     >
-                        <UiAvatar :user />
+                        <UiAvatar :user class="size-10 rounded-md overflow-hidden" />
                     </component>
 
                     <DropdownMenuContent
