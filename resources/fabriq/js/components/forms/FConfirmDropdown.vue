@@ -47,8 +47,8 @@
 import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
 
 export default {
-    components: { UiDropdown },
     name: 'FConfirmDropdown',
+    components: { UiDropdown },
 
     props: {
         dismissText: {

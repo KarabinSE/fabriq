@@ -24,7 +24,7 @@
                             <th
                                 v-for="(column) in columns"
                                 :key="column.key"
-                                :class="[column.thClasses, {'cursor-pointer select-none': column.sortable, 'bg-gray-50': mergedOptions.shadow}, 'text-left px-6 py-3 text-sm font-medium text-gray-600 tracking-wide whitespace-nowrap']"
+                                :class="[column.thClasses, {'cursor-pointer select-none': column.sortable, 'bg-gray-50': mergedOptions.shadow}, 'text-left px-4 py-3 text-sm font-medium text-gray-600 tracking-wide whitespace-nowrap']"
                                 scope="col"
                                 @click="thClicked(column)"
                             >
@@ -65,9 +65,9 @@
                                 <input
                                     v-model="checkedRows"
                                     type="checkbox"
-                                    class="size-5 fabriq-checkbox form-checkbox focus:outline-none focus:ring-offset-3 focus:ring-1 focus:ring-royal-300"
+                                    class="size-5 fabriq-checkbox form-checkbox rounded-[4px] focus:outline-none focus:ring-offset-3 focus:ring-1 focus:ring-royal-300"
                                     :value="row[mergedOptions.rowKey]"
-                                    @change="$emit('check-row', checkedRows)"
+                                    @change="emit('check-row', checkedRows)"
                                     @click.stop
                                 >
                             </td>
@@ -130,191 +130,169 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import FPaginator from '@fabriq/components/table/FPaginator.vue'
 import { useEventBus } from '@fabriq/services/eventBus'
+import {
+    computed, onMounted, onUnmounted, reactive, ref, useSlots,
+} from 'vue'
 
-export default {
-    name: 'FTable',
+const eventBus = useEventBus()
+const slots = useSlots()
 
-    components: {
-        FPaginator,
+const props = defineProps({
+    columns: {
+        type: Array,
+        required: true,
     },
-
-    props: {
-        columns: {
-            type: Array,
-            required: true,
-        },
-
-        rows: {
-            type: Array,
-            required: true,
-        },
-
-        options: {
-            required: false,
-            type: Object,
-            default: () => ({}),
-        },
-
-        paginated: {
-            type: Boolean,
-            required: false,
-            default: false,
-        },
-
-        pagination: {
-            type: Object,
-            required: false,
-            default () {
-                return {
-                    count: 0,
-                    current_page: 1,
-                    links: {},
-
-                    per_page: 0,
-                    total: 0,
-                    total_pages: 0,
-                }
-            },
-        },
+    rows: {
+        type: Array,
+        required: true,
     },
-
-    emits: [
-        'change-page',
-        'check-row',
-        'check-row',
-        'sort',
-        'row-clicked',
-        'check-row',
-    ],
-
-    setup() {
-        const eventBus = useEventBus()
-
-        return {
-            eventBus,
-        }
+    options: {
+        required: false,
+        type: Object,
+        default: () => ({}),
     },
-
-    data () {
-        return {
-            defaultOptions: {
-                sortDescending: true,
-                clickableRows: false,
-                rowGroupHover: true,
-                paginated: false,
-                defaultSort: 'id',
-                shadow: true,
-                emptyText: 'Det finns ingen data att visa',
-                checkableRows: false,
-                rowKey: 'id',
-                search: false,
-                paginationPosition: 'right',
-            },
-
-            currentSortable: '',
-            descending: true,
-            checkedRows: [],
-            parentCheck: false,
-        }
+    paginated: {
+        type: Boolean,
+        required: false,
+        default: false,
     },
-
-    computed: {
-        mergedOptions () {
+    pagination: {
+        type: Object,
+        required: false,
+        default () {
             return {
-                ...this.defaultOptions,
-                ...this.options,
+                count: 0,
+                current_page: 1,
+                links: {},
+                per_page: 0,
+                total: 0,
+                total_pages: 0,
             }
-        },
-
-        allRowsChecked: {
-            get () {
-                if (this.rows.length === 0) {
-                    return false
-                }
-
-                if (!this.mergedOptions.checkableRows) {
-                    return false
-                }
-
-                if (this.checkedRows.length === this.rows.length) {
-                    return true
-                }
-
-                return false
-            },
-
-            set () {
-
-            },
-        },
-
-        hasTableFooterSlot () {
-            return !!this.$slots.footer
         },
     },
+})
 
-    mounted () {
-        this.currentSortable = this.mergedOptions.defaultSort
-        this.currentDirection = this.mergedOptions.sortDescending
-        this.descending = this.mergedOptions.sortDescending
-        this.eventBus.on('clear-checked-rows', this.clearCheckedRows)
-    },
+const emit = defineEmits([
+    'change-page',
+    'check-row',
+    'check-row',
+    'sort',
+    'row-clicked',
+    'check-row',
+])
 
-    unmounted () {
-        this.eventBus.off('clear-checked-rows', this.clearCheckedRows)
-    },
+const defaultOptions = reactive({
+    sortDescending: true,
+    clickableRows: false,
+    rowGroupHover: true,
+    paginated: false,
+    defaultSort: 'id',
+    shadow: true,
+    emptyText: 'Det finns ingen data att visa',
+    checkableRows: false,
+    rowKey: 'id',
+    search: false,
+    paginationPosition: 'right',
+})
 
-    methods: {
-        emitChangePage (pageNumber) {
-            this.$emit('change-page', pageNumber)
-        },
+const currentSortable = ref('')
+const currentDirection = ref('')
+const currentSortClicks = ref(0)
+const descending = ref(true)
+const checkedRows = ref([])
 
-        toggleAllRows () {
-            if (this.allRowsChecked) {
-                this.clearCheckedRows()
-            } else {
-                this.checkedRows = [...this.rows].map(item => {
-                    return item.id
-                })
-                this.$emit('check-row', this.checkedRows)
-            }
-        },
+const mergedOptions = computed(() => ({
+    ...defaultOptions,
+    ...props.options,
+}))
 
-        clearCheckedRows () {
-            this.checkedRows = []
-            this.$emit('check-row', this.checkedRows)
-        },
+const hasTableFooterSlot = computed(() => !!slots.footer)
+const allRowsChecked = computed(() => {
+    if (props.rows.length === 0) {
+        return false
+    }
 
-        thClicked (column) {
-            const sortKey = column.sortKey ?? column.key
+    if (!mergedOptions.value.checkableRows) {
+        return false
+    }
 
-            if (!column.sortable) {
-                return
-            }
+    if (checkedRows.value.length === props.rows.length) {
+        return true
+    }
 
-            if (this.currentSortable === sortKey) {
-                console.warn('letsgo')
-                this.descending = !this.descending
-            }
+    return false
+})
 
-            this.currentSortable = sortKey
-            const emitData = this.descending ? '-' + sortKey : sortKey
 
-            this.$emit('sort', emitData)
-        },
+onMounted(() => {
+    currentSortable.value = mergedOptions.value.defaultSort
+    currentDirection.value = mergedOptions.value.sortDescending
+    descending.value = mergedOptions.value.sortDescending
+    eventBus.on('clear-checked-rows', clearCheckedRows)
+})
 
-        rowClicked (row) {
-            if (this.options.clickableRows) {
-                this.$emit('row-clicked', row)
-            }
-        },
+onUnmounted(() => {
+    eventBus.off('clear-checked-rows', clearCheckedRows)
+})
 
-        checkRow (row) {
-            this.$emit('check-row', this.checkedRows)
-        },
-    },
+function emitChangePage (pageNumber) {
+    emit('change-page', pageNumber)
+}
+
+function toggleAllRows () {
+    if (allRowsChecked.value) {
+        clearCheckedRows()
+    } else {
+        checkedRows.value = [...props.rows].map(item => {
+            return item.id
+        })
+        emit('check-row', checkedRows.value)
+    }
+}
+
+function clearCheckedRows () {
+    checkedRows.value = []
+    emit('check-row', checkedRows.value)
+}
+
+function thClicked (column) {
+    const sortKey = column.sortKey ?? column.key
+
+    if (!column.sortable) {
+        return
+    }
+
+    if (currentSortable.value === sortKey) {
+        if (currentSortClicks.value >= 2) {
+            currentSortable.value = ''
+            currentSortClicks.value = 0
+            emit('sort', '')
+
+            return
+        }
+
+        currentSortClicks.value++
+        descending.value = !descending.value
+    } else {
+        currentSortClicks.value = 1
+    }
+
+    currentSortable.value = sortKey
+    const emitData = descending.value ? '-' + sortKey : sortKey
+
+    emit('sort', emitData)
+}
+
+function rowClicked (row) {
+    if (props.options.clickableRows) {
+        emit('row-clicked', row)
+    }
+}
+
+function checkRow (row) {
+    emit('check-row', checkedRows.value)
 }
 </script>

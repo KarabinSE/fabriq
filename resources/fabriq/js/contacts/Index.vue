@@ -179,7 +179,19 @@ function defaultCreationObject () {
 
 export default {
     name: 'ContactsIndex',
-    components: { SortModal, FButton, FConfirmDropdown, FInput, FSearchInput, CreateModal, FTable, UiBadge, UiCard, UiImagePresenter, UiSectionHeader },
+    components: {
+        SortModal,
+        FButton,
+        FConfirmDropdown,
+        FInput,
+        FSearchInput,
+        CreateModal,
+        FTable,
+        UiBadge,
+        UiCard,
+        UiImagePresenter,
+        UiSectionHeader,
+    },
 
     setup() {
         const vfm = useVfm()
