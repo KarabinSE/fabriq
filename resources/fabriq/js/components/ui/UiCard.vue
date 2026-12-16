@@ -22,8 +22,9 @@
                     <span class="w-full min-w-0 text-left">
                         <slot name="header" />
                     </span>
+
                     <ChevronDown
-                        class="text-muted-foreground pointer-events-none size-5 shrink-0 translate-y-0.5 transition-transform duration-200"
+                        class="text-muted-foreground pointer-events-none size-5 ml-4 shrink-0 translate-y-0.5 transition-transform duration-200"
                     />
                 </CollapsibleTrigger>
 

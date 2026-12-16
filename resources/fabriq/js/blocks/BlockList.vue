@@ -40,7 +40,7 @@
                             class="flex items-center text-sm link"
                             @click="showBlockTypeModal"
                         >
-                            <PlusIcon class="size-5 mr-2" />Lägg till block
+                            <PlusIcon class="size-5" />Lägg till block
                         </button>
                     </div>
                 </div>
@@ -74,7 +74,7 @@
                                         >
                                             <GripVerticalIcon
                                                 v-if="!lockedBlocks"
-                                                class="block size-4 @2xl:size-5 text-gray-400 @2xl:text-gray-300"
+                                                class="block size-6 @2xl:size-8 -my-3 -mx-1 text-gray-300!"
                                             />
                                         </div>
                                         <div class="w-full min-w-0 overflow-hidden">
@@ -90,143 +90,122 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex items-center space-x-4">
-                                        <UiPopover
-                                            v-if="getBlockType(block).preview_src || getBlockType(block).base_64_svg"
-                                            :triggers="['hover']"
-                                            class="hidden @xl:flex"
-                                            placement="top"
-                                            :delay="{ show: 300, hide: 100 }"
-                                        >
-                                            <ImageIcon
-                                                thin
-                                                class="h-8"
-                                            />
 
-                                            <template #popper>
-                                                <div class="rounded-md border border-gray-200 shadow overflow-hidden bg-white max-w-md">
-                                                    <img
-                                                        :src="getBlockType(block).preview_src || `data:image/svg+xml;base64,` + getBlockType(block).base_64_svg"
-                                                    >
-                                                </div>
-                                            </template>
-                                        </UiPopover>
-                                        <div v-if="lockedBlocks">
-                                            <LockIcon class="h-5 md:h-6" />
-                                        </div>
-                                        <div
-                                            v-if="lockedBlocks"
-                                            class="w-px h-7 md:h-8 mx-6 bg-gray-300"
-                                        />
+                                    <TooltipProvider
+                                        :delay-duration="500"
+                                    >
+                                        <div class="flex items-center space-x-">
+                                            <UiPopover
+                                                v-if="getBlockType(block).preview_src || getBlockType(block).base_64_svg"
+                                                :triggers="['hover']"
+                                                class="hidden @xl:flex"
+                                                placement="top"
+                                                :delay="{ show: 300, hide: 100 }"
+                                            >
+                                                <ImageIcon class="size-5" />
 
-                                        <div class="@xl:hidden flex items-center gap-4">
-                                            <UiDropdown alignment="top-right">
-                                                <GearIcon
-                                                    class="h-5 text-gray-300!"
-                                                    thin
-                                                />
-                                                <template #dropdown>
-                                                    <button
-                                                        v-show="!lockedBlocks"
-                                                        class="focus:outline-none flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
-                                                        @click.stop="cloneBlock(block)"
-                                                    >
-                                                        <CloneIcon
-                                                            thin
-                                                            class="h-5"
-                                                        />
-                                                        Klona block
-                                                    </button>
-                                                    <button
-                                                        class="focus:outline-none flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
-                                                        type="button"
-                                                        @click.stop="copyBlockId(block.id)"
-                                                    >
-                                                        <LinkIcon
-                                                            class="h-4"
-                                                            thin
-                                                        />
-                                                        Kopiera block-ID
-                                                    </button>
-
-                                                    <FConfirmDropdown
-                                                        v-show="!lockedBlocks"
-                                                        confirm-question="Vill du ta bort detta blocket?"
-                                                        class="relative"
-                                                        @confirmed="deleteBlock(block)"
-                                                    >
-                                                        <div
-                                                            class="flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
+                                                <template #popper>
+                                                    <div class="rounded-md border border-gray-200 shadow overflow-hidden bg-white max-w-md">
+                                                        <img
+                                                            :src="getBlockType(block).preview_src || `data:image/svg+xml;base64,` + getBlockType(block).base_64_svg"
                                                         >
-                                                            <TrashIcon
-                                                                class="h-5"
-                                                                thin
-                                                            />
-                                                            Radera
-                                                        </div>
-                                                    </FConfirmDropdown>
+                                                    </div>
                                                 </template>
-                                            </UiDropdown>
+                                            </UiPopover>
 
-                                            <FButtonSwitch
-                                                v-model="block.hidden"
-                                                class="self-center mb-1 [&_svg]:h-5"
-                                            />
+                                            <LockIcon v-if="lockedBlocks" class="size-5" />
+
+                                            <div class="@xl:hidden flex items-center gap-4">
+                                                <UiDropdown alignment="top-right">
+                                                    <SettingsIcon class="size-5" />
+                                                    <template #dropdown>
+                                                        <button
+                                                            v-show="!lockedBlocks"
+                                                            class="focus:outline-none flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
+                                                            @click.stop="cloneBlock(block)"
+                                                        >
+                                                            <CopyPlusIcon class="size-5" />
+                                                            Klona block
+                                                        </button>
+                                                        <button
+                                                            class="focus:outline-none flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
+                                                            type="button"
+                                                            @click.stop="copyBlockId(block.id)"
+                                                        >
+                                                            <LinkInterlockedIcon class="size-5" />
+                                                            Kopiera block-ID
+                                                        </button>
+
+                                                        <FConfirmDropdown
+                                                            v-show="!lockedBlocks"
+                                                            confirm-question="Vill du ta bort detta blocket?"
+                                                            class="relative"
+                                                            @confirmed="deleteBlock(block)"
+                                                        >
+                                                            <div
+                                                                class="flex gap-4 items-center py-3 px-4 whitespace-nowrap text-sm w-44"
+                                                            >
+                                                                <TrashIcon class="size-5" />
+                                                                Radera
+                                                            </div>
+                                                        </FConfirmDropdown>
+                                                    </template>
+                                                </UiDropdown>
+
+                                                <FButtonSwitch v-model="block.hidden" />
+                                            </div>
+
+                                            <div class="hidden @xl:flex items-center gap-1">
+                                                <BlockActionButton
+                                                    v-show="!lockedBlocks"
+                                                    tooltip="Klona block"
+                                                    @click.stop="cloneBlock(block)"
+                                                >
+                                                    <CopyPlusIcon class="size-5" />
+                                                </BlockActionButton>
+
+                                                <BlockActionButton
+                                                    tooltip="Kopiera block-ID"
+                                                    @click.stop="copyBlockId(block.id)"
+                                                >
+                                                    <LinkInterlockedIcon class="size-5 stroke-[1.5]" />
+                                                </BlockActionButton>
+
+                                                <FButtonSwitch
+                                                    v-model="block.hidden"
+                                                    class="flex justify-center items-center hover:bg-royal-50 p-1.5 rounded duration-100 aspect-square"
+                                                />
+
+                                                <FConfirmDropdown
+                                                    v-show="!lockedBlocks"
+                                                    confirm-question="Vill du ta bort detta blocket?"
+                                                    @confirmed="deleteBlock(block)"
+                                                >
+                                                    <BlockActionButton
+                                                        tooltip="Radera block"
+                                                        @click.stop
+                                                    >
+                                                        <TrashIcon class="size-5 transition-colors duration-150 hover:text-red-500" />
+                                                    </BlockActionButton>
+                                                </FConfirmDropdown>
+                                            </div>
+
+                                            <div class="w-px h-8 mx-3 bg-gray-300" />
+
+                                            <div class="hidden @xl:flex items-center gap-4">
+                                                <BlockActionButton
+                                                    v-if="withPreviewBlockLocator"
+                                                    tooltip="Skrolla till block"
+                                                    @click.stop="scrollToBlock(block)"
+                                                >
+                                                    <CrosshairIcon class="size-4.5" />
+                                                </BlockActionButton>
+                                            </div>
                                         </div>
-                                        <div class="hidden @xl:flex items-center space-x-4">
-                                            <button
-                                                v-show="!lockedBlocks"
-                                                v-tooltip="'Klona block'"
-                                                class="focus:outline-none"
-                                                @click.stop="cloneBlock(block)"
-                                            >
-                                                <CloneIcon
-                                                    thin
-                                                    class="h-6"
-                                                />
-                                            </button>
-                                            <button
-                                                v-tooltip="'Kopiera block-ID'"
-                                                class="focus:outline-none"
-                                                type="button"
-                                                @click.stop="copyBlockId(block.id)"
-                                            >
-                                                <LinkIcon
-                                                    class="h-6"
-                                                    thin
-                                                />
-                                            </button>
-                                            <FButtonSwitch
-                                                v-model="block.hidden"
-                                                class="self-center mb-1 "
-                                            />
-                                            <FConfirmDropdown
-                                                v-show="!lockedBlocks"
-                                                confirm-question="Vill du ta bort detta blocket?"
-                                                class="relative w-6 h-6"
-                                                @confirmed="deleteBlock(block)"
-                                            >
-                                                <TrashIcon
-                                                    class="h-6 transition-colors duration-150 hover:text-red-500"
-                                                    thin
-                                                />
-                                            </FConfirmDropdown>
-                                        </div>
-                                        <div class="w-px h-8 mx-3 bg-gray-300" />
-                                        <button
-                                            v-if="withPreviewBlockLocator"
-                                            v-tooltip="'Skrolla till block'"
-                                            class="focus:outline-none"
-                                            @click.stop="scrollToBlock(block)"
-                                        >
-                                            <CrosshairsIcon
-                                                class="size-6 text-gray-500"
-                                                thin
-                                            />
-                                        </button>
-                                    </div>
+                                    </TooltipProvider>
                                 </div>
                             </template>
+
                             <Component
                                 :is="block.block_type.component_name"
                                 v-model:name="block.name"
@@ -249,7 +228,6 @@ import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
 import UiCard from '@fabriq/components/ui/UiCard.vue'
 import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
 
-import ImageIcon from '@fabriq/icons/ImageIcon.vue'
 import BlockType from '@fabriq/models/BlockType'
 import { useConfigStore, usePageStore, usePreviewStore } from '@fabriq/stores'
 import { useClipboard } from '@vueuse/core'
@@ -259,6 +237,11 @@ import { onBeforeMount, ref, computed } from 'vue'
 import BlockTypeModal from '@fabriq/pages/BlockTypeModal.vue'
 import Draggable from 'vuedraggable'
 import { cn, createModal } from '@fabriq/helpers/utils'
+import {
+    PlusIcon, GripVerticalIcon, ImageIcon, SettingsIcon, CopyPlusIcon, LinkInterlockedIcon, TrashIcon, CrosshairIcon, LockIcon,
+} from '@lucide/vue'
+import { TooltipProvider } from '@fabriq/components/ui/tooltip/index'
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
 
 defineProps({
     withPreviewBlockLocator: {
