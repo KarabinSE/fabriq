@@ -5,39 +5,35 @@
             noShadow ? '' : 'shadow-lg shadow-gray-200'
         )"
     >
-        <Accordion
+        <Collapsible
             v-if="collapsible"
-            v-model="accordionValue"
-            type="single"
-            collapsible
+            v-model:open="collapsibleValue"
             :unmount-on-hide="!hasMounted"
         >
-            <AccordionItem
-                value="card"
-                class="border-0"
-            >
-                <AccordionTrigger
-                    v-if="hasHeaderSlot"
+            <template #default="{ open: isOpen }">
+                <CollapsibleTrigger
                     :class="cn(
-                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-base @xl:text-xl font-light text-gray-700 hover:no-underline w-full',
+                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-base @xl:text-xl font-light text-gray-700 hover:no-underline w-full [&[data-state=open]>svg]:rotate-180',
                         padding && 'px-4 md:px-6',
-                        collapsedActive ? 'border-gray-200' : 'border-transparent',
+                        isOpen ? 'border-gray-200' : 'border-transparent',
                         cHeaderClasses,
                     )"
-                    :disabled="!hasHeaderSlot"
                 >
-                    <span class="w-full min-w-0">
+                    <span class="w-full min-w-0 text-left">
                         <slot name="header" />
                     </span>
-                </AccordionTrigger>
+                    <ChevronDown
+                        class="text-muted-foreground pointer-events-none size-5 shrink-0 translate-y-0.5 transition-transform duration-200"
+                    />
+                </CollapsibleTrigger>
 
-                <AccordionContent
-                    :class="cn(padding && 'p-6', 'duration-500')"
-                >
-                    <slot />
-                </AccordionContent>
-            </AccordionItem>
-        </Accordion>
+                <CollapsibleContent>
+                    <div :class="cn(padding && 'p-6')">
+                        <slot />
+                    </div>
+                </CollapsibleContent>
+            </template>
+        </Collapsible>
 
         <template v-else>
             <div
@@ -60,7 +56,8 @@
 </template>
 
 <script setup>
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@fabriq/components/ui/accordion'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fabriq/components/ui/collapsible/index'
+import { ChevronDown } from '@lucide/vue'
 import { useUiStore } from '@fabriq/stores'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { cn } from '@fabriq/helpers/utils'
@@ -68,10 +65,6 @@ import {
     onMounted, onUnmounted, ref, useSlots, computed,
 } from 'vue'
 
-
-defineOptions({
-    name: 'UiCard',
-})
 const props = defineProps({
     padding: {
         type: Boolean,
@@ -114,32 +107,23 @@ const props = defineProps({
 const emit = defineEmits(['before-open', 'before-close'])
 const hasMounted = ref(false)
 
-onMounted(() => {
-    // lazy load the content, since FEditor content mounts after height is calculated
-    setTimeout(() => {
-        hasMounted.value = true
-    }, 1)
-})
-
 const uiStore = useUiStore()
 const eventBus = useEventBus()
 const slots = useSlots()
 
 const open = ref(false)
-const accordionValue = computed({
-    get: () => open.value ? 'card' : '',
+const collapsibleValue = computed({
+    get: () => open.value,
     set: value => {
         if (props.identifier) {
             uiStore.toggleOpenCard(props.identifier)
         }
-
 
         (value ? openCollapsible : closeCollapsible)()
     },
 })
 
 const hasHeaderSlot = computed(() => !!slots.header)
-const collapsedActive = computed(() => props.collapsible && open.value)
 const cHeaderClasses = computed(() => props.headerClasses || 'py-3 md:py-4')
 
 onUnmounted(() => {
@@ -180,18 +164,22 @@ function matchGroupAndClose (parameters) {
     }
 }
 
-function openCollapsible (shouldEmit = true) {
+async function openCollapsible (shouldEmit = true) {
     emit('before-open')
 
     if (props.syncGroups && shouldEmit) {
         eventBus.emit('open-synced-groups', props.group)
     }
 
-    open.value = true
+    hasMounted.value = true
+    setTimeout(() => {
+        open.value = true
+    }, 50)
 }
 
 function closeCollapsible (shouldEmit = true) {
     emit('before-close')
+    hasMounted.value = false
 
     if (props.syncGroups && shouldEmit) {
         eventBus.emit('close-synced-groups', props.group)
