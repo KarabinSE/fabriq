@@ -32,6 +32,13 @@ export const navitems = [
                 href: 'pages.index',
             },
             {
+                label: 'Menyer',
+                href: 'menus.index',
+                enabled: import.meta.env.FABRIQ_MENUS ?? true,
+                icon: ListTreeIcon,
+                roles: ['admin'],
+            },
+            {
                 label: 'Smarta block',
                 href: 'smartBlocks.index',
                 enabled: import.meta.env.FABRIQ_SMART_BLOCKS ?? false,
@@ -46,17 +53,16 @@ export const navitems = [
                 roles: ['admin'],
             },
             {
-                label: 'Menyer',
-                href: 'menus.index',
-                enabled: import.meta.env.FABRIQ_MENUS ?? true,
-                icon: ListTreeIcon,
+                label: 'Kontakter',
+                href: 'contacts.index',
+                enabled: import.meta.env.FABRIQ_CONTACTS ?? true,
+                icon: BookUserIcon,
                 roles: ['admin'],
             },
-
         ],
     },
     {
-        label: 'Resurser',
+        label: 'Media',
         items: [
             {
                 label: 'Bilder',
@@ -77,13 +83,6 @@ export const navitems = [
                 href: 'files.index',
                 enabled: import.meta.env.FABRIQ_FILES ?? true,
                 icon: FilesIcon,
-                roles: ['admin'],
-            },
-            {
-                label: 'Kontakter',
-                href: 'contacts.index',
-                enabled: import.meta.env.FABRIQ_CONTACTS ?? true,
-                icon: BookUserIcon,
                 roles: ['admin'],
             },
         ],
