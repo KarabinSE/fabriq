@@ -7,15 +7,15 @@
             {{ label }}
         </FLabel>
 
-        <TooltipProvider
-            :delay-duration="500"
+        <div
+            class="border border-b-0 border-gray-200 rounded-t-xl"
         >
             <div
-                class="border border-b-0 border-gray-200 rounded-t-xl"
+                v-auto-animate
+                class="f-menu-bar **:text-gray-600 overflow-hidden"
             >
-                <div
-                    v-auto-animate
-                    class="f-menu-bar **:text-gray-600 overflow-hidden"
+                <TooltipProvider
+                    :delay-duration="500"
                 >
                     <div
                         class="flex flex-wrap items-center p-2 gap-1"
@@ -442,15 +442,23 @@
                             </button>
                         </SimpleTooltip>
                     </div>
+                </TooltipProvider>
 
-                    <div
-                        v-if="editor.isActive('table')"
-                        class="w-full px-2 mt-2"
+
+                <TooltipProvider
+                    :delay-duration="0"
+                >
+                    <BubbleMenu
+                        :editor="editor"
+                        :should-show="shouldShowTableMenu"
+                        :get-referenced-virtual-element="getTableVirtualElement"
+                        :options="{ strategy: 'fixed', placement: 'top-start', offset: 8 }"
+                        class="f-menu-bar z-50 rounded-lg border-gray-200 bg-white p-2 shadow-lg"
                     >
-                        <p class="text-xs/tight font-semibold">
-                            Tabellkontroller
-                        </p>
-                        <div class="flex flex-wrap items-center gap-1 table-controls">
+                        <div
+                            class="flex flex-wrap items-center gap-2 table-controls [&_svg]:size-5"
+                            @mousedown.prevent
+                        >
                             <SimpleTooltip tooltip="Ta bort tabell">
                                 <button
                                     class="menubar__button"
@@ -668,10 +676,10 @@
                                 </button>
                             </SimpleTooltip>
                         </div>
-                    </div>
-                </div>
+                    </BubbleMenu>
+                </TooltipProvider>
             </div>
-        </TooltipProvider>
+        </div>
 
         <EditorContent
             :data-disabled="disabled"
@@ -707,6 +715,7 @@ import TextAlign from '@tiptap/extension-text-align'
 import Typography from '@tiptap/extension-typography'
 import StarterKit from '@tiptap/starter-kit'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
+import { BubbleMenu } from '@tiptap/vue-3/menus'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { Dropdown } from 'floating-vue'
 import { createModal } from '@fabriq/helpers/utils'
@@ -848,6 +857,104 @@ const alignmentIcon = computed(() => {
 const headingLabel = computed(() => currentHeadingLevel.value ? `Rubrik ${currentHeadingLevel.value}` : 'Normal')
 const listIcon = computed(() => editor.value?.isActive('orderedList') ? ListOrderedIcon : ListIcon)
 const listLabel = computed(() => editor.value?.isActive('orderedList') ? 'Numrerad lista' : 'Punktlista')
+
+function shouldShowTableMenu({ editor, view }) {
+    return editor.isEditable && view.hasFocus() && editor.isActive('table')
+}
+
+const tableMenuGroups = [
+    {
+        label: 'Rader',
+        actions: [
+            {
+                label: 'Infoga rad ovanför',
+                run: () => editor.value?.chain().focus().addRowBefore().run(),
+            },
+            {
+                label: 'Infoga rad nedanför',
+                run: () => editor.value?.chain().focus().addRowAfter().run(),
+            },
+            {
+                label: 'Ta bort rad',
+                run: () => editor.value?.chain().focus().deleteRow().run(),
+            },
+        ],
+    },
+    {
+        label: 'Kolumner',
+        actions: [
+            {
+                label: 'Infoga kolumn till vänster',
+                run: () => editor.value?.chain().focus().addColumnBefore().run(),
+            },
+            {
+                label: 'Infoga kolumn till höger',
+                run: () => editor.value?.chain().focus().addColumnAfter().run(),
+            },
+            {
+                label: 'Ta bort kolumn',
+                run: () => editor.value?.chain().focus().deleteColumn().run(),
+            },
+        ],
+    },
+    {
+        label: 'Celler',
+        actions: [
+            {
+                label: 'Växla rubrikrad',
+                run: () => editor.value?.chain().focus().toggleHeaderRow().run(),
+            },
+            {
+                label: 'Slå ihop markerade celler',
+                run: () => editor.value?.chain().focus().mergeCells().run(),
+            },
+        ],
+    },
+    {
+        label: 'Tabell',
+        actions: [
+            {
+                label: 'Ta bort tabell',
+                danger: true,
+                run: () => editor.value?.chain().focus().deleteTable().run(),
+            },
+        ],
+    },
+]
+
+function runTableAction(action, hide) {
+    action.run()
+    hide()
+}
+
+function getTableVirtualElement() {
+    const view = editor.value?.view
+
+    if (!view) {
+        return null
+    }
+
+    const { $from } = view.state.selection
+
+    for (let depth = $from.depth; depth > 0; depth--) {
+        if ($from.node(depth).type.name !== 'table') {
+            continue
+        }
+
+        const tableElement = view.nodeDOM($from.before(depth))
+
+        if (!(tableElement instanceof HTMLElement)) {
+            return null
+        }
+
+        return {
+            getBoundingClientRect: () => tableElement.getBoundingClientRect(),
+            contextElement: tableElement,
+        }
+    }
+
+    return null
+}
 
 function toggleCurrentHeading() {
     if (currentHeadingLevel.value) {
