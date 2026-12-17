@@ -63,6 +63,16 @@
             </div>
         </UiCard>
 
+        <div class="p-3">
+            <p class="text-gray-500 text-xs">
+                Senast uppdaterad:
+                <span
+                    v-tooltip="formatLocalTime(page.updated_at, 'yyyy-MM-dd')"
+                    class="cursor-help"
+                >{{ formatLocalTime(page.updated_at, null, true) }}</span>
+            </p>
+        </div>
+
         <PagePreview @save="updateContent" />
     </aside>
 </template>
@@ -75,10 +85,10 @@ import UiCard from '@fabriq/components/ui/UiCard.vue'
 
 import { toast } from '@fabriq/components/toast/toast'
 import PagePreview from '@fabriq/pages/PagePreview.vue'
-import { createModal } from '@fabriq/helpers/utils'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { usePageStore, usePreviewStore } from '@fabriq/stores'
 import { computed } from 'vue'
+import { formatLocalTime } from '@fabriq/utils/formatters'
 
 const pageStore = usePageStore()
 const eventBus = useEventBus()
