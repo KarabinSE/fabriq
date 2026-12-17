@@ -93,6 +93,7 @@
         </SidebarContent>
 
         <SidebarFooter>
+            <SupportNavitem class="-mb-2" />
 
             <SidebarSeparator />
 
@@ -119,6 +120,7 @@ import { SidebarIcon } from '@lucide/vue'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fabriq/components/ui/tooltip'
 import { RouterLink } from 'vue-router'
 import UserNavItem from '@fabriq/components/navigation/UserNavItem.vue'
+import SupportNavitem from '@fabriq/components/navigation/SupportNavitem.vue'
 
 const sidebar = useSidebarStore()
 </script>
