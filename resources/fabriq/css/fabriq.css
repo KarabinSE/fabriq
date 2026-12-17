@@ -14,6 +14,9 @@
     --menu-expanded: 18rem;
     --menu-collapsed: 3.5rem;
 
+    --menu-item-width-expanded: calc(var(--menu-expanded) - (var(--spacing) * 6)); /* px-3 when expanded */
+    --menu-item-width-collapsed: calc(var(--menu-collapsed) - (var(--spacing) * 4)); /* px-2 when collapsed */
+
     --ui-margin: 1.25rem;
     --ui-width: 100rem;
 }

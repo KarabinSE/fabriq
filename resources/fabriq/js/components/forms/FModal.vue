@@ -23,7 +23,7 @@
                     <slot
                         name="title"
                         v-bind="api"
-                    />
+                    >{{ title }}</slot>
                 </span>
                 <button
                     v-if="!hideCloseButton"
@@ -63,6 +63,10 @@ defineOptions({
 })
 const props = defineProps ({
     name: {
+        type: String,
+        required: true,
+    },
+    title: {
         type: String,
         required: true,
     },

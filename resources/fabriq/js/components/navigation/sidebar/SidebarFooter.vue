@@ -7,7 +7,8 @@
     >
         <div
             :class="[
-                'duration-500 pt-3 border-t',
+                // 'pt-3 border-t ',
+                'duration-500 flex flex-col gap-4',
             ]"
         >
             <TooltipProvider

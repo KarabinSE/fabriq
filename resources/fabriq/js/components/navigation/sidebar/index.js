@@ -11,3 +11,5 @@ export { default as SidebarItem } from './SidebarItem.vue'
 export { default as SidebarFooter } from './SidebarFooter.vue'
 
 export { default as SidebarHeader } from './SidebarHeader.vue'
+
+export { default as SidebarSeparator } from './SidebarSeparator.vue'

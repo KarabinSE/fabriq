@@ -1,7 +1,7 @@
 <template>
     <div
         :class="[
-            'duration-500',
+            'duration-500 overflow-hidden',
             'flex flex-col lg:shadow-light rounded-l-xl  text-primary-700',
             sidebar.expanded ? 'lg:rounded-l-none lg:rounded-r-xl' : ''
         ]"

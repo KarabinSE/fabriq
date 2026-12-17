@@ -7,7 +7,7 @@
     >
         <Tooltip>
             <TooltipTrigger
-                :as="!!href ? RouterLink : 'span'"
+                :as="!!href ? RouterLink : as"
                 :to="{ name: href }"
                 data-slot="link"
                 active-class="text-royal-700 bg-royal-50"
@@ -48,6 +48,10 @@ import { useSidebarStore } from '@fabriq/stores/sidebarStore'
 import { RouterLink } from 'vue-router'
 
 const props = defineProps({
+    as: {
+        type: String,
+        default: 'span',
+    },
     href: {
         type: String,
         default: null,

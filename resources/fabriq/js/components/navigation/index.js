@@ -1,4 +1,5 @@
 
+import { LifeBuoyIcon } from '@lucide/vue'
 import {
     UsersIcon,
     FilesIcon,

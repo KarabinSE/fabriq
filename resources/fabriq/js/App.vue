@@ -6,7 +6,7 @@
     <ConfigProvider
         :scroll-body="false"
     >
-        <div class="flex-1 flex flex-col lg:pl-(--nav-width) min-h-screen duration-500">
+        <div class="flex-1 flex flex-col lg:pl-(--nav-width) min-h-screen duration-500 transition-[width,padding]">
             <Navigation />
 
             <div class="relative m-2 lg:ml-0 rounded border bg-white/90 flex-1">

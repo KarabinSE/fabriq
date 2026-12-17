@@ -11,29 +11,27 @@
             :delay-duration="500"
         >
             <div
-                class="py-2 border border-b-0 border-gray-200 rounded-t-xl"
+                class="border border-b-0 border-gray-200 rounded-t-xl"
             >
                 <div
                     v-auto-animate
-                    class="f-menu-bar **:text-gray-600 focus:outline-none ring-gray-300 focus:ring-gray-800 overflow-hidden"
+                    class="f-menu-bar **:text-gray-600 overflow-hidden"
                 >
                     <div
-                        class="flex flex-wrap items-center px-2 gap-1"
+                        class="flex flex-wrap items-center p-2 gap-1"
                     >
-                        <SimpleTooltip tooltip="Fetstil">
-                            <button
-                                tabindex="-1"
-                                :class="{ 'is-active': editor.isActive('bold') }"
-                                class="menubar__button"
-                                @click="editor.chain().focus().toggleBold().run()"
-                            >
-                                <BoldIcon />
-                            </button>
-                        </SimpleTooltip>
+                        <!-- <SimpleTooltip tooltip="Fetstil"> -->
+                        <button
+                            :class="{ 'is-active': editor.isActive('bold') }"
+                            class="menubar__button"
+                            @click="editor.chain().focus().toggleBold().run()"
+                        >
+                            <BoldIcon />
+                        </button>
+                        <!-- </SimpleTooltip> -->
 
                         <SimpleTooltip tooltip="Kursiv">
                             <button
-                                tabindex="-1"
                                 :class="{ 'is-active': editor.isActive('italic') }"
                                 class="menubar__button"
                                 @click="editor.chain().focus().toggleItalic().run()"
@@ -44,7 +42,6 @@
 
                         <SimpleTooltip tooltip="Genomstruken">
                             <button
-                                tabindex="-1"
                                 :class="{ 'is-active': editor.isActive('strike') }"
                                 class="menubar__button"
                                 @click="editor.chain().focus().toggleStrike().run()"
@@ -55,7 +52,6 @@
 
                         <SimpleTooltip tooltip="Understruken">
                             <button
-                                tabindex="-1"
                                 :class="{ 'is-active': editor.isActive('underline') }"
                                 class="menubar__button"
                                 @click="editor.chain().focus().toggleUnderline().run()"
@@ -67,14 +63,13 @@
                         <Dropdown
                             ref="linkdropdown"
                             strategy="fixed"
-                            placement="bottom-start"
+                            placement="bottom"
                             :auto-hide="() => !pickerOpen"
                             :hide-triggers="(triggers) => pickerOpen ? [] : triggers"
                             @click="getLinkUrl(editor.getAttributes('link'))"
                         >
                             <SimpleTooltip tooltip="Infoga länk">
                                 <button
-                                    tabindex="-1"
                                     :class="{ 'is-active': editor.isActive('link') }"
                                     class="menubar__button"
                                     type="button"
@@ -82,7 +77,6 @@
                                     <LinkInterlockedIcon />
                                 </button>
                             </SimpleTooltip>
-
 
                             <template #popper="{ hide }">
                                 <div class="w-72 flex flex-col gap-0.5 bg-white px-4 rounded-lg border border-gray-200 shadow-lg ">
@@ -163,7 +157,6 @@
 
                         <SimpleTooltip tooltip="Ta bort formatering">
                             <button
-                                tabindex="-1"
                                 :class="{ 'is-active': editor.isActive('underline') }"
                                 class="menubar__button"
                                 @click="editor.chain().focus().unsetAllMarks().clearNodes().run()"
@@ -179,10 +172,10 @@
                             placement="bottom-start"
                             :skidding="0"
                         >
-                            <div class="group flex items-center rounded-md overflow-hidden">
+                            <div class="group flex items-center rounded-md rounded-md">
                                 <button
                                     type="button"
-                                    class="menubar__button text-sm! w-18! rounded-none! text-left! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                    class="menubar__button text-sm! w-18! rounded-r-none! text-left! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                     :class="editor.isActive('heading') && 'is-active'"
                                     :aria-label="currentHeadingLevel ? 'Stäng av rubrik' : 'Välj rubrik'"
                                     @click.stop="toggleCurrentHeading"
@@ -191,7 +184,7 @@
                                 </button>
                                 <button
                                     type="button"
-                                    class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                    class="menubar__button w-5! rounded-l-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                     aria-label="Välj rubriknivå"
                                 >
                                     <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
@@ -203,7 +196,6 @@
                                     <button
                                         type="button"
                                         :class="['w-full flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-royal-50', editor.isActive('heading', { level: 1 }) && 'bg-royal-50']"
-                                        tabindex="-1"
                                         @click="setHeadingLevel(1);hide()"
                                     >
                                         <span class="text-xs text-gray-500">Rubrik 1</span>
@@ -213,7 +205,6 @@
                                     <button
                                         type="button"
                                         :class="['w-full flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-royal-50', editor.isActive('heading', { level: 2 }) && 'bg-royal-50']"
-                                        tabindex="-1"
                                         @click="setHeadingLevel(2);hide()"
                                     >
                                         <span class="text-xs text-gray-500">Rubrik 2</span>
@@ -223,7 +214,6 @@
                                     <button
                                         type="button"
                                         :class="['w-full flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-royal-50', editor.isActive('heading', { level: 3 }) && 'bg-royal-50']"
-                                        tabindex="-1"
                                         @click="setHeadingLevel(3);hide()"
                                     >
                                         <span class="text-xs text-gray-500">Rubrik 3</span>
@@ -232,7 +222,6 @@
                                     <button
                                         type="button"
                                         :class="['w-full flex items-center justify-between text-left px-3 py-2 rounded-md hover:bg-royal-50', editor.isActive('heading', { level: 4 }) && 'bg-royal-50']"
-                                        tabindex="-1"
                                         @click="setHeadingLevel(4);hide()"
                                     >
                                         <span class="text-xs text-gray-500">Rubrik 4</span>
@@ -248,11 +237,11 @@
                             placement="bottom-start"
                             :skidding="0"
                         >
-                            <div class="group flex items-center rounded-md overflow-hidden">
+                            <div class="group flex items-center rounded-md">
                                 <SimpleTooltip :tooltip="alignmentLabel">
                                     <button
                                         type="button"
-                                        class="menubar__button rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                        class="menubar__button rounded-r-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                         :class="editor.isActive({ textAlign: currentTextAlignment }) && 'is-active'"
                                         aria-label="Använd aktuell textjustering"
                                         @click.stop="editor.chain().focus().toggleTextAlign(currentTextAlignment).run()"
@@ -266,7 +255,7 @@
 
                                 <button
                                     type="button"
-                                    class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                    class="menubar__button w-5! rounded-l-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                     aria-label="Välj textjustering"
                                 >
                                     <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
@@ -315,11 +304,11 @@
                             placement="bottom-start"
                             :skidding="0"
                         >
-                            <div class="group flex items-center rounded-md overflow-hidden">
+                            <div class="group flex items-center rounded-md">
                                 <SimpleTooltip :tooltip="listLabel">
                                     <button
                                         type="button"
-                                        class="menubar__button rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                        class="menubar__button rounded-r-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                         :class="(editor.isActive('bulletList') || editor.isActive('orderedList')) && 'is-active'"
                                         aria-label="Växla aktuell listtyp"
                                         @click.stop="toggleCurrentList"
@@ -333,7 +322,7 @@
 
                                 <button
                                     type="button"
-                                    class="menubar__button w-5! rounded-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
+                                    class="menubar__button w-5! rounded-l-none! group-hover:bg-royal-50 hover:bg-royal-100/60!"
                                     aria-label="Välj listtyp"
                                 >
                                     <ChevronDown class="size-4 text-gray-500 group-hover:text-gray-600 transition-colors" />
@@ -365,7 +354,6 @@
                         <SimpleTooltip tooltip="Infoga bild">
                             <button
                                 class="menubar__button"
-                                tabindex="-1"
                                 @click="addImage"
                             >
                                 <ImageIcon />
@@ -375,16 +363,17 @@
                         <Dropdown
                             ref="iframedropdown"
                             strategy="fixed"
-                            placement="bottom-start"
+                            placement="bottom"
                             :skidding="0"
                         >
                             <SimpleTooltip tooltip="Infoga iframe">
-                                <span
+                                <button
+                                    :class="{ 'is-active': editor.isActive('iframe') }"
                                     class="menubar__button"
-                                    tabindex="-1"
+                                    type="button"
                                 >
                                     <PresentationIcon />
-                                </span>
+                                </button>
                             </SimpleTooltip>
 
                             <template #popper="{ hide }">
@@ -424,7 +413,6 @@
                             <button
                                 class="menubar__button"
                                 :class="{ 'is-active': editor.isActive('table') }"
-                                tabindex="-1"
                                 @click="editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()"
                             >
                                 <TableIcon />
@@ -436,7 +424,6 @@
                         <SimpleTooltip tooltip="Ångra">
                             <button
                                 class="menubar__button"
-                                tabindex="-1"
                                 :disabled="!editor.can().undo()"
                                 @click="editor.chain().focus().undo().run()"
                             >
@@ -448,7 +435,6 @@
                         <SimpleTooltip tooltip="Upprepa">
                             <button
                                 class="menubar__button"
-                                tabindex="-1"
                                 :disabled="!editor.can().redo()"
                                 @click="editor.chain().focus().redo().run()"
                             >
@@ -468,7 +454,6 @@
                             <SimpleTooltip tooltip="Ta bort tabell">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().deleteTable().run()"
                                 >
                                     <svg
@@ -496,7 +481,6 @@
                             <SimpleTooltip tooltip="Lägg till kolumn till vänster">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().addColumnBefore().run()"
                                 >
                                     <svg
@@ -524,7 +508,6 @@
                             <SimpleTooltip tooltip="Lägg till kolumn till höger">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().addColumnAfter().run()"
                                 >
                                     <svg
@@ -552,7 +535,6 @@
                             <SimpleTooltip tooltip="Ta bort kolumn">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().deleteColumn().run()"
                                 >
                                     <svg
@@ -580,7 +562,6 @@
                             <SimpleTooltip tooltip="Lägg till rad innan">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().addRowBefore().run()"
                                 >
                                     <svg
@@ -619,7 +600,6 @@
                             <SimpleTooltip tooltip="Lägg till rad under">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().addRowAfter().run()"
                                 >
                                     <svg
@@ -649,7 +629,6 @@
                             <SimpleTooltip tooltip="Ta bort rad">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().deleteRow().run()"
                                 >
                                     <svg
@@ -677,7 +656,6 @@
                             <SimpleTooltip tooltip="Slå ihop celler">
                                 <button
                                     class="menubar__button"
-                                    tabindex="-1"
                                     @click="editor.chain().focus().mergeCells().run()"
                                 >
                                     <svg
@@ -718,7 +696,6 @@ import FSwitch from '@fabriq/components/forms/FSwitch.vue'
 import HelpText from '@fabriq/components/forms/HelpText.vue'
 import FTab from '@fabriq/components/forms/tabs/FTab.vue'
 import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
-import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
 
 import { toast } from '@fabriq/components/toast/toast'
 import FileAPI from '@fabriq/models/File.js'
@@ -737,12 +714,10 @@ import FMediaPicker from '@fabriq/components/forms/FMediaPicker.vue'
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { SimpleTooltip, TooltipProvider } from '@fabriq/components/ui/tooltip/index'
 import {
-    ChevronDown, BoldIcon, ItalicIcon, StrikethroughIcon, UnderlineIcon, LinkIcon, LinkInterlockedIcon, RemoveFormattingIcon,
-    RotateCcwIcon, RotateCwIcon, PresentationIcon, ImageIcon, AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, ListOrderedIcon, ListIcon, TableIcon,
+    ChevronDown, BoldIcon, ItalicIcon, StrikethroughIcon, UnderlineIcon, LinkInterlockedIcon,
+    RemoveFormattingIcon, Undo2Icon, Redo2Icon, PresentationIcon, ImageIcon, AlignLeftIcon,
+    AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, ListOrderedIcon, ListIcon, TableIcon,
 } from '@lucide/vue'
-import { UndoIcon } from '@lucide/vue'
-import { Undo2Icon } from '@lucide/vue'
-import { Redo2Icon } from '@lucide/vue'
 
 defineProps({
     label: {
@@ -1074,7 +1049,7 @@ function addIframe () {
         }
 
         .menubar__button {
-            @apply inline-flex size-7 shrink-0 items-center justify-center gap-1 p-0 text-sm/tight text-gray-600 transition-colors duration-50 rounded-md hover:bg-royal-50 focus:shadow-inner;
+            @apply inline-flex size-7 shrink-0 items-center justify-center gap-1 p-0 text-sm/tight text-gray-600 transition-colors duration-50 rounded-md hover:bg-royal-50;
 
             &:disabled {
                 @apply cursor-not-allowed opacity-50;
@@ -1083,14 +1058,10 @@ function addIframe () {
                     @apply cursor-not-allowed;
                 }
             }
-        }
 
-        .menubar__button:focus-visible {
-            outline: none;
-            --tw-ring-color: var(--color-royal-300);
-            --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-            box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-            /* @apply outline-none ring-2 ring-royal-300; */
+            &:focus-visible {
+                @apply ring-1;
+            }
         }
     }
 

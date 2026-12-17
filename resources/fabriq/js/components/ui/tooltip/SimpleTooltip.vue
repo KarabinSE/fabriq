@@ -1,6 +1,6 @@
 <template>
     <Tooltip>
-        <TooltipTrigger>
+        <TooltipTrigger as-child>
             <slot />
         </TooltipTrigger>
         <TooltipContent>
