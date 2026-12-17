@@ -67,7 +67,6 @@ export default function setup (vm) {
                     message: 'Du saknar behörighet för att göra detta.',
                 })
             }
-
         }
 
         return Promise.reject(error)

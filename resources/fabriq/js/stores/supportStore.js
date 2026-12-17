@@ -28,6 +28,15 @@ export const useSupportStore = defineStore('support', () => {
             code: error?.code ?? null,
             method: request?.method?.toUpperCase() ?? null,
             url,
+            data: {
+                request: {
+                    headers: request.headers,
+                    data: JSON.parse(request.data, null, 2),
+                },
+                response: {
+                    data: response.data,
+                },
+            },
         }
 
         axiosErrors.value = [...axiosErrors.value, loggedError].slice(-50)
