@@ -93,7 +93,14 @@
         </SidebarContent>
 
         <SidebarFooter>
-            <SupportNavitem class="-mb-2" />
+            <SidebarItem
+                class="-mb-2"
+                as="button"
+                :icon="LifeBuoyIcon"
+                @click="() => createModal(SupportModal)"
+            >
+                Support
+            </SidebarItem>
 
             <SidebarSeparator />
 
@@ -120,7 +127,9 @@ import { SidebarIcon } from '@lucide/vue'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fabriq/components/ui/tooltip'
 import { RouterLink } from 'vue-router'
 import UserNavItem from '@fabriq/components/navigation/UserNavItem.vue'
-import SupportNavitem from '@fabriq/components/navigation/SupportNavitem.vue'
+import { LifeBuoyIcon } from '@lucide/vue'
+import SupportModal from '@fabriq/components/modals/SupportModal.vue'
+import { createModal } from '@fabriq/helpers/utils'
 
 const sidebar = useSidebarStore()
 </script>

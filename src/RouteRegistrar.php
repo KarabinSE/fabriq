@@ -46,6 +46,7 @@ use Karabin\Fabriq\Http\Controllers\Api\Fabriq\PageTreeController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\RoleController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\SearchConsoleAnalyticsController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\SmartBlockController;
+use Karabin\Fabriq\Http\Controllers\Api\Fabriq\SupportController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\TagController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\UserController;
 use Karabin\Fabriq\Http\Controllers\Api\Fabriq\UserImageController;
@@ -109,6 +110,8 @@ class RouteRegistrar
 
                 return 'ok';
             })->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
+            Route::post('/support', SupportController::class)->middleware('auth')->name('support');
 
             Route::get('/', [SpaController::class, 'index'])->middleware('auth')->name('admin.index');
             Route::get('/{any}', [SpaController::class, 'index'])->where('any', '.*')->middleware('auth')->name('admin.any.index');

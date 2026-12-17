@@ -13,12 +13,12 @@
                     Berätta gärna vad du gjorde, vad du förväntade dig och vad som hände i stället.
                 </p>
                 <p class="mt-3 rounded-lg bg-white px-3 py-2.5 text-xs leading-5 text-gray-500 ring-1 ring-inset ring-gray-200">
-                    Vi bifogar aktuell vy, sidstatus och grundläggande webbläsarinformation. Sidinnehåll och personuppgifter från kontot följer inte med.
+                    Vi bifogar aktuell vy, sidinnehåll, sidstatus och grundläggande webbläsarinformation.
                 </p>
             </section>
 
             <FInput
-                v-model="form.description"
+                v-model="supportStore.form.description"
                 name="support-description"
                 label="Beskriv vad som hände"
                 input-type="textarea"
@@ -79,79 +79,31 @@ import { route } from '@/generated/helpers/route'
 import FInput from '@fabriq/components/forms/FInput.vue'
 import FModal from '@fabriq/components/forms/FModal.vue'
 import { toast } from '@fabriq/components/toast/toast'
-import { useConfigStore, usePageStore, useUserStore } from '@fabriq/stores'
+import { useSupportStore } from '@fabriq/stores'
 import { ChevronDownIcon } from '@lucide/vue'
 import axios from 'axios'
-import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
 
-const configStore = useConfigStore()
-const pageStore = usePageStore()
-const currentRoute = useRoute()
-const userStore = useUserStore()
+const supportStore = useSupportStore()
 
-const form = ref({
-    email: userStore.user.email,
-    description: '',
-})
 const isSubmitting = ref(false)
 const submitError = ref('')
 
 
-const diagnostics = computed(() => {
-    const config = configStore.config
-    const page = pageStore.page
-
-    return {
-        capturedAt: new Date().toISOString(),
-        route: {
-            routeName: currentRoute.name ?? null,
-            path: window.location.pathname,
-        },
-        config: {
-            loaded: config.loaded,
-            locale: configStore.activeLocale,
-            supportedLocales: Object.keys(configStore.supportedLocales ?? {}),
-            searchConsoleAnalytics: config.search_console_analytics,
-            webAnalytics: config.web_analytics,
-            developmentMode: configStore.devMode,
-        },
-        browser: {
-            userAgent: navigator.userAgent,
-            language: navigator.language,
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-            viewport: {
-                width: window.innerWidth,
-                height: window.innerHeight,
-            },
-        },
-        pageStore: currentRoute.name === 'pages.edit' ? {
-            pageId: page.id || null,
-            templateId: page.template?.id ?? null,
-            templateSlug: page.template?.data?.slug ?? null,
-            published: page.published ?? null,
-            activeLocale: configStore.activeLocale,
-            blockCount: pageStore.blocks.flat.length,
-            content: page.localizedContent,
-            blocks: pageStore.blocks.index,
-        } : undefined,
-    }
-})
-
-const formattedDiagnostics = computed(() => JSON.stringify(diagnostics.value, null, 2))
+const formattedDiagnostics = computed(() => JSON.stringify(supportStore.diagnostics, null, 2))
 
 async function submitReport(close) {
     submitError.value = ''
 
-    if (!form.value.description.trim()) {
+    if (!supportStore.form.description.trim()) {
         submitError.value = 'Beskriv problemet innan du fortsätter.'
 
         return
     }
 
     const report = {
-        description: form.value.description.trim(),
-        diagnostics: diagnostics.value,
+        description: supportStore.form.description.trim(),
+        diagnostics: supportStore.diagnostics,
     }
 
     isSubmitting.value = true
@@ -160,6 +112,7 @@ async function submitReport(close) {
         await axios.post(route('support'), report)
         toast.success({ title: 'Supportärendet har skickats' })
 
+        supportStore.resetForm()
         close()
     } finally {
         isSubmitting.value = false

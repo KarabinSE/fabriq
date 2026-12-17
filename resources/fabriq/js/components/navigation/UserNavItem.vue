@@ -2,7 +2,7 @@
     <div class="flex gap-3 justify-between w-(--menu-item-width-expanded) overflow-hidden">
         <component
             :is="sidebar.expanded ? RouterLink : DropdownMenu"
-            class="flex gap-3 flex-1 overflow-hidden"
+            class="flex gap-3 flex-1 overflow-hidden cursor-pointer"
             :to="{ name: 'profile.settings' }"
             @click="sidebar.close()"
         >

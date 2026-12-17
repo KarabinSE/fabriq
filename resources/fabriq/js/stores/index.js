@@ -8,4 +8,6 @@ export { useUiStore } from './ui'
 
 export { useUserStore } from './user'
 
+export { useSupportStore } from './supportStore'
+
 export { usePreviewStore } from './preview'

@@ -3,6 +3,7 @@
 namespace Karabin\Fabriq;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Karabin\Fabriq\Console\AddGlobalFieldCommand;
@@ -48,6 +49,7 @@ class FabriqCoreServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadTranslationsFrom(__DIR__.'/../resources/fabriq/lang', 'fabriq');
+        View::addLocation(__DIR__.'/../resources/fabriq/views');
 
         Relation::morphMap([
             'fabriq_global' => GlobalSection::class,

@@ -138,6 +138,12 @@ return [
         'large_block_picker' => false,
     ],
 
+    'support' => [
+        'recipient' => 'support@karabin.se',
+        'subject' => 'Supportärende - '.env('APP_NAME', 'Fabriq CMS'),
+        'mail_view' => 'vendor.mail.support-request',
+    ],
+
     'webhooks' => [
         'debug' => env('FABRIQ_WEBHOOK_DEBUG', false),
         'enabled' => env('FABRIQ_WEBHOOK_ENABLED', true),

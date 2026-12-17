@@ -12,8 +12,7 @@
                 data-slot="link"
                 active-class="text-royal-700 bg-royal-50"
                 :class="[
-                    'flex items-center gap-3 lg:py-2.5 rounded-lg hover:bg-slate-100 duration-50! transition-all text-sm font-normal w-full overflow-hidden whitespace-nowrap',
-                    sidebar.expanded ? 'p-2 lg:p-3' : 'p-2'
+                    'p-3 lg:px-2 lg:py-2.5 flex items-center gap-3 rounded-lg hover:bg-slate-100 duration-50! transition-all text-sm font-normal w-full overflow-hidden whitespace-nowrap',
                 ]"
                 @click="onNavigate"
             >
