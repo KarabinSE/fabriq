@@ -108,16 +108,6 @@ const diagnostics = computed(() => {
             routeName: currentRoute.name ?? null,
             path: window.location.pathname,
         },
-        pageStore: currentRoute.name === 'pages.edit' ? {
-            pageId: page.id || null,
-            templateId: page.template?.id ?? null,
-            templateSlug: page.template?.data?.slug ?? null,
-            published: page.published ?? null,
-            activeLocale: configStore.activeLocale,
-            blockCount: pageStore.blocks.flat.length,
-            content: page.localizedContent,
-            blocks: pageStore.blocks.index,
-        } : undefined,
         config: {
             loaded: config.loaded,
             locale: configStore.activeLocale,
@@ -135,6 +125,16 @@ const diagnostics = computed(() => {
                 height: window.innerHeight,
             },
         },
+        pageStore: currentRoute.name === 'pages.edit' ? {
+            pageId: page.id || null,
+            templateId: page.template?.id ?? null,
+            templateSlug: page.template?.data?.slug ?? null,
+            published: page.published ?? null,
+            activeLocale: configStore.activeLocale,
+            blockCount: pageStore.blocks.flat.length,
+            content: page.localizedContent,
+            blocks: pageStore.blocks.index,
+        } : undefined,
     }
 })
 
