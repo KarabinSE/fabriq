@@ -14,9 +14,7 @@
                 v-auto-animate
                 class="f-menu-bar **:text-gray-600 overflow-hidden"
             >
-                <TooltipProvider
-                    :delay-duration="500"
-                >
+                <TooltipProvider>
                     <div
                         class="flex flex-wrap items-center p-2 gap-1"
                     >

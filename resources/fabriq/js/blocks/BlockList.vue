@@ -91,9 +91,7 @@
                                         </div>
                                     </div>
 
-                                    <TooltipProvider
-                                        :delay-duration="500"
-                                    >
+                                    <TooltipProvider>
                                         <div class="flex items-center space-x-">
                                             <UiPopover
                                                 v-if="getBlockType(block).preview_src || getBlockType(block).base_64_svg"

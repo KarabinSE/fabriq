@@ -11,7 +11,7 @@ const props = defineProps({
     delayDuration: {
         type: Number,
         required: false,
-        default: 0,
+        default: 500,
     },
     skipDelayDuration: {
         type: Number,

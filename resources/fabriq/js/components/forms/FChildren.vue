@@ -56,9 +56,8 @@
                                     </slot>
                                 </span>
                             </div>
-                            <TooltipProvider
-                                :delay-duration="500"
-                            >
+
+                            <TooltipProvider>
                                 <div class="flex items-center gap-1">
                                     <BlockActionButton
                                         v-if="canClone"

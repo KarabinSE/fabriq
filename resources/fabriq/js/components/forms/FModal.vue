@@ -68,7 +68,7 @@ const props = defineProps ({
     },
     title: {
         type: String,
-        required: true,
+        default: null,
     },
     width: {
         type: String,
