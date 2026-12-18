@@ -67,8 +67,8 @@
             <p class="text-gray-500 text-xs">
                 Senast uppdaterad:
                 <span
-                    v-tooltip="formatLocalTime(page.updated_at, 'yyyy-MM-dd')"
-                    class="cursor-help"
+                    v-tooltip="formatLocalTime(page.updated_at)"
+                    class="cursor-help font-medium"
                 >{{ formatLocalTime(page.updated_at, null, true) }}</span>
             </p>
         </div>

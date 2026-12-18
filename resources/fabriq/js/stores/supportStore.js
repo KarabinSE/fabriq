@@ -29,13 +29,13 @@ export const useSupportStore = defineStore('support', () => {
             method: request?.method?.toUpperCase() ?? null,
             url,
             data: {
-                request: {
+                request: request ? {
                     headers: request.headers,
                     data: JSON.parse(request.data, null, 2),
-                },
-                response: {
+                } : null,
+                response: response ? {
                     data: response.data,
-                },
+                } : null,
             },
         }
 

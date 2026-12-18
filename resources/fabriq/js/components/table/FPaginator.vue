@@ -30,7 +30,7 @@
             <div>
                 <nav
                     aria-label="Pagination"
-                    class="relative z-0 inline-flex -space-x-px shadow-sm"
+                    class="relative z-0 inline-flex -space-x-px"
                 >
                     <button
                         class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 focus:outline-none rounded-l-md hover:bg-gray-50"

@@ -40,7 +40,7 @@
             <div
                 v-if="hasHeaderSlot"
                 :class="cn(
-                    'flex items-center leading-none transition-colors duration-500 justify-between',
+                    'flex items-center leading-none transition-colors duration-500 justify-between border-b',
                     padding && 'px-4 md:px-6',
                     cHeaderClasses,
                 )"
