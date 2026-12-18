@@ -67,7 +67,7 @@
 }
 
 .multiselect-tag {
-    @apply bg-gold-200 text-gray-800 text-xs/none font-semibold rounded-xs pl-2.5 py-0.5 min-w-max;
+    @apply bg-gold-200 text-gray-800 text-xs/none font-semibold rounded-sm pl-2.5 py-0.5 min-w-max;
 }
 
 .multiselect-dropdown {
