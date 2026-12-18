@@ -11,6 +11,7 @@ use Karabin\Fabriq\Http\Controllers\Controller;
 use Karabin\Fabriq\Http\Requests\CreateArticleRequest;
 use Karabin\Fabriq\Http\Requests\UpdateArticleRequest;
 use Karabin\Fabriq\Models\Article;
+use Karabin\Fabriq\Models\ContentTemplate;
 use Karabin\Fabriq\QueryBuilders\NoOpInclude;
 use Spatie\LaravelData\PaginatedDataCollection;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -59,9 +60,11 @@ class ArticleController extends Controller
 
     public function store(CreateArticleRequest $request): Response
     {
+        $articleContentTemplateId = ContentTemplate::where('type', 'article')->firstOrFail()->id;
+
         $article = Fabriq::getModelClass('article');
         $article->fill($request->validated());
-        $article->template_id = 2;
+        $article->template_id = $articleContentTemplateId;
         $article->save();
 
         return Fabriq::getDto('article')::fromModel($article)->wrap('data')->toResponse($request);
