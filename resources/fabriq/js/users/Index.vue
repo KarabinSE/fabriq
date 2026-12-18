@@ -40,6 +40,7 @@
                 </div>
             </div>
         </CreateModal>
+
         <UiSectionHeader class="mb-4">
             Användare
             <template #tools>
@@ -52,16 +53,20 @@
                 </button>
             </template>
         </UiSectionHeader>
-        <UiCard
-            :padding="false"
-            class="pb-8"
-        >
-            <template #header>
-                <span class="inline-flex px-6">
-                    Användare
-                </span>
-            </template>
 
+
+        <div class="flex items-center border-b border-gray-100">
+            <SearchIcon class="size-6 text-gray-300" />
+            <FSearchInput
+                v-model="queryParams['filter[search]']"
+                placeholder="Sök…"
+                class="flex-1 px-6 py-4 text-sm text-gray-600 appearance-none focus:outline-none"
+                @perform-search="fetchUsers"
+                @clear-search="clearSearch"
+            />
+        </div>
+
+        <UiCard :padding="false">
             <div class="max-w-full overflow-auto">
                 <FTable
                     :columns="columns"
@@ -75,20 +80,6 @@
                     @row-clicked="editUser"
                     @sort="setSort"
                 >
-                    <template #search>
-                        <div class="px-6 border-b border-gray-100">
-                            <div class="flex items-center ">
-                                <SearchIcon class="w-6 h-6 mr-0 text-gray-300" />
-                                <FSearchInput
-                                    v-model="queryParams['filter[search]']"
-                                    placeholder="Sök…"
-                                    class="flex-1 px-6 py-4 text-sm text-gray-600 appearance-none focus:outline-none"
-                                    @perform-search="fetchUsers"
-                                    @clear-search="resetSearch"
-                                />
-                            </div>
-                        </div>
-                    </template>
                     <template #default="{ row: item, prop }">
                         <span v-if="prop == 'updated_at'">{{ formatLocalTime(item.updated_at) }}</span>
                         <span
@@ -141,26 +132,27 @@
                         </span>
                         <span
                             v-else-if="prop == 'edit'"
-                            class="flex items-start justify-end space-x-5"
+                            class="flex items-start justify-end gap-1"
                         >
-                            <RouterLink
-                                :to="{name: 'users.edit', params: { id: item.id }}"
-                                class="flex items-center justify-end link"
-                            >
-                                <PenToSquareIcon
-                                    thin
-                                    class="w-6 h-6 text-gray-800"
-                                />
-                            </RouterLink>
-                            <FConfirmDropdown
-                                confirm-question="Vill du ta bort användaren?"
-                                @confirmed="deleteUser(item)"
-                            >
-                                <TrashIcon
-                                    class="w-6 h-6 text-gray-800 hover:text-red-500"
-                                    thin
-                                />
-                            </FConfirmDropdown>
+                            <TooltipProvider>
+                                <BlockActionButton
+                                    tooltip="Redigera"
+                                    :as="RouterLink"
+                                    :to="{name: 'users.edit', params: { id: item.id }}"
+                                    class="flex items-center justify-end link"
+                                >
+                                    <EditIcon class="size-5" />
+                                </BlockActionButton>
+
+                                <BlockActionButton
+                                    tooltip="Ta bort"
+                                    :as="FConfirmDropdown"
+                                    confirm-question="Vill du ta bort användaren?"
+                                    @confirmed="deleteUser(item)"
+                                >
+                                    <TrashIcon class="size-5 hover:text-red-500" />
+                                </BlockActionButton>
+                            </TooltipProvider>
                         </span>
                     </template>
                 </FTable>
@@ -169,211 +161,209 @@
     </div>
 </template>
 
-<script>
-function newUserObject() {
-    return {
-        name: '',
-        email: '',
-        admin: false,
-        sendActivation: true,
-        role_list: [],
-    }
-}
+<script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import CreateModal from '@fabriq/components/modals/CreateModal.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 import User from '@fabriq/models/User.js'
 import Invitation from '@fabriq/models/Invitation.js'
-import * as formatters from '@fabriq/utils/formatters'
+import { formatLocalTime } from '@fabriq/utils/formatters'
 import { useVfm } from 'vue-final-modal'
 import { toast } from '@fabriq/components/toast/toast'
+import { onActivated, ref } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import { EditIcon } from '@lucide/vue'
+import { TooltipProvider } from '@fabriq/components/ui/tooltip/index'
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
+import TrashIcon from '@fabriq/icons/TrashIcon.vue'
 
-export default {
-    name: 'UsersIndex',
-    setup() {
-        const vfm = useVfm()
 
-        return {
-            vfm,
+const newUserObject = () => ({
+    name: '',
+    email: '',
+    admin: false,
+    sendActivation: true,
+    role_list: [],
+})
+const vfm = useVfm()
+const router = useRouter()
+
+const users = ref([])
+const pagination = ref({})
+
+const searchQuery = ref('')
+const queryParams = ref({
+    number: 50,
+    include: 'roles,invitation',
+    sort: 'name',
+    'filter[search]': '',
+})
+
+const newUser = ref(newUserObject())
+
+const columns = ref([
+    {
+        title: 'Namn',
+        key: 'name',
+        sortable: true,
+    },
+    {
+        title: 'E-post',
+        key: 'email',
+        sortable: true,
+        tdClasses: 'font-medium',
+    },
+    {
+        title: 'Roller',
+        key: 'roles',
+        sortable: false,
+    },
+    {
+        title: 'Uppdaterad',
+        key: 'updated_at',
+        sortable: true,
+    },
+    {
+        title: 'Aktiverad',
+        key: 'email_verified_at',
+        sortable: false,
+        tdClasses: 'text-right',
+        thClasses: 'text-right',
+    },
+    {
+        title: '',
+        key: 'edit',
+        tdClasses: 'text-right',
+    },
+])
+
+onActivated(() => {
+    fetchUsers()
+})
+
+function clearSearch () {
+    queryParams.value['filter[search]'] = ''
+    queryParams.value.page = 1
+    fetchUsers()
+}
+
+async function fetchUsers () {
+    try {
+        const payload = {
+            params: queryParams.value,
         }
-    },
+        const { data, meta } = await User.index(payload)
 
-    data () {
-        return {
-            users: [],
-            pagination: {},
+        users.value = data
+        pagination.value = meta
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-            searchQuery: '',
-            queryParams: {
-                number: 50,
-                include: 'roles,invitation',
-                sort: 'name',
-                'filter[search]': '',
-            },
+async function deleteUser (user) {
+    try {
+        await User.destroy(user.id)
+        toast.success({
+            title: 'Användaren har raderats',
+        })
+        fetchUsers()
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-            newUser: {
-                ...newUserObject(),
-            },
+function setSort (sort) {
+    queryParams.value.sort = sort
+    fetchUsers()
+}
 
-            columns: [
-                {
-                    title: 'Namn',
-                    key: 'name',
-                    sortable: true,
-                },
-                {
-                    title: 'E-post',
-                    key: 'email',
-                    sortable: true,
-                    tdClasses: 'font-medium',
-                },
-                {
-                    title: 'Roller',
-                    key: 'roles',
-                    sortable: false,
-                },
-                {
-                    title: 'Uppdaterad',
-                    key: 'updated_at',
-                    sortable: true,
-                },
-                {
-                    title: 'Aktiverad',
-                    key: 'email_verified_at',
-                    sortable: false,
-                    tdClasses: 'text-right',
-                    thClasses: 'text-right',
-                },
-                {
-                    title: '',
-                    key: 'edit',
-                    tdClasses: 'text-right',
-                },
-            ],
+function setPage (pageNumber) {
+    queryParams.value.page = pageNumber
+    fetchUsers()
+}
+
+function editUser (row) {
+    router.push({
+        name: 'users.edit',
+        params: {
+            id: row.id,
+        },
+    })
+}
+
+function setSearch (value) {
+    searchQuery.value = value
+}
+
+async function sendActivation (id) {
+    await Invitation.store(id)
+    // await $store.dispatch('Invitation/store', { userId: id })
+    toast.success({
+        title: 'Aktivering skickad!',
+    })
+    fetchUsers()
+}
+
+async function cancelActivation (id) {
+    try {
+        await Invitation.destroy(id)
+        fetchUsers()
+        toast.success({
+            title: 'Inbjudan har tagits bort',
+        })
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function createUser () {
+    try {
+        const shouldSendActivation = newUser.value.sendActivation
+
+        if(newUser.value.admin) {
+            newUser.value.role_list.push('admin')
         }
-    },
 
-    activated () {
-        this.fetchUsers()
-    },
+        const { data } = await User.store(newUser)
 
-    methods: {
-        ...formatters,
-        resetSearch () {
-            this.queryParams['filter[search]'] = ''
-            this.queryParams.page = 1
-            this.fetchUsers()
-        },
-
-        async fetchUsers () {
-            try {
-                const payload = {
-                    params: this.queryParams,
-                }
-                const { data, meta } = await User.index(payload)
-
-                this.users = data
-                this.pagination = meta
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async deleteUser (user) {
-            try {
-                await User.destroy(user.id)
-                toast.success({
-                    title: 'Användaren har raderats',
-                })
-                this.fetchUsers()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        setSort (sort) {
-            this.queryParams.sort = sort
-            this.fetchUsers()
-        },
-
-        setPage (pageNumber) {
-            this.queryParams.page = pageNumber
-            this.fetchUsers()
-        },
-
-        editUser (row) {
-            this.$router.push({
+        toast.success({
+            title: 'Användaren har skapats!',
+            buttonText: 'Gå till användaren',
+            onClick: () => router.push({
                 name: 'users.edit',
                 params: {
-                    id: row.id,
+                    id: data.id,
                 },
-            })
-        },
+            }),
+        })
+        vfm.close('createUserModal')
 
-        setSearch (value) {
-            this.searchQuery = value
-        },
+        if(shouldSendActivation) {
+            await sendActivation(data.id)
+        }
 
-        async sendActivation (id) {
-            await Invitation.store(id)
-            // await this.$store.dispatch('Invitation/store', { userId: id })
-            toast.success({
-                title: 'Aktivering skickad!',
-            })
-            this.fetchUsers()
-        },
+        resetCreateModal()
+        fetchUsers()
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-        async cancelActivation (id) {
-            try {
-                await Invitation.destroy(id)
-                this.fetchUsers()
-                toast.success({
-                    title: 'Inbjudan har tagits bort',
-                })
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async createUser () {
-            try {
-                const shouldSendActivation = this.newUser.sendActivation
-
-                if(this.newUser.admin) {
-                    this.newUser.role_list.push('admin')
-                }
-
-                const { data } = await User.store(this.newUser)
-
-                toast.success({
-                    title: 'Användaren har skapats!',
-                    buttonText: 'Gå till användaren',
-                    onClick: () => this.$router.push({
-                        name: 'users.edit',
-                        params: {
-                            id: data.id,
-                        },
-                    }),
-                })
-                this.vfm.close('createUserModal')
-
-                if(shouldSendActivation) {
-                    await this.sendActivation(data.id)
-                }
-
-                this.resetCreateModal()
-                this.fetchUsers()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        resetCreateModal () {
-            setTimeout(() => {
-                this.newUser = {
-                    ...newUserObject(),
-                }
-            }, 200)
-        },
-    },
+function resetCreateModal () {
+    setTimeout(() => {
+        newUser.value = {
+            ...newUserObject(),
+        }
+    }, 200)
 }
 </script>
 

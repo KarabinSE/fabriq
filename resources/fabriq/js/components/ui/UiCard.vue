@@ -1,67 +1,71 @@
 <template>
     <div
-        class="mt-4 bg-white rounded card @container/card"
-        :class="noShadow ? 'border border-gray-200' : 'shadow-md'"
+        :class="cn(
+            'mt-4 bg-white rounded card @container/card ring ring-gray-200',
+            noShadow ? '' : 'shadow-lg shadow-gray-200'
+        )"
     >
-        <div
-            v-if="hasHeaderSlot"
-            :class="cn(
-                'flex items-center leading-none transition-colors duration-500 border-b justify-between cursor-pointer',
-                padding && 'px-4 md:px-6',
-                collapsedActive ? 'border-gray-200' : 'border-transparent',
-                cHeaderClasses,
-            )"
-            @click="toggleCollapsible"
+        <Collapsible
+            v-if="collapsible"
+            v-model:open="collapsibleValue"
+            :unmount-on-hide="!hasMounted"
         >
-            <div class="text-xl font-light text-gray-700 w-full min-w-0">
-                <slot name="header" />
-            </div>
+            <template #default="{ open: isOpen }">
+                <CollapsibleTrigger
+                    :class="cn(
+                        'flex items-center leading-none transition-colors duration-500 border-b justify-between rounded-none py-0 text-base @xl:text-xl font-light text-gray-700 hover:no-underline w-full [&[data-state=open]>svg]:rotate-180',
+                        padding && 'px-4 md:px-6',
+                        isOpen ? 'border-gray-200' : 'border-transparent',
+                        cHeaderClasses,
+                    )"
+                >
+                    <span class="w-full min-w-0 text-left">
+                        <slot name="header" />
+                    </span>
+
+                    <ChevronDown
+                        class="text-muted-foreground pointer-events-none size-5 ml-4 shrink-0 translate-y-0.5 transition-transform duration-200"
+                    />
+                </CollapsibleTrigger>
+
+                <CollapsibleContent>
+                    <div :class="cn(padding && 'p-6')">
+                        <slot />
+                    </div>
+                </CollapsibleContent>
+            </template>
+        </Collapsible>
+
+        <template v-else>
             <div
-                v-if="collapsible"
-                class="shrink-0 pl-4"
+                v-if="hasHeaderSlot"
+                :class="cn(
+                    'flex items-center leading-none transition-colors duration-500 justify-between border-b',
+                    padding && 'px-4 md:px-6',
+                    cHeaderClasses,
+                )"
             >
-                <AngleDownIcon
-                    class="block size-4 @xl/card:size-5 text-gray-800 transition-[colors,rotate] duration-300"
-                    :class="open ? '-rotate-180' : 'rotate-0'"
-                />
+                <div class="text-xl font-light text-gray-700 w-full min-w-0">
+                    <slot name="header" />
+                </div>
             </div>
-        </div>
-        <div
-            v-if="! collapsible"
-            :class="cn(padding && 'p-6')"
-        >
-            <slot />
-        </div>
-        <SlideUpDown
-            v-else
-            v-model="open"
-            duration="500"
-        >
             <div :class="cn(padding && 'p-6')">
                 <slot />
             </div>
-        </SlideUpDown>
+        </template>
     </div>
 </template>
 
 <script setup>
-import SlideUpDown from '@fabriq/plugins/SlideUpDown.vue'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fabriq/components/ui/collapsible/index'
+import { ChevronDown } from '@lucide/vue'
 import { useUiStore } from '@fabriq/stores'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { cn } from '@fabriq/helpers/utils'
-import { onMounted, onUnmounted, ref, useSlots } from 'vue'
-import { computed } from 'vue'
+import {
+    onMounted, onUnmounted, ref, useSlots, computed,
+} from 'vue'
 
-
-const uiStore = useUiStore()
-const eventBus = useEventBus()
-const slots = useSlots()
-
-const emit = defineEmits(['before-open', 'before-close'])
-
-defineOptions({
-    name: 'UiCard',
-})
 const props = defineProps({
     padding: {
         type: Boolean,
@@ -101,12 +105,26 @@ const props = defineProps({
     },
 })
 
+const emit = defineEmits(['before-open', 'before-close'])
+const hasMounted = ref(false)
+
+const uiStore = useUiStore()
+const eventBus = useEventBus()
+const slots = useSlots()
+
 const open = ref(false)
-const delayOpen = ref(false)
-const animationDuration = ref(500)
+const collapsibleValue = computed({
+    get: () => open.value,
+    set: value => {
+        if (props.identifier) {
+            uiStore.toggleOpenCard(props.identifier)
+        }
+
+        (value ? openCollapsible : closeCollapsible)()
+    },
+})
 
 const hasHeaderSlot = computed(() => !!slots.header)
-const collapsedActive = computed(() => props.collapsible && open.value)
 const cHeaderClasses = computed(() => props.headerClasses || 'py-3 md:py-4')
 
 onUnmounted(() => {
@@ -131,11 +149,7 @@ onMounted(() => {
     }
 
     if (props.identifier && uiStore.openCards.includes(props.identifier)) {
-        animationDuration.value = 0
         open.value = true
-        setTimeout(() => {
-            animationDuration.value = 500
-        }, 100)
     }
 })
 
@@ -151,18 +165,22 @@ function matchGroupAndClose (parameters) {
     }
 }
 
-function openCollapsible (shouldEmit = true) {
+async function openCollapsible (shouldEmit = true) {
     emit('before-open')
 
     if (props.syncGroups && shouldEmit) {
         eventBus.emit('open-synced-groups', props.group)
     }
 
-    open.value = true
+    hasMounted.value = true
+    setTimeout(() => {
+        open.value = true
+    }, 50)
 }
 
 function closeCollapsible (shouldEmit = true) {
     emit('before-close')
+    hasMounted.value = false
 
     if (props.syncGroups && shouldEmit) {
         eventBus.emit('close-synced-groups', props.group)
@@ -171,13 +189,4 @@ function closeCollapsible (shouldEmit = true) {
     open.value = false
 }
 
-function toggleCollapsible () {
-    if (props.identifier) {
-        uiStore.toggleOpenCard(props.identifier)
-    }
-
-    open.value
-        ? closeCollapsible()
-        : openCollapsible()
-}
 </script>

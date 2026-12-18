@@ -3,7 +3,7 @@
         v-slot="api"
         :lock-scroll="false"
         class="flex items-start justify-center py-4 sm:py-12"
-        content-class="relative flex flex-col mx-4 bg-white rounded-lg shadow-lg modal-content sm:mx-0 max-h-full"
+        content-class="relative flex flex-col mx-4 bg-white rounded-lg shadow-lg max-h-[90%] sm:mx-0 max-h-full"
         :click-to-close="clickToClose"
         :esc-to-close="escToClose"
         overlay-transition="vfm-fade"
@@ -23,7 +23,7 @@
                     <slot
                         name="title"
                         v-bind="api"
-                    />
+                    >{{ title }}</slot>
                 </span>
                 <button
                     v-if="!hideCloseButton"
@@ -66,6 +66,10 @@ const props = defineProps ({
         type: String,
         required: true,
     },
+    title: {
+        type: String,
+        default: null,
+    },
     width: {
         type: String,
         default: 'max-w-3xl',
@@ -89,9 +93,3 @@ const props = defineProps ({
 })
 
 </script>
-
-<style scoped>
-::v-deep .modal-content {
-    max-height: 90% !important;
-}
-</style>

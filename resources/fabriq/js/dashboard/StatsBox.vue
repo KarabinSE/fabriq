@@ -11,7 +11,10 @@
 </template>
 
 <script>
+import UiStatsCard from '@fabriq/components/ui/UiStatsCard.vue'
+
 export default {
+    components: { UiStatsCard },
     name: 'StatsBox',
     props: {
         number: {

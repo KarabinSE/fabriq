@@ -23,7 +23,7 @@ export default defineConfig({
         alias: {
             '@': path.resolve(import.meta.dirname, './resources/js'),
             '@fabriq': path.resolve(import.meta.dirname, './resources/fabriq/js'),
-        }
+        },
     },
     build: {
         rollupOptions: {
@@ -52,5 +52,5 @@ export default defineConfig({
                 },
             },
         },
-    }
+    },
 })

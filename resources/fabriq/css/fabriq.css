@@ -1,13 +1,35 @@
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
 @layer vfm;
-@import 'tailwindcss';
 @import './theme.css';
 @import './multiselect.css';
+@import './shad.css';
 @plugin "@tailwindcss/typography";
 
-@source '../js/**/*.{js,vue}';
+@source '../../**/*.{js,vue}';
 @source '../views/**/*.blade.php';
 
+:root {
+    --menu-mobile-height: 4rem;
+    --menu-expanded: 18rem;
+    --menu-collapsed: 3.5rem;
+
+    --menu-item-width-expanded: calc(var(--menu-expanded) - (var(--spacing) * 6)); /* px-3 when expanded */
+    --menu-item-width-collapsed: calc(var(--menu-collapsed) - (var(--spacing) * 4)); /* px-2 when collapsed */
+
+    --ui-margin: 1.25rem;
+    --ui-width: 100rem;
+}
+
+@utility ui-container {
+    @apply mx-auto max-w-(--ui-width) px-(--ui-margin);
+}
+
 @layer base {
+    html {
+        @apply bg-linear-115 from-white from-20% to-80% to-royal-400 pointer-fine:scrollbar-gutter-stable bg-fixed;
+    }
+
     .fade-enter-active,
     .fade-leave-active {
         transition: opacity 0.2s ease;
@@ -16,6 +38,10 @@
     .fade-enter-from,
     .fade-leave-to {
         opacity: 0;
+    }
+
+    .lucide {
+        stroke-width: 1.25;
     }
 }
 
@@ -30,11 +56,11 @@
 
     a,
     .link {
-        @apply font-semibold transition-colors duration-200 rounded-sm text-royal-500 hover:text-royal-700 focus:outline-none;
+        @apply font-semibold transition-colors duration-100 rounded-sm text-royal-500 hover:text-royal-700 focus:outline-none;
     }
 
     .fabriq-input {
-        @apply relative flex-1 block w-full px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-200 ease-out rounded-sm appearance-none ring-1 ring-gray-300;
+        @apply relative flex-1 block w-full px-4 py-2.5 text-sm antialiased text-gray-800 transition duration-100 ease-out rounded-sm appearance-none ring-1 ring-gray-300;
     }
 
     .fabriq-input:disabled {
@@ -70,7 +96,7 @@
     }
 
     .fabriq-btn {
-        @apply text-sm font-semibold leading-none transition-colors duration-300 border-2 rounded-sm focus:outline-none focus:ring-2;
+        @apply text-sm font-semibold leading-none transition-colors duration-100 border-2 rounded-sm focus:outline-none focus:ring-2;
     }
 
     .btn-outline-royal {
@@ -182,71 +208,6 @@
         background-image: url("@fabriq/../images/checkered.svg");
         background-size: 4rem 3rem;
         background-position: top top;
-    }
-
-
-    .lg-cal .vc-header {
-        padding: 0 !important;
-    }
-
-    .lg-cal .vc-title {
-        @apply capitalize! font-light! text-gray-800! text-3xl! py-6!;
-    }
-
-    .lg-cal.vc-container {
-        border: 0px solid red;
-    }
-
-    .lg-cal .vc-weeks .vc-weekday:first-child {
-        @apply border-l-0!;
-    }
-
-    .lg-cal .is-today .day-label {
-        @apply bg-gold-400 text-gray-800 flex rounded-full py-2.5 justify-center items-center leading-none w-7 h-7;
-    }
-
-    .lg-cal .vc-weeks .vc-weekday:nth-child(7n + 7) {
-        @apply border-r-0!;
-    }
-
-    .lg-cal .weekday-1 {
-        @apply border-r-0!;
-    }
-
-    .lg-cal .vc-weeks {
-        padding: 0px !important;
-    }
-
-    .lg-cal .vc-weekday {
-        @apply capitalize;
-    }
-
-    .lg-cal .vc-weekday {
-        @apply border! text-gray-400! py-2! font-bold!;
-    }
-
-    .lg-cal .vc-day {
-        text-align: left;
-        min-width: 6rem;
-        @apply h-36 p-3;
-        background-color: white;
-    }
-
-    .lg-cal .vc-day.in-prev-month {
-        @apply bg-gray-50;
-    }
-
-    .lg-cal .vc-day.in-next-month,
-    .vc-day.in-next-month.is-not-in-month {
-        @apply bg-gray-50;
-    }
-
-    .lg-cal .vc-day:not(.on-right) {
-        @apply border-r;
-    }
-
-    .lg-cal .vc-day:not(.on-bottom) {
-        @apply border-b border-r;
     }
 
     .ghost,

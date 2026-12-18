@@ -44,8 +44,11 @@
 </template>
 
 <script>
+import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
+
 export default {
     name: 'FConfirmDropdown',
+    components: { UiDropdown },
 
     props: {
         dismissText: {

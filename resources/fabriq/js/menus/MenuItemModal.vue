@@ -151,6 +151,14 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FEditor from '@fabriq/components/forms/FEditor.vue'
+import FFileInput from '@fabriq/components/forms/FFileInput.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import MenuItem from '@fabriq/models/MenuItem.js'
 import PageTree from '@fabriq/models/PageTree.js'

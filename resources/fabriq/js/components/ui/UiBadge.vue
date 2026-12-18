@@ -1,13 +1,18 @@
 <template>
     <span
-        :class="[classes]"
-        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
+        :class="cn(
+            'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+            classes,
+            $attrs.class
+        )"
     >
         <slot />
     </span>
 </template>
 
 <script>
+import { cn } from 'cn'
+
 export default {
     name: 'UiBadge',
     props: {
@@ -71,6 +76,10 @@ export default {
 
             return 'bg-gold-200 text-gray-800'
         },
+    },
+
+    methods: {
+        cn,
     },
 }
 </script>

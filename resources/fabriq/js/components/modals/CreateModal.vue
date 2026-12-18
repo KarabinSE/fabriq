@@ -43,8 +43,15 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+
 export default {
     name: 'CreateModal',
+    components: {
+        FButton,
+        FModal,
+    },
 
     props: {
         show: {

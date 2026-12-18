@@ -115,6 +115,14 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import Download from '@fabriq/models/Download.js'
 import File from '@fabriq/models/File.js'
@@ -123,6 +131,7 @@ import * as formatters from '@fabriq/utils/formatters'
 import { useEventBus } from '@fabriq/services/eventBus'
 
 export default {
+    components: { FButton, FConfirmDropdown, FInput, FModal, FSelect, UiBadge, UiImagePresenter },
     name: 'FileModal',
     props: {
         item: {

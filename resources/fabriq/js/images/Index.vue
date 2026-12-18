@@ -1,7 +1,7 @@
 <template>
     <div>
         <FModal
-            v-model="showTagsModal"
+            v-model="tagsModalOpen"
             name="add-tags-modal"
             width="max-w-xl"
             :click-to-close="false"
@@ -26,7 +26,7 @@
                     <div class="flex space-x-4">
                         <button
                             class="px-8 py-2.5 leading-none fabriq-btn btn-link"
-                            @click="showTagsModal = false"
+                            @click="tagsModalOpen = false"
                         >
                             Stäng
                         </button>
@@ -40,6 +40,15 @@
                 </div>
             </template>
         </FModal>
+
+        <FConfirm
+            v-model="deleteModalOpen"
+            confirm-text="Ja, radera bilder"
+            dismiss-text="Nej, avbryt"
+            html-text="Vill du ta bort de markerade bilderna?"
+            @confirm="deleteCheckedImages"
+        />
+
         <UiSectionHeader class="mb-4">
             Bilder
             <template #tools>
@@ -83,30 +92,63 @@
             class="pb-6"
         >
             <template #header>
-                <div class="flex justify-between px-6">
-                    <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-3 px-4 @md:px-6">
+                    <div class="shrink-0 h-12">
                         Uppladdade bilder
+                        <Transition name="fade">
+                            <p v-if="hasCheckedRows" class="text-sm text-gray-600">
+                                Markerade bilder ({{ checkedRows.length }})
+                            </p>
+                        </Transition>
                     </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger as-child>
+                            <button
+                                type="button"
+                                class="rounded p-1 text-gray-600 hover:bg-gray-100 focus:outline-none @lg/card:hidden"
+                                aria-label="Fler åtgärder"
+                            >
+                                <SettingsIcon class="size-6" />
+                            </button>
+                        </DropdownMenuTrigger>
+
+                        <DropdownMenuContent
+                            align="end"
+                            class="w-52"
+                        >
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="downloadCheckedItems"
+                            >
+                                <ArrowDownToLineIcon class="size-5" /> Ladda ner
+                            </DropdownMenuItem>
+
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="showTagsModal"
+                            >
+                                <TagIcon class="size-5" /> Lägg till kategori
+                            </DropdownMenuItem>
+
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="showDeleteModal"
+                            >
+                                <TrashIcon class="size-5" /> Ta bort
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                     <div
-                        class="flex items-center space-x-6 text-sm transition duration-300"
+                        class="hidden items-center space-x-6 text-sm transition duration-300 @lg/card:flex"
                         :class="hasCheckedRows ? 'text-gray-700' : 'text-gray-300'"
                     >
-                        <Transition name="fade">
-                            <span
-                                v-if="hasCheckedRows"
-                                class="mr-4 leading-none text-gray-600"
-                            >Markerade bilder ({{ checkedRows.length }})</span>
-                        </Transition>
                         <FButton
                             :click="downloadCheckedItems"
                             :disabled="!hasCheckedRows"
                             class="focus:outline-none"
                             spinner-color="text-royal-500"
                         >
-                            <ArrowDownLineIcon
-                                class="w-6 h-6 mr-3 "
-                                thin
-                            />
+                            <ArrowDownToLineIcon class="size-5 mr-2" />
                             <span class="font-semibold">
                                 Ladda ner
                             </span>
@@ -116,12 +158,9 @@
                             without-loader
                             :disabled="!hasCheckedRows"
                             spinner-color="text-royal-500"
-                            :click="showModal"
+                            :click="showTagsModal"
                         >
-                            <TagIcon
-                                class="w-6 h-6 mr-3 "
-                                thin
-                            />
+                            <TagIcon class="size-5 mr-2" />
                             <span class="font-semibold">
                                 Lägg till kategori
                             </span>
@@ -131,14 +170,9 @@
                             :disabled="!hasCheckedRows"
                             @confirmed="deleteCheckedImages()"
                         >
-                            <div class="flex items-center space-x-3 font-semibold">
-                                <TrashIcon
-                                    class="w-6 h-6 "
-                                    thin
-                                />
-                                <div>
-                                    Ta bort
-                                </div>
+                            <div class="flex items-center font-semibold">
+                                <TrashIcon class="size-5 mr-2" />
+                                Ta bort
                             </div>
                         </FConfirmDropdown>
                     </div>
@@ -225,21 +259,23 @@
                                 {{ item.width }}×{{ item.height }}px
                             </UiBadge>
                         </span>
-                        <span v-else-if="prop == 'edit'">
+                        <span
+                            v-else-if="prop == 'edit'"
+                            class="inline-flex gap-2 *:duration-50"
+                        >
                             <button
-                                class="px-4 py-2 btn-ghost fabriq-btn"
+                                class="p-1 hover:bg-gray-100 rounded hover:text-gray-700"
                                 @click.stop="openImageModal(item)"
-                            ><PenToSquareIcon
-                                class="w-6 h-6"
-                                thin
-                            /></button>
+                            >
+                                <EditIcon class="size-5" />
+                            </button>
                             <FConfirmDropdown
                                 confirm-question="Vill du ta bort denna bilden?"
+                                class="p-1 hover:bg-gray-100 rounded"
                                 @confirmed="deleteImage(item.id)"
                             >
                                 <TrashIcon
-                                    class="w-6 h-6 mt-1 text-gray-800 hover:text-red-500"
-                                    thin
+                                    class="size-5 hover:text-red-500"
                                 />
                             </FConfirmDropdown>
                         </span>
@@ -251,6 +287,23 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@fabriq/components/ui/dropdown-menu'
+import {
+    SettingsIcon, ArrowDownToLineIcon, TagIcon, TrashIcon, EditIcon,
+} from '@lucide/vue'
+
+
 import { toast } from '@fabriq/components/toast/toast'
 import AddImageFromUrlModal from '@fabriq/images/AddImageFromUrlModal.vue'
 import ImageModal from '@fabriq/images/ImageModal.vue'
@@ -264,6 +317,7 @@ import { useVfm } from 'vue-final-modal'
 import { onBeforeRouteLeave } from 'vue-router'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { createModal } from '@fabriq/helpers/utils'
+import FConfirm from '@fabriq/components/forms/FConfirm.vue'
 
 const eventBus = useEventBus()
 
@@ -278,7 +332,8 @@ const search = ref('')
 const uploadInit = ref(true)
 const checkedRows = ref([])
 const suppressToast = ref(false)
-const showTagsModal = ref(false)
+const tagsModalOpen = ref(false)
+const deleteModalOpen = ref(false)
 
 const columns = ref([
     {
@@ -456,9 +511,14 @@ async function downloadCheckedItems () {
     }
 }
 
-function showModal () {
-    showTagsModal.value = true
+function showTagsModal () {
+    tagsModalOpen.value = true
 }
+
+function showDeleteModal () {
+    deleteModalOpen.value = true
+}
+
 
 async function addTagsToImages () {
     try {
@@ -473,7 +533,7 @@ async function addTagsToImages () {
             title: 'Taggarna har lagts till!',
         })
         fetchImages()
-        showTagsModal.value = false
+        tagsModalOpen.value = false
     } catch (error) {
         console.error(error)
     }
@@ -496,10 +556,9 @@ async function fetchImageTags () {
     }
 }
 
-onBeforeRouteLeave((from, to, next) => {
+onBeforeRouteLeave((from, to) => {
     eventBus.off('image-updated', fetchImages)
     uploadInit.value = false
-    next()
 })
 
 </script>

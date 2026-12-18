@@ -1,14 +1,6 @@
 <template>
-    <div
-        class="w-full text-center whitespace-pre"
-        style="font-family: 'Press Start 2P';"
+    <img
+        alt="Fabriq CMS Logotyp"
+        src="@/../fabriq/images/fabriq-cms-logo.svg"
     >
-        Fabriq CMS
-    </div>
 </template>
-
-<script>
-export default {
-    name: 'UiLogo',
-}
-</script>

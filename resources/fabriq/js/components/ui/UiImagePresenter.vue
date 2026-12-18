@@ -1,25 +1,29 @@
 <template>
     <img
-        v-if="!thumbnail"
+        v-if="thumbnail"
+        :id="image.id"
+        :alt="image.alt"
+        v-bind="$attrs"
+        loading="lazy"
+        :style="[customCrop]"
+        :src="imageSrc"
+        :class="imageClasses"
+        class="bg-checkered-sm"
+    >
+
+    <img
+        v-else
         :id="image.id"
         ref="image"
         :alt="image.alt"
         loading="lazy"
         :src="image.preview_src"
+        v-bind="$attrs"
         :title="image.caption"
         :style="[customCrop]"
         :width="image.width"
         :height="image.height"
         sizes="1px"
-    >
-    <img
-        v-else
-        :id="image.id"
-        :alt="image.alt"
-        loading="lazy"
-        :src="imageSrc"
-        :class="imageClasses"
-        class="bg-checkered-sm"
     >
 </template>
 
@@ -27,6 +31,7 @@
 
 export default {
     name: 'UiImagePresenter',
+    inheritAttrs: false,
     props: {
         image: {
             type: Object,
@@ -89,6 +94,3 @@ export default {
     },
 }
 </script>
-
-<style>
-</style>

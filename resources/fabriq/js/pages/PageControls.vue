@@ -1,5 +1,5 @@
 <template>
-    <aside class="@4xl:sticky top-6 w-full @4xl:max-w-sm">
+    <aside class="@4xl:sticky top-0 w-full @4xl:max-w-sm">
         <UiCard>
             <div class="flex flex-col gap-6">
                 <section aria-labelledby="page-status-title">
@@ -63,19 +63,34 @@
             </div>
         </UiCard>
 
+        <div class="p-3">
+            <p class="text-gray-500 text-xs">
+                Senast uppdaterad:
+                <span
+                    v-tooltip="formatLocalTime(page.updated_at)"
+                    class="cursor-help font-medium"
+                >{{ formatLocalTime(page.updated_at, null, true) }}</span>
+            </p>
+        </div>
+
         <PagePreview @save="updateContent" />
     </aside>
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FSwitch from '@fabriq/components/forms/FSwitch.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+
 import { toast } from '@fabriq/components/toast/toast'
 import PagePreview from '@fabriq/pages/PagePreview.vue'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { usePageStore, usePreviewStore } from '@fabriq/stores'
 import { computed } from 'vue'
+import { formatLocalTime } from '@fabriq/utils/formatters'
 
 const pageStore = usePageStore()
-const previewStore = usePreviewStore()
 const eventBus = useEventBus()
 
 const page = computed(() => pageStore.page)
@@ -92,8 +107,13 @@ async function updateContent () {
     }
 }
 
+const previewStore = usePreviewStore()
+
 async function openPreviewWindow () {
     previewStore.showPreview()
+    // createModal(PagePreview, {
+    //     onSave: updateContent,
+    // })
 }
 
 const saveButtonText = computed(() => {

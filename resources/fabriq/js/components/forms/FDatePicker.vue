@@ -76,38 +76,44 @@
             v-else
             #default="{ inputValue, inputEvents }"
         >
-            <span class="flex justify-between mb-0">
-                <FLabel
-                    v-if="label"
-                    class="mb-1"
-                    :name="name"
-                    :required="hasRuleRequired"
+            <div>
+                <span class="flex justify-between mb-0">
+                    <FLabel
+                        v-if="label"
+                        class="mb-1"
+                        :name="name"
+                        :required="hasRuleRequired"
+                    >
+                        {{ label }}
+                    </FLabel>
+                    <button
+                        v-if="clearable"
+                        class="text-xs link"
+                        type="button"
+                        @click="clearDates"
+                    >
+                        Rensa
+                    </button>
+                </span>
+                <FInput
+                    :model-value="inputValue"
+                    :placeholder="placeholder"
+                    :help-text
+                    v-on="inputEvents"
                 >
-                    {{ label }}
-                </FLabel>
-                <button
-                    v-if="clearable"
-                    class="text-xs link"
-                    type="button"
-                    @click="clearDates"
-                >
-                    Rensa
-                </button>
-            </span>
-            <FInput
-                :model-value="inputValue"
-                :placeholder="placeholder"
-                v-on="inputEvents"
-            >
-                <template #icon>
-                    <CalendarIcon class="w-4 h-4" />
-                </template>
-            </FInput>
+                    <template #icon>
+                        <CalendarIcon class="w-4 h-4" />
+                    </template>
+                </FInput>
+            </div>
         </template>
     </DatePicker>
 </template>
 
 <script setup>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+
 import { DatePicker } from 'v-calendar'
 import { computed, ref } from 'vue'
 import { isPast, isToday } from 'date-fns'
@@ -226,6 +232,10 @@ const props = defineProps({
         type: String,
         default: 'UTC',
     },
+    helpText: {
+        type: String,
+        default: null,
+    },
 })
 
 const attributes = computed(() => {
@@ -295,7 +305,7 @@ function clearDates() {
 </script>
 
 <style>
-@reference '@fabriq/../css/fabriq.css';
+@reference '@/../css/app.css';
 
 .vc-time-month, .vc-time-day {
     @apply text-royal-300;

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { useConfigStore, useUserStore } from '@fabriq/stores'
+import { useConfigStore, useSupportStore, useUserStore } from '@fabriq/stores'
 import { toast } from '@fabriq/components/toast/toast'
 
 export default function setup (vm) {
@@ -20,6 +20,8 @@ export default function setup (vm) {
     axios.interceptors.response.use(response => {
         return response
     }, async error => {
+        useSupportStore().logError(error)
+
         if (error.response) {
             const { status, data } = error.response
 

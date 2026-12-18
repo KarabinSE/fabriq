@@ -180,6 +180,12 @@
 </template>
 
 <script setup>
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 import AddImageFromUrlModal from '@fabriq/images/AddImageFromUrlModal.vue'
 import File from '@fabriq/models/File.js'
 import Image from '@fabriq/models/Image.js'

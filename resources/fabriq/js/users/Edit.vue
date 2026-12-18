@@ -63,6 +63,12 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+
 import AuthenticatedUser from '@fabriq/models/AuthenticatedUser.js'
 import User from '@fabriq/models/User.js'
 import Role from '@fabriq/models/Role.js'
@@ -70,6 +76,14 @@ import { toast } from '@fabriq/components/toast/toast'
 
 export default {
     name: 'UsersEdit',
+    components: {
+        FButton,
+        FInput,
+        FSelect,
+        UiCard,
+        UiSectionHeader,
+    },
+
     data () {
         return {
             id: 0,

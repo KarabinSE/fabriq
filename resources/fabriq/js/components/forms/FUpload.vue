@@ -325,4 +325,6 @@ const api = reactive({
     openFileDialog: () => openFileDialog(),
     isOverDropZone,
 })
+
+defineExpose({ ...api })
 </script>

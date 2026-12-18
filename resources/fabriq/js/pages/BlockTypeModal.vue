@@ -126,6 +126,12 @@
 </template>
 
 <script setup>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+
 defineOptions({
     name: 'BlockTypeModal',
 })

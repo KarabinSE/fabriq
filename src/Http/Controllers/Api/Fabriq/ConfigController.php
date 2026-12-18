@@ -18,7 +18,6 @@ class ConfigController extends Controller
         $config = new Collection(config('fabriq'));
         $fabriqConfig = $config->only([
             'models',
-            'modules',
             'front_end_domain',
             'extras',
             'ui',

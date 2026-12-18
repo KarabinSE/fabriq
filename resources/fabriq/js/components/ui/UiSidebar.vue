@@ -94,14 +94,13 @@
 </template>
 
 <script>
-import { useUiStore, useMenuStore } from '@fabriq/stores'
+import { useUiStore } from '@fabriq/stores'
+import { navitems } from '@fabriq/components/navigation'
 
 export default {
     name: 'UiSidebar',
     setup() {
         const uiStore = useUiStore()
-
-        const menuStore = useMenuStore()
 
         return {
             uiStore,
@@ -115,7 +114,7 @@ export default {
         },
 
         menuItems () {
-            return this.menuStore.fullMenuItems
+            return navitems
         },
     },
 

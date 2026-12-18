@@ -110,6 +110,9 @@
 </template>
 
 <script>
+import UiAvatar from '@fabriq/components/ui/UiAvatar.vue'
+import UiDropdown from '@fabriq/components/ui/UiDropdown.vue'
+
 import { useUserStore, useUiStore } from '@fabriq/stores'
 import LogoutForm from '@fabriq/components/LogoutForm.vue'
 
@@ -117,6 +120,8 @@ export default {
     name: 'UiTopbar',
     components: {
         LogoutForm,
+        UiAvatar,
+        UiDropdown,
     },
 
     setup () {

@@ -31,6 +31,8 @@
 </template>
 
 <script setup>
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+
 import { useFabriq } from '@fabriq/fabriq'
 
 

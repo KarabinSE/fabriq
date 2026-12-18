@@ -1,46 +1,31 @@
 <template>
-    <button
-        type="button"
-        class="w-7 focus:outline-none"
-        @click.stop="computedValue = !computedValue"
+    <BlockActionButton
+        :tooltip
+        @click.stop="hidden = !hidden"
     >
-        <slot name="on">
-            <EyeIcon
-                v-if="!computedValue"
-                v-tooltip="'Dölj'"
-                class="inline-flex h-5 leading-none transition-colors focus:outline-none"
-                thin
-            />
-        </slot>
-        <slot name="off">
-            <EyeSlashIcon
-                v-if="computedValue"
-                v-tooltip="'Visa'"
-                class="inline-flex h-5 leading-none transition-colors focus:outline-none"
-                thin
-            />
-        </slot>
-    </button>
+        <template #default>
+            <slot v-if="hidden" name="off">
+                <EyeOffIcon class="size-5.5" />
+            </slot>
+
+            <slot v-else name="on">
+                <EyeIcon class="size-5.5" />
+            </slot>
+        </template>
+    </BlockActionButton>
 </template>
 
-<script>
-export default {
-    name: 'FButtonSwitch',
+<script setup>
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
+import { EyeOffIcon, EyeIcon } from '@lucide/vue'
+import { computed } from 'vue'
 
-    props: {
-        modelValue: {
-            type: [Number, Boolean, String],
-            default: false,
-        },
-    },
+const hidden = defineModel({
+    type: Boolean,
+    required: true,
+})
 
-    emits: ['update:model-value'],
+hidden.value ??= false
 
-    computed: {
-        computedValue: {
-            get () { return this.modelValue },
-            set (value) { this.$emit('update:model-value', value) },
-        },
-    },
-}
+const tooltip = computed(() => !!hidden.value ? 'Visa' : 'Dölj')
 </script>

@@ -74,7 +74,10 @@
 </template>
 
 <script>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+
 export default {
+    components: { FLabel },
     name: 'FImageInput',
 
     props: {

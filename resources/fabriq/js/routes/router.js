@@ -67,9 +67,9 @@ function createFabriqRouter (app, customRoutes = []) {
 
         const result = await currentMiddleware(context)
 
-        if (result !== undefined) return result
-
-        return runMiddleware(middleware, context, index + 1)
+        return result === undefined
+            ? runMiddleware(middleware, context, index + 1)
+            : result
     }
 
     return router

@@ -38,12 +38,16 @@
                         </div>
                     </div>
                     <div class="absolute inset-0 transition-opacity duration-300 bg-black rounded-md opacity-0 group-hover:opacity-50 " />
-                    <UiImagePresenter
+                    <div
                         v-if="localImage"
-                        thumbnail
-                        :image="localImage"
-                        class="block object-cover w-full h-full rounded-md"
-                    />
+                        class="size-full rounded-md overflow-hidden"
+                    >
+                        <UiImagePresenter
+                            thumbnail
+                            :image="localImage"
+                            class="size-full object-cover"
+                        />
+                    </div>
                 </div>
                 <div
                     v-else
@@ -89,6 +93,10 @@
 </template>
 
 <script setup>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+
 import ImageModal from '@fabriq/images/ImageModal.vue'
 import Image from '@fabriq/models/Image.js'
 import { computed, onMounted, onUnmounted } from 'vue'
@@ -97,13 +105,10 @@ import { useEventBus } from '@fabriq/services/eventBus'
 import { createModal } from '@fabriq/helpers/utils'
 import FMediaPicker from '@fabriq/components/forms/FMediaPicker.vue'
 
-const eventBus = useEventBus()
-
 defineOptions({
     name: 'FImageInput',
 })
 
-const emit = defineEmits(['item-picked'])
 const props = defineProps({
     label: {
         type: String,
@@ -148,6 +153,10 @@ const props = defineProps({
         default: false,
     },
 })
+
+const emit = defineEmits(['item-picked'])
+
+const eventBus = useEventBus()
 
 const localImage =  defineModel({
     type: Object,

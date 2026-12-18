@@ -5,9 +5,14 @@
         no-shadow
     >
         <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-200">
-            <h3 class="text-sm font-semibold text-gray-800">
-                Besök per källa
-            </h3>
+            <div>
+                <h3 class="font-medium text-gray-800">
+                    Besök per källa
+                </h3>
+                <p class="mt-1 text-sm text-gray-500">
+                    Se hur trafiken fördelar sig mellan hänvisningar, sidor, länder, webbläsare, operativsystem och enheter.
+                </p>
+            </div>
             <select
                 v-model.number="itemLimit"
                 aria-label="Antal poster per kategori"
@@ -76,8 +81,11 @@
 </template>
 
 <script>
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+
 export default {
     name: 'AnalyticsStats',
+    components: { UiCard },
 
     props: {
         data: {

@@ -88,6 +88,9 @@
 </template>
 
 <script setup>
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+
 import Multiselect from '@vueform/multiselect'
 import { computed, watchEffect } from 'vue'
 

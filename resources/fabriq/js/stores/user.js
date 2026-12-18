@@ -16,8 +16,6 @@ export const useUserStore = defineStore('user', () => {
         timezone: 'Europe/Stockholm',
     })
 
-    const notifications = ref([])
-
     const users = ref([])
 
     const roles = computed(() => user.value.role_list)
@@ -32,24 +30,6 @@ export const useUserStore = defineStore('user', () => {
         user.value = data
     }
 
-    async function fetchNotifications () {
-        try {
-            const payload = {
-                params: {
-                    'filter[unseen]': true,
-                    number: 300,
-                    field: 'id',
-                },
-            }
-
-            const { data } = await Notification.index(payload)
-
-            notifications.value = data
-        } catch (error) {
-            console.log(error)
-        }
-    }
-
     function setUser (data) {
         user.value = data
     }
@@ -60,13 +40,11 @@ export const useUserStore = defineStore('user', () => {
 
     return {
         user,
-        notifications,
         users,
         roles,
         isDev,
         timezone,
         index,
-        fetchNotifications,
         setUser,
         setUsers,
     }

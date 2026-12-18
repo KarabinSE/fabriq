@@ -1,6 +1,5 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { useMenuStore } from './menu'
 import Config from '@fabriq/models/Config'
 
 export const useConfigStore = defineStore('config', () => {
@@ -9,7 +8,6 @@ export const useConfigStore = defineStore('config', () => {
     const initiated = ref(new Promise((r) => resolve = r))
     const config = ref({
         loaded: false,
-        modules: [],
         search_console_analytics: false,
         web_analytics: false,
         supported_locales: {
@@ -35,10 +33,6 @@ export const useConfigStore = defineStore('config', () => {
 
         config.value = data
         config.value.loaded = true
-
-        const menuStore = useMenuStore()
-
-        menuStore.setSidebarItems(data.modules)
     }
 
     function setActiveLocale (locale) {

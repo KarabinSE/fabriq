@@ -1,18 +1,5 @@
 <template>
     <div>
-        <RefreshObjectModal>
-            <template #title>
-                Sidan har uppdaterats
-            </template>
-            <template #default="{ params }">
-                <p
-                    v-if="params.model"
-                    class="text-sm"
-                >
-                    Sidan har uppdaterats av <span class="font-medium">{{ params.model.updatedByName }}</span>, därför behöver sidan laddas om.
-                </p>
-            </template>
-        </RefreshObjectModal>
         <div>
             <UiSectionHeader>
                 <div class="flex items-center gap-2 min-h-10">
@@ -215,28 +202,33 @@
 </template>
 
 <script setup>
+import FInput from '@fabriq/components/forms/FInput.vue'
+import FLabel from '@fabriq/components/forms/FLabel.vue'
+import FDynamicField from '@fabriq/components/forms/FDynamicField.vue'
+
 import BlockList from '@fabriq/blocks/BlockList.vue'
-import RefreshObjectModal from '@fabriq/components/modals/RefreshObjectModal.vue'
 import PagePaths from '@fabriq/pages/PagePaths.vue'
 import { usePageStore, useConfigStore } from '@fabriq/stores/index.js'
 
-import PagePreview from './PagePreview.vue'
 import CircleExclamationIcon from '@fabriq/icons/CircleExclamationIcon.vue'
 import { usePreviewStore } from '@fabriq/stores/preview.js'
 import { useVfm } from 'vue-final-modal'
-import { toast } from '@fabriq/components/toast/toast.js'
 import { useEventBus } from '@fabriq/services/eventBus'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, RouterLink, useRoute } from 'vue-router'
 import { computed, nextTick, onActivated, ref } from 'vue'
 import PageControls from '@fabriq/pages/PageControls.vue'
+import FImageInput from '@fabriq/components/forms/FImageInput.vue'
+import HelpText from '@fabriq/components/forms/HelpText.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import FTab from '@fabriq/components/forms/tabs/FTab.vue'
+import FTabs from '@fabriq/components/forms/tabs/FTabs.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 defineOptions({ name: 'PagesEdit' })
 
-onBeforeRouteLeave((from, to, next) =>{
+onBeforeRouteLeave((from, to) => {
     previewStore.reset()
     vfm.close('block-type-modal')
-    eventBus.off('page-updated-echo', askToUpdatePage)
-    next()
 })
 
 const pageStore = usePageStore()
@@ -306,46 +298,11 @@ const metaWarningTooltip = computed(() => {
     return warnings.join('<br>')
 })
 
-const saveButtonText = computed(() => {
-    if(!page.value.published && pageStore.wasInitiallyPublished) {
-        return 'Spara & avpublicera'
-    }
-
-    if(page.value.published && !pageStore.wasInitiallyPublished) {
-        return 'Spara & publicera'
-    }
-
-    return 'Spara'
-})
-
 onActivated(() => {
     pageId.value = route.params.id
-    eventBus.on('page-updated-echo', askToUpdatePage)
     pageStore.resetPage()
     pageStore.fetchPage(pageId.value)
-    nextTick(() => {
-        if (route.query.openComments) {
-            eventBus.emit('open-comment-section')
-        }
-    })
-
 })
-
-function askToUpdatePage(event) {
-    vfm.open('RefreshObjectModal', event)
-}
-
-async function updateContent () {
-    try {
-        await pageStore.update(pageId.value)
-        toast.success({
-            title: 'Utkastet har sparats',
-        })
-        eventBus.emit('page-updated')
-    } catch (error) {
-        console.error(error)
-    }
-}
 
 function setLanguage (key) {
     configStore.setActiveLocale(key)
@@ -354,7 +311,4 @@ function setLanguage (key) {
     })
 }
 
-async function openPreviewWindow() {
-    previewStore.showPreview()
-}
 </script>

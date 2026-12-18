@@ -1,7 +1,7 @@
 <template>
     <div>
         <FModal
-            v-model="showTagsModal"
+            v-model="tagsModalOpen"
             name="add-tags-modal"
             width="max-w-xl"
             :click-to-close="false"
@@ -26,7 +26,7 @@
                     <div class="flex space-x-4">
                         <button
                             class="px-8 py-2.5 leading-none fabriq-btn btn-link"
-                            @click="showTagsModal = false"
+                            @click="tagsModalOpen = false"
                         >
                             Stäng
                         </button>
@@ -40,6 +40,15 @@
                 </div>
             </template>
         </FModal>
+
+        <FConfirm
+            v-model="deleteModalOpen"
+            confirm-text="Ja, radera filer"
+            dismiss-text="Nej, avbryt"
+            html-text="Vill du ta bort de markerade filerna?"
+            @confirm="deleteCheckedFiles"
+        />
+
         <UiSectionHeader class="mb-4">
             Filer
             <template #tools>
@@ -66,30 +75,63 @@
             class="pb-6"
         >
             <template #header>
-                <div class="flex justify-between px-6">
-                    <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-3 px-4 @md:px-6">
+                    <div class="shrink-0 h-12">
                         Uppladdade filer
+                        <Transition name="fade">
+                            <p v-if="hasCheckedRows" class="text-sm text-gray-600">
+                                Markerade filer ({{ checkedRows.length }})
+                            </p>
+                        </Transition>
                     </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger as-child>
+                            <button
+                                type="button"
+                                class="rounded p-1 text-gray-600 hover:bg-gray-100 focus:outline-none @lg/card:hidden"
+                                aria-label="Fler åtgärder"
+                            >
+                                <SettingsIcon class="size-6" />
+                            </button>
+                        </DropdownMenuTrigger>
+
+                        <DropdownMenuContent
+                            align="end"
+                            class="w-52"
+                        >
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="downloadCheckedItems"
+                            >
+                                <ArrowDownToLineIcon class="size-5" /> Ladda ner
+                            </DropdownMenuItem>
+
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="showTagsModal"
+                            >
+                                <TagIcon class="h-5 w-5" thin /> Lägg till kategori
+                            </DropdownMenuItem>
+
+                            <DropdownMenuItem
+                                :disabled="!hasCheckedRows"
+                                @select="showDeleteModal"
+                            >
+                                <TrashIcon class="size-5" /> Ta bort
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                     <div
-                        class="flex items-center space-x-6 text-sm transition duration-300"
+                        class="hidden items-center space-x-6 text-sm transition duration-300 @lg/card:flex"
                         :class="hasCheckedRows ? 'text-gray-700' : 'text-gray-300'"
                     >
-                        <Transition name="fade">
-                            <span
-                                v-if="hasCheckedRows"
-                                class="mr-4 leading-none text-gray-600"
-                            >Markerade filer ({{ checkedRows.length }})</span>
-                        </Transition>
                         <FButton
                             :click="downloadCheckedItems"
                             :disabled="!hasCheckedRows"
                             class="focus:outline-none"
                             spinner-color="text-royal-500"
                         >
-                            <ArrowDownLineIcon
-                                class="w-6 h-6 mr-3 "
-                                thin
-                            />
+                            <ArrowDownToLineIcon class="size-5 mr-2" />
                             <span class="font-semibold">
                                 Ladda ner
                             </span>
@@ -99,29 +141,21 @@
                             without-loader
                             :disabled="!hasCheckedRows"
                             spinner-color="text-royal-500"
-                            :click="showModal"
+                            :click="showTagsModal"
                         >
-                            <TagIcon
-                                class="w-6 h-6 mr-3 "
-                                thin
-                            />
+                            <TagIcon class="size-5 mr-2" />
                             <span class="font-semibold">
                                 Lägg till kategori
                             </span>
                         </FButton>
                         <FConfirmDropdown
-                            confirm-question="Vill du ta bort de markerade bilderna?"
+                            confirm-question="Vill du ta bort de markerade filerna?"
                             :disabled="!hasCheckedRows"
                             @confirmed="deleteCheckedFiles()"
                         >
                             <div class="flex items-center space-x-3 font-semibold">
-                                <TrashIcon
-                                    class="w-6 h-6 "
-                                    thin
-                                />
-                                <div>
-                                    Ta bort
-                                </div>
+                                <TrashIcon class="size-5 mr-2" />
+                                Ta bort
                             </div>
                         </FConfirmDropdown>
                     </div>
@@ -142,7 +176,7 @@
                     <template #search>
                         <div class="px-6 border-b border-gray-100">
                             <div class="flex items-center ">
-                                <SearchIcon class="w-6 h-6 mr-0 text-gray-300" />
+                                <SearchIcon class="size-5 mr-0 text-gray-300" />
                                 <FSearchInput
                                     v-model="queryParams['filter[search]']"
                                     placeholder="Sök…"
@@ -191,21 +225,23 @@
                         <span v-else-if="prop == 'size'">
                             {{ formatFileSize(item.size) }}
                         </span>
-                        <span v-else-if="prop == 'edit'">
+                        <span
+                            v-else-if="prop == 'edit'"
+                            class="inline-flex gap-2 *:duration-50"
+                        >
                             <button
-                                class="px-4 py-2 btn-ghost fabriq-btn"
+                                class="p-1 hover:bg-gray-100 rounded hover:text-gray-700"
                                 @click.stop="openFileModal(item)"
-                            ><PenToSquareIcon
-                                class="w-6 h-6"
-                                thin
-                            /></button>
+                            >
+                                <EditIcon class="size-5" />
+                            </button>
                             <FConfirmDropdown
                                 confirm-question="Vill du ta bort denna filen?"
+                                class="p-1 hover:bg-gray-100 rounded"
                                 @confirmed="deleteFile(item.id)"
                             >
                                 <TrashIcon
-                                    class="w-6 h-6 mt-1 text-gray-800 hover:text-red-500"
-                                    thin
+                                    class="size-5 hover:text-red-500"
                                 />
                             </FConfirmDropdown>
                         </span>
@@ -217,6 +253,24 @@
 </template>
 
 <script>
+import FButton from '@fabriq/components/forms/FButton.vue'
+import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
+import FModal from '@fabriq/components/forms/FModal.vue'
+import FSearchInput from '@fabriq/components/forms/FSearchInput.vue'
+import FSelect from '@fabriq/components/forms/FSelect.vue'
+import FUpload from '@fabriq/components/forms/FUpload.vue'
+import FTable from '@fabriq/components/table/FTable.vue'
+import UiBadge from '@fabriq/components/ui/UiBadge.vue'
+import UiCard from '@fabriq/components/ui/UiCard.vue'
+import UiImagePresenter from '@fabriq/components/ui/UiImagePresenter.vue'
+import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@fabriq/components/ui/dropdown-menu'
+
+import {
+    SettingsIcon, ArrowDownToLineIcon, TagIcon, TrashIcon, EditIcon,
+} from '@lucide/vue'
+
+
 import { toast } from '@fabriq/components/toast/toast'
 import Download from '@fabriq/models/Download.js'
 import File from '@fabriq/models/File.js'
@@ -226,13 +280,37 @@ import { useVfm } from 'vue-final-modal'
 import { useEventBus } from '@fabriq/services/eventBus'
 import { createModal } from '@fabriq/helpers/utils'
 import FileModal from '@fabriq/files/FileModal.vue'
+import FConfirm from '@fabriq/components/forms/FConfirm.vue'
 
 export default {
     name: 'FilesIndex',
-    beforeRouteLeave (from, to, next) {
+    components: {
+        FButton,
+        FConfirmDropdown,
+        FModal,
+        FSearchInput,
+        FSelect,
+        FUpload,
+        FTable,
+        UiBadge,
+        UiCard,
+        UiImagePresenter,
+        UiSectionHeader,
+        DropdownMenu,
+        DropdownMenuContent,
+        DropdownMenuItem,
+        DropdownMenuTrigger,
+        SettingsIcon,
+        ArrowDownToLineIcon,
+        TagIcon,
+        TrashIcon,
+        EditIcon,
+        FConfirm,
+    },
+
+    beforeRouteLeave (from, to) {
         this.eventBus.off('file-updated', this.fetchFiles)
         this.uploadInit = false
-        next()
     },
 
     setup() {
@@ -250,7 +328,8 @@ export default {
             files: [],
             search: '',
             uploadInit: true,
-            showTagsModal: false,
+            tagsModalOpen: false,
+            deleteModalOpen: false,
             suppressToast: false,
             columns: [
                 {
@@ -406,8 +485,12 @@ export default {
             this.checkedRows = rows
         },
 
-        showModal () {
-            this.showTagsModal = true
+        showTagsModal () {
+            this.tagsModalOpen = true
+        },
+
+        showDeleteModal () {
+            this.deleteModalOpen = true
         },
 
         async addTagsToFiles () {
@@ -423,7 +506,7 @@ export default {
                     title: 'Taggarna har lagts till!',
                 })
                 this.fetchFiles()
-                this.showTagsModal = false
+                this.tagsModalOpen = false
             } catch (error) {
                 console.error(error)
             }
