@@ -3,116 +3,66 @@
         <UiSectionHeader class="mb-4">
             Menyer
         </UiSectionHeader>
-        <UiCard
-            :padding="false"
-            class="pb-6"
-        >
-            <template #header>
-                <div class="px-6">
-                    Menyer
-                </div>
-            </template>
-            <FTable
-                :columns="columns"
-                :options="tableOptions"
-                :rows="menus"
-                @row-clicked="handleRowClicked"
+
+
+        <ul v-auto-animate>
+            <li
+                v-if="menus.loading"
+                class="px-6 py-8 text-center text-sm text-gray-500"
+                aria-live="polite"
             >
-                <template #default="{ row: menu, prop }">
-                    <span
-                        v-if="prop == 'edit'"
-                        class="flex items-start justify-end space-x-5"
-                    >
-                        <RouterLink
-                            :to="{name: 'menus.edit', params: {id: menu.id }}"
-                            class="flex items-center justify-end link"
-                        >
-                            <PenToSquareIcon
-                                thin
-                                class="w-6 h-6 text-gray-800"
-                            />
-                        </RouterLink>
-                    <!-- <f-confirm-dropdown confirm-question="Vill du ta bort menyn?"
-                                            @confirmed="deleteUser(item)"
-                        >
-                            <trash-icon class="w-6 h-6 text-gray-800 hover:text-red-500"
-                                        thin
-                            />
-                        </f-confirm-dropdown> -->
-                    </span>
-                </template>
-            </FTable>
-        </UiCard>
+                Hämtar menyer...
+            </li>
+
+            <li
+                v-for="menu in menus"
+                :key="menu.id"
+                class="my-1 group"
+            >
+                <RouterLink
+                    class="flex items-center w-full justify-between  text-sm border border-gray-300 rounded group py-2 px-4 mb-2 hover:bg-gray-50 h-12"
+                    :to="{name: 'menus.edit', params: {id: menu.id }}"
+                >
+                    {{ menu.name }}
+                    <span class="text-gray-400 transition-transform group-hover:translate-x-1 group-hover:text-royal-600" aria-hidden="true">→</span>
+                </RouterLink>
+            </li>
+        </ul>
     </div>
 </template>
 
-<script>
-import FTable from '@fabriq/components/table/FTable.vue'
-import UiCard from '@fabriq/components/ui/UiCard.vue'
+<script setup>
 import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 import Menu from '@fabriq/models/Menu.js'
+import { onActivated, ref } from 'vue'
 
-export default {
-    components: { FTable, UiCard, UiSectionHeader },
-    name: 'MenusIndex',
-    data () {
-        return {
-            menus: [],
-            tableOptions: {
-                emptyText: 'Här var det tomt!',
-                clickableRows: true,
-                shadow: false,
-            },
+const menus = ref([])
+const loading = ref(true)
 
-            columns: [
-                {
-                    title: '',
-                    key: 'name',
-                    tdClasses: 'font-semibold',
-                },
-                {
-                    title: '',
-                    key: 'edit',
-                    thClasses: 'text-right',
-                    tdClasses: 'text-right',
-                },
 
-            ],
+onActivated(() => {
+    fetchMenus()
+})
 
-            queryParams: {
+
+async function fetchMenus () {
+    loading.value = true
+
+    try {
+        const payload = {
+            params: {
                 number: 40,
                 page: 1,
             },
         }
-    },
+        const { data } = await Menu.index(payload)
 
-    activated () {
-        this.fetchMenus()
-    },
-
-    methods: {
-        handleRowClicked (row) {
-            this.$router.push({
-                name: 'menus.edit',
-                params: {
-                    id: row.id,
-                },
-            })
-        },
-
-        async fetchMenus () {
-            try {
-                const payload = {
-                    params: this.queryParams,
-                }
-                const { data } = await Menu.index(payload)
-
-                this.menus = data
-            } catch (error) {
-                console.error(error)
-            }
-        },
-    },
+        menus.value = data
+    } catch (error) {
+        console.error(error)
+    } finally {
+        loading.value = false
+    }
 }
 </script>

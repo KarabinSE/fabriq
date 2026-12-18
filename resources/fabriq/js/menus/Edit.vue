@@ -34,114 +34,113 @@
                 class="py-0!"
             />
         </FTabs>
-        <UiCard>
-            <template #header>
-                <div class="flex justify-between flex-1">
-                    Menypunkter
-                    <FButton
-                        class="text-sm"
-                        text-button
-                        without-loader
+
+        <div class="flex flex-1 pt-8 pb-4">
+            <FButton
+                class="text-sm"
+                text-button
+                without-loader
+                @click="showMenuItemModal(null)"
+            >
+                <PlusIcon class="w-4 h-4 mr-1" />Lägg till menypunkt
+            </FButton>
+        </div>
+        <div>
+            <div
+                v-if="tree.length === 0"
+                class="flex items-center justify-center h-48 border-2 border-dashed rounded border-royal-200"
+            >
+                <div class="flex flex-col items-center">
+                    <div class="mb-4 text-xl font-light">
+                        Inga menypunkter har lagts till ännu
+                    </div>
+                    <button
+                        class="flex items-center text-sm link"
                         @click="showMenuItemModal(null)"
                     >
-                        <PlusIcon class="w-4 h-4 mr-1" />Lägg till menypunkt
-                    </FButton>
+                        <PlusIcon class="size-5 mr-2" />Lägg till menypunkt
+                    </button>
                 </div>
-            </template>
-            <div>
-                <div
-                    v-if="tree.length === 0"
-                    class="flex items-center justify-center h-48 border-2 border-dashed rounded border-royal-200"
-                >
-                    <div class="flex flex-col items-center">
-                        <div class="mb-4 text-xl font-light">
-                            Inga menypunkter har lagts till ännu
-                        </div>
-                        <button
-                            class="flex items-center text-sm link"
-                            @click="showMenuItemModal(null)"
-                        >
-                            <PlusIcon class="size-5 mr-2" />Lägg till menypunkt
-                        </button>
-                    </div>
-                </div>
-                <Draggable
-                    v-model="tree"
-                    tree-line
-                    class="menu-tree"
-                    trigger-class="drag-item"
-                >
-                    <template
-                        #default="{ node: item }"
+            </div>
+
+            <Draggable
+                v-else
+                v-model="tree"
+                tree-line
+                class="menu-tree"
+                trigger-class="drag-item"
+            >
+                <template #default="{ node: item }">
+                    <div
+                        v-show="! deleteQueue.includes(item.id)"
+                        class="bg-white flex items-center h-14 p-2 border border-gray-300 rounded group"
                     >
+                        <div class="h-full flex justify-center items-center px-2 -ml-2 drag-item cursor-grab">
+                            <GripVerticalIcon class="size-4 text-gray-300" />
+                        </div>
+
+                        <!-- Content -->
                         <div
-                            v-show="! deleteQueue.includes(item.id)"
-                            class="flex items-center h-14 p-2 border border-gray-300 rounded group"
+                            class="flex-1 text-gray-700 flex flex-col gap-1 cursor-pointer overflow-hidden pr-3"
+                            @click="showMenuItemModal(item)"
                         >
-                            <div class="h-full flex justify-center items-center px-2 -ml-2 drag-item cursor-grab">
-                                <GripVerticalIcon class="size-4 text-gray-300" />
+                            <div class="text-sm/tight font-semibold truncate">
+                                {{ item.title }}
                             </div>
+                            <div class="text-xs/none pb-px text-gray-400/80 group-hover:text-gray-600 duration-100 truncate">
+                                <span v-if="item.type === 'internal'">{{ item.page?.name }}</span>
+                                <span v-if="item.type === 'external'">{{ item.path }}</span>
+                                <span v-if="item.type === 'file'">{{ item.content?.data?.file?.file_name ?? 'Ej angivet' }}</span>
+                            </div>
+                        </div>
 
-                            <!-- Content -->
-                            <div
-                                class="flex-1 text-gray-700 flex flex-col gap-1 cursor-pointer overflow-hidden pr-3"
-                                @click="showMenuItemModal(item)"
+                        <div class="flex items-center gap-1">
+                            <UiBadge
+                                v-if="item.type !== 'internal'"
+                                class="flex gap-2 h-max mr-3"
                             >
-                                <div class="text-sm/tight font-semibold truncate">
-                                    {{ item.title }}
-                                </div>
-                                <div class="text-xs/none pb-px text-gray-400/80 group-hover:text-gray-600 duration-100 truncate">
-                                    <span v-if="item.type === 'internal'">{{ item.page?.name }}</span>
-                                    <span v-if="item.type === 'external'">{{ item.path }}</span>
-                                    <span v-if="item.type === 'file'">{{ item.content?.data?.file?.file_name ?? 'Ej angivet' }}</span>
-                                </div>
-                            </div>
+                                <template v-if="item.type === 'external'">
+                                    <ExternalLinkIcon class="size-3 stroke-2" />
+                                    Extern länk
+                                </template>
+                                <template v-if="item.type === 'file'">
+                                    <FileIcon class="size-3 stroke-2" />
+                                    Fil
+                                </template>
+                                <template v-if="item.type === 'heading'">
+                                    <ALargeSmallIcon class="size-4 stroke-2" />
+                                    Rubrik
+                                </template>
+                            </UiBadge>
 
-                            <div class="flex space-x-3">
-                                <div
-                                    v-if="item.type !== 'internal'"
-                                >
-                                    <UiBadge>
-                                        <template v-if="item.type === 'external'">
-                                            <ExternalLinkIcon class="size-3 mr-1" />
-                                            Extern länk
-                                        </template>
-                                        <template v-if="item.type === 'file'">
-                                            <FileIcon class="size-3 mr-1" />
-                                            Fil
-                                        </template>
-                                    </UiBadge>
-                                </div>
-
-                                <button
+                            <TooltipProvider>
+                                <BlockActionButton
+                                    tooltip="Redigera meny"
                                     class="flex text-sm focus:outline-none text-gray-500 hover:text-gray-800 duration-100"
                                     @click="showMenuItemModal(item)"
                                 >
-                                    <PenToSquareIcon
-                                        class="size-5"
-                                    />
-                                </button>
-                                <div class="pr-2">
-                                    <FConfirmDropdown
-                                        confirm-question="Vill du ta bort menypunkten?"
-                                        class="text-gray-500 hover:text-gray-800 duration-100"
-                                        @confirmed="deleteConfirmed(item.id)"
-                                    >
-                                        <TrashIcon
-                                            class="size-5"
-                                        />
-                                    </FConfirmDropdown>
-                                </div>
-                            </div>
+                                    <EditIcon class="size-5" />
+                                </BlockActionButton>
+
+                                <BlockActionButton
+                                    tooltip="Ta bort"
+                                    :as="FConfirmDropdown"
+                                    confirm-question="Vill du ta bort menypunkten?"
+                                    class="text-gray-500 hover:text-gray-800 duration-100"
+                                    @confirmed="deleteConfirmed(item.id)"
+                                >
+                                    <TrashIcon class="size-5" />
+                                </BlockActionButton>
+                            </TooltipProvider>
                         </div>
-                    </template>
-                </Draggable>
-            </div>
-        </UiCard>
+                    </div>
+                </template>
+            </Draggable>
+        </div>
     </div>
 </template>
 
-<script>
+<script setup>
 import FButton from '@fabriq/components/forms/FButton.vue'
 import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
 import FTab from '@fabriq/components/forms/tabs/FTab.vue'
@@ -152,7 +151,6 @@ import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 import { Draggable } from '@he-tree/vue'
 import '@he-tree/vue/style/default.css'
-import FileIcon from '@fabriq/icons/FileIcon.vue'
 import MenuItemModal from '@fabriq/menus/MenuItemModal.vue'
 import Menu from '@fabriq/models/Menu.js'
 import MenuItem from '@fabriq/models/MenuItem.js'
@@ -160,147 +158,122 @@ import { useConfigStore } from '@fabriq/stores'
 import { useVfm } from 'vue-final-modal'
 import { toast } from '@fabriq/components/toast/toast'
 import { createModal } from '@fabriq/helpers/utils'
+import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { computed, onActivated, ref } from 'vue'
+import { TooltipProvider } from '@fabriq/components/ui/tooltip/index'
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
+import {
+    GripVerticalIcon, ExternalLinkIcon, EditIcon, TrashIcon, ALargeSmallIcon, FileIcon,
+} from '@lucide/vue'
 
-export default {
-    name: 'MenusEdit',
-    components: {
-        Draggable,
-        FButton,
-        FConfirmDropdown,
-        FTab,
-        FTabs,
-        UiBadge,
-        UiCard,
-        UiSectionHeader,
-    },
+const configStore = useConfigStore()
+const route = useRoute()
+const vfm = useVfm()
 
-    beforeRouteLeave (from, to) {
-        this.vfm.close('menu-item-modal')
-    },
+onBeforeRouteLeave((from, to) => {
+    vfm.close('menu-item-modal')
+})
 
-    setup () {
-        const configStore = useConfigStore()
-        const vfm = useVfm()
+const menu = ref({})
 
-        return {
-            configStore,
-            vfm,
+const id = ref(0)
+const tree = ref([])
+
+const deleteQueue = ref([])
+
+const locales = computed(() => configStore.supportedLocales)
+
+
+onActivated(()  => {
+    id.value = route.params.id
+    fetchMenu()
+    fetchTree()
+})
+
+function setLanguage (locale) {
+    configStore.setActiveLocale(locale)
+    fetchTree()
+}
+
+async function fetchTree () {
+    try {
+        const { data } = await Menu.showTree(route.params.id)
+
+        tree.value = data
+    } catch (error) {
+        console.error(error)
+    }
+}
+
+async function fetchMenu () {
+    try {
+        const payload = {
+            include: 'menuItems',
         }
-    },
+        const { data } = await Menu.show(route.params.id, payload)
 
-    data () {
-        return {
-            menu: {},
+        menu.value = data
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-            id: 0,
-            tree: [],
-            show: false,
-            activeItem: {},
+function getSubItems (item, items = []) {
+    if (item.children) {
+        item.children.forEach((index_, index) => {
+            index_.parent_id = item.id
+            index_.sortindex = index * 10
+            items.push(index_)
+            getSubItems(index_, items)
+        })
+    }
 
-            deleteQueue: [],
-            confirm_id: 0,
+    return items
+}
+
+async function updateTree () {
+    let items = []
+
+    tree.value.forEach((item, index) => {
+        item.sortindex = index * 10
+        items.push(item)
+        items = [...items, ...getSubItems(item)]
+    })
+
+    try {
+        const payload = {
+            tree: tree.value,
         }
-    },
 
-    computed: {
-        locales () {
-            return this.configStore.supportedLocales
-        },
-    },
+        await Menu.updateTree(route.params.id, payload)
+        toast.success({
+            title: 'Menyn har uppdaterats!',
+        })
+        fetchTree()
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-    activated () {
-        this.id = this.$route.params.id
-        this.fetchMenu()
-        this.fetchTree()
-    },
+async function showMenuItemModal (item = null) {
+    createModal(MenuItemModal, {
+        item: item,
+        onCreated: fetchTree,
+        onUpdated: fetchTree,
+    })
 
-    methods: {
-        setLanguage (locale) {
-            this.configStore.setActiveLocale(locale)
-            this.fetchTree()
-        },
+}
 
-        async fetchTree () {
-            try {
-                const { data } = await Menu.showTree(this.id)
-
-                this.tree = data
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async fetchMenu () {
-            try {
-                const payload = {
-                    include: 'menuItems',
-                }
-                const { data } = await Menu.show(this.id, payload)
-
-                this.menu = data
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        getSubItems (item, items = []) {
-            if (item.children) {
-                item.children.forEach((index_, index) => {
-                    index_.parent_id = item.id
-                    index_.sortindex = index * 10
-                    items.push(index_)
-                    this.getSubItems(index_, items)
-                })
-            }
-
-            return items
-        },
-
-        async updateTree () {
-            let items = []
-
-            this.tree.forEach((item, index) => {
-                item.sortindex = index * 10
-                items.push(item)
-                items = [...items, ...this.getSubItems(item)]
-            })
-
-            try {
-                const payload = {
-                    tree: this.tree,
-                }
-
-                await Menu.updateTree(this.id, payload)
-                toast.success({
-                    title: 'Menyn har uppdaterats!',
-                })
-                this.fetchTree()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async showMenuItemModal (item = null) {
-            createModal(MenuItemModal, {
-                item: item,
-                onCreated: this.fetchTree,
-                onUpdated: this.fetchTree,
-            })
-
-        },
-
-        async deleteConfirmed (id) {
-            try {
-                await MenuItem.destroy(id)
-                toast.success({
-                    title: 'Menypunkten har raderats',
-                })
-                this.fetchTree()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-    },
+async function deleteConfirmed (id) {
+    try {
+        await MenuItem.destroy(id)
+        toast.success({
+            title: 'Menypunkten har raderats',
+        })
+        fetchTree()
+    } catch (error) {
+        console.error(error)
+    }
 }
 </script>
 

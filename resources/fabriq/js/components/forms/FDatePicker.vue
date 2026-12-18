@@ -76,33 +76,36 @@
             v-else
             #default="{ inputValue, inputEvents }"
         >
-            <span class="flex justify-between mb-0">
-                <FLabel
-                    v-if="label"
-                    class="mb-1"
-                    :name="name"
-                    :required="hasRuleRequired"
+            <div>
+                <span class="flex justify-between mb-0">
+                    <FLabel
+                        v-if="label"
+                        class="mb-1"
+                        :name="name"
+                        :required="hasRuleRequired"
+                    >
+                        {{ label }}
+                    </FLabel>
+                    <button
+                        v-if="clearable"
+                        class="text-xs link"
+                        type="button"
+                        @click="clearDates"
+                    >
+                        Rensa
+                    </button>
+                </span>
+                <FInput
+                    :model-value="inputValue"
+                    :placeholder="placeholder"
+                    :help-text
+                    v-on="inputEvents"
                 >
-                    {{ label }}
-                </FLabel>
-                <button
-                    v-if="clearable"
-                    class="text-xs link"
-                    type="button"
-                    @click="clearDates"
-                >
-                    Rensa
-                </button>
-            </span>
-            <FInput
-                :model-value="inputValue"
-                :placeholder="placeholder"
-                v-on="inputEvents"
-            >
-                <template #icon>
-                    <CalendarIcon class="w-4 h-4" />
-                </template>
-            </FInput>
+                    <template #icon>
+                        <CalendarIcon class="w-4 h-4" />
+                    </template>
+                </FInput>
+            </div>
         </template>
     </DatePicker>
 </template>
@@ -228,6 +231,10 @@ const props = defineProps({
     timezone: {
         type: String,
         default: 'UTC',
+    },
+    helpText: {
+        type: String,
+        default: null,
     },
 })
 

@@ -1,6 +1,7 @@
 <template>
     <div>
         <SortModal @updated="fetchContacts" />
+
         <UiSectionHeader class="mb-4">
             Kontakter
             <template #tools>
@@ -21,6 +22,7 @@
                 </button>
             </template>
         </UiSectionHeader>
+
         <CreateModal
             name="createContactModal"
             @validated="createContact"
@@ -39,18 +41,20 @@
                 name="name"
             />
         </CreateModal>
-        <UiCard
-            :padding="false"
-            class="pb-8"
-        >
-            <template #header>
-                <div class="flex justify-between px-6">
-                    <span class="inline-flex">
-                        Kontakter
-                    </span>
-                </div>
-            </template>
 
+
+        <div class="flex items-center border-b border-gray-100">
+            <SearchIcon class="size-6 text-gray-300" />
+            <FSearchInput
+                v-model="queryParams['filter[search]']"
+                placeholder="Sök…"
+                class="flex-1 px-6 py-4 text-sm text-gray-600 appearance-none focus:outline-none"
+                @perform-search="fetchContacts"
+                @clear-search="clearSearch"
+            />
+        </div>
+
+        <UiCard :padding="false">
             <div class="max-w-full overflow-auto">
                 <FTable
                     :columns="columns"
@@ -64,20 +68,6 @@
                     @row-clicked="editContact"
                     @sort="setSort"
                 >
-                    <template #search>
-                        <div class="px-6 border-b border-gray-100">
-                            <div class="flex items-center ">
-                                <SearchIcon class="w-6 h-6 mr-0 text-gray-300" />
-                                <FSearchInput
-                                    v-model="queryParams['filter[search]']"
-                                    placeholder="Sök…"
-                                    class="flex-1 px-6 py-4 text-sm text-gray-600 appearance-none focus:outline-none"
-                                    @perform-search="fetchContacts"
-                                    @clear-search="resetSearch"
-                                />
-                            </div>
-                        </div>
-                    </template>
                     <template #default="{ row: item, prop }">
                         <RouterLink
                             v-if="prop == 'name'"
@@ -126,26 +116,27 @@
 
                         <span
                             v-else-if="prop == 'edit'"
-                            class="flex items-start justify-end space-x-5"
+                            class="flex items-start justify-end gap-1"
                         >
-                            <RouterLink
-                                :to="{name: 'contacts.edit', params: { id: item.id }}"
-                                class="flex items-center justify-end link"
-                            >
-                                <PenToSquareIcon
-                                    thin
-                                    class="w-6 h-6 text-gray-800"
-                                />
-                            </RouterLink>
-                            <FConfirmDropdown
-                                confirm-question="Vill du ta bort kontakten?"
-                                @confirmed="deleteContact(item)"
-                            >
-                                <TrashIcon
-                                    class="w-6 h-6 text-gray-800 hover:text-red-500"
-                                    thin
-                                />
-                            </FConfirmDropdown>
+                            <TooltipProvider>
+                                <BlockActionButton
+                                    tooltip="Redigera"
+                                    :as="RouterLink"
+                                    :to="{name: 'contacts.edit', params: { id: item.id }}"
+                                    class="flex items-center justify-end link"
+                                >
+                                    <EditIcon class="size-5" />
+                                </BlockActionButton>
+
+                                <BlockActionButton
+                                    tooltip="Ta bort"
+                                    :as="FConfirmDropdown"
+                                    confirm-question="Vill du ta bort kontakten?"
+                                    @confirmed="deleteContact(item)"
+                                >
+                                    <TrashIcon class="size-5 hover:text-red-500" />
+                                </BlockActionButton>
+                            </TooltipProvider>
                         </span>
                     </template>
                 </FTable>
@@ -154,7 +145,7 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import FButton from '@fabriq/components/forms/FButton.vue'
 import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
 import FInput from '@fabriq/components/forms/FInput.vue'
@@ -170,184 +161,156 @@ import Contact from '@fabriq/models/Contact.js'
 import SortModal from './SortModal.vue'
 import { useVfm } from 'vue-final-modal'
 import { toast } from '@fabriq/components/toast/toast.js'
+import { TooltipProvider } from '@fabriq/components/ui/tooltip/index'
+import { EditIcon, TrashIcon } from '@lucide/vue'
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
+import { onActivated, ref } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 
-function defaultCreationObject () {
-    return {
-        name: '',
+const defaultCreationObject =  () => ({
+    name: '',
+})
+
+const vfm = useVfm()
+const router = useRouter()
+
+const contacts =ref([])
+const pagination =ref({})
+
+const searchQuery =ref('')
+const creationObject =ref(defaultCreationObject())
+const queryParams =ref({
+    number: 50,
+    sort: 'sortindex',
+    'filter[search]': '',
+    include: 'tags,content',
+    append: 'image',
+})
+
+const columns =ref([
+    {
+        title: 'Namn',
+        key: 'name',
+        sortable: true,
+        tdClasses: 'font-medium',
+    },
+    {
+        title: 'E-post',
+        key: 'email',
+        sortable: true,
+    },
+    {
+        title: 'Telefonnummer',
+        key: 'phone',
+        sortable: true,
+    },
+    {
+        title: 'Sorteringsindex',
+        key: 'sortindex',
+        sortable: true,
+    },
+    {
+        title: 'Visas',
+        key: 'published',
+        sortable: true,
+    },
+    {
+        title: 'Taggar',
+        key: 'tags',
+        // thClasses: 'text-right'
+    },
+    {
+        title: '',
+        key: 'edit',
+        tdClasses: 'text-right',
+    },
+])
+
+onActivated(() => {
+    fetchContacts()
+})
+
+function clearSearch () {
+    queryParams.value['filter[search]'] = ''
+    queryParams.value.page = 1
+    fetchContacts()
+}
+
+async function fetchContacts () {
+    try {
+        const payload = {
+            params: queryParams.value,
+        }
+        const { data, meta } = await Contact.index(payload)
+
+        contacts.value = data
+        pagination.value = meta
+    } catch (error) {
+        console.error(error)
     }
 }
 
-export default {
-    name: 'ContactsIndex',
-    components: {
-        SortModal,
-        FButton,
-        FConfirmDropdown,
-        FInput,
-        FSearchInput,
-        CreateModal,
-        FTable,
-        UiBadge,
-        UiCard,
-        UiImagePresenter,
-        UiSectionHeader,
-    },
+async function deleteContact (contact) {
+    try {
+        await Contact.destroy(contact.id)
+        toast.success({
+            title: 'Kontakten har raderats',
+        })
+        fetchContacts()
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-    setup() {
-        const vfm = useVfm()
+function setSort (sort) {
+    queryParams.value.sort = sort
+    fetchContacts()
+}
 
-        return {
-            vfm,
-        }
-    },
+function setPage (pageNumber) {
+    queryParams.value.page = pageNumber
+    fetchContacts()
+}
 
-    data () {
-        return {
-            contacts: [],
-            pagination: {},
-
-            searchQuery: '',
-            showCreate: false,
-            creationObject: defaultCreationObject(),
-            queryParams: {
-                number: 50,
-                sort: 'sortindex',
-                'filter[search]': '',
-                include: 'tags,content',
-                append: 'image',
-            },
-
-            columns: [
-                {
-                    title: 'Namn',
-                    key: 'name',
-                    sortable: true,
-                    tdClasses: 'font-medium',
-                },
-                {
-                    title: 'E-post',
-                    key: 'email',
-                    sortable: true,
-                },
-                {
-                    title: 'Telefonnummer',
-                    key: 'phone',
-                    sortable: true,
-                },
-                {
-                    title: 'Sorteringsindex',
-                    key: 'sortindex',
-                    sortable: true,
-                },
-                {
-                    title: 'Visas',
-                    key: 'published',
-                    sortable: true,
-                },
-                {
-                    title: 'Taggar',
-                    key: 'tags',
-                    // thClasses: 'text-right'
-                },
-                {
-                    title: '',
-                    key: 'edit',
-                    tdClasses: 'text-right',
-                },
-            ],
-        }
-    },
-
-    activated () {
-        this.fetchContacts()
-    },
-
-    methods: {
-        resetSearch () {
-            this.queryParams['filter[search]'] = ''
-            this.queryParams.page = 1
-            this.fetchContacts()
+function editContact (row) {
+    router.push({
+        name: 'contacts.edit',
+        params: {
+            id: row.id,
         },
+    })
+}
 
-        async fetchContacts () {
-            try {
-                const payload = {
-                    params: this.queryParams,
-                }
-                const { data, meta } = await Contact.index(payload)
+function setSearch (value) {
+    searchQuery.value = value
+}
 
-                this.contacts = data
-                this.pagination = meta
-            } catch (error) {
-                console.error(error)
-            }
-        },
+function resetCreateModal () {
+    setTimeout(() => {
+        creationObject.value = defaultCreationObject()
+    }, 200)
+}
 
-        async deleteContact (contact) {
-            try {
-                await Contact.destroy(contact.id)
-                toast.success({
-                    title: 'Kontakten har raderats',
-                })
-                this.fetchContacts()
-            } catch (error) {
-                console.error(error)
-            }
-        },
+async function createContact () {
+    try {
+        const { data } = await Contact.store(creationObject)
 
-        setSort (sort) {
-            this.queryParams.sort = sort
-            this.fetchContacts()
-        },
-
-        setPage (pageNumber) {
-            this.queryParams.page = pageNumber
-            this.fetchContacts()
-        },
-
-        editContact (row) {
-            this.$router.push({
+        toast.success({
+            title: 'Kontakten har skapats!',
+            buttonText: 'Gå till kontakten',
+            onClick: () => router.push({
                 name: 'contacts.edit',
                 params: {
-                    id: row.id,
+                    id: data.id,
                 },
-            })
-        },
-
-        setSearch (value) {
-            this.searchQuery = value
-        },
-
-        resetCreateModal () {
-            setTimeout(() => {
-                this.creationObject = {
-                    ...defaultCreationObject(),
-                }
-            }, 200)
-        },
-
-        async createContact () {
-            try {
-                const { data } = await Contact.store(this.creationObject)
-
-                toast.success({
-                    title: 'Kontakten har skapats!',
-                    buttonText: 'Gå till kontakten',
-                    onClick: () => this.$router.push({
-                        name: 'contacts.edit',
-                        params: {
-                            id: data.id,
-                        },
-                    }),
-                })
-                this.vfm.close('createContactModal')
-                this.resetCreateModal()
-                this.fetchContacts()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-    },
+            }),
+        })
+        vfm.close('createContactModal')
+        resetCreateModal()
+        fetchContacts()
+    } catch (error) {
+        console.error(error)
+    }
 }
 </script>
 

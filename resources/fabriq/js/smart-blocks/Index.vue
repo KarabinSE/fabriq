@@ -17,6 +17,7 @@
                 name="name"
             />
         </CreateModal>
+
         <UiSectionHeader class="mb-4">
             Smarta block
             <template #tools>
@@ -29,21 +30,13 @@
                 </button>
             </template>
         </UiSectionHeader>
-        <UiCard
-            :padding="false"
-            class="pb-6 mb-4"
-        >
-            <template #header>
-                <div class="px-6">
-                    Smarta block
-                </div>
-            </template>
+
+        <UiCard :padding="false">
             <FTable
                 :columns="columns"
                 :options="{shadow: false, clickableRows: true}"
                 :pagination="pagination"
                 :rows="blocks"
-                class="mb-8"
                 paginated
                 @row-clicked="handleRowClicked"
                 @change-page="setPage"
@@ -53,26 +46,26 @@
                     <span v-if="prop == 'updated_at'">{{ formatLocalTime(item.updated_at) }}</span>
                     <span
                         v-else-if="prop == 'edit'"
-                        class="flex items-start justify-end space-x-5"
+                        class="flex items-start justify-end gap-1"
                     >
-                        <RouterLink
-                            :to="{name: 'smartBlocks.edit', params: { id: item.id }}"
-                            class="flex items-center justify-end link"
-                        >
-                            <PenToSquareIcon
-                                thin
-                                class="w-6 h-6 text-gray-800"
-                            />
-                        </RouterLink>
-                        <FConfirmDropdown
-                            confirm-question="Vill du ta bort blocket?"
-                            @confirmed="deleteSmartBlock(item)"
-                        >
-                            <TrashIcon
-                                class="w-6 h-6 text-gray-800 hover:text-red-500"
-                                thin
-                            />
-                        </FConfirmDropdown>
+                        <TooltipProvider>
+                            <BlockActionButton
+                                tooltip="Redigera"
+                                :as="RouterLink"
+                                :to="{name: 'smartBlocks.edit', params: { id: item.id }}"
+                                class="flex items-center justify-end link"
+                            >
+                                <EditIcon class="size-5" />
+                            </BlockActionButton>
+                            <BlockActionButton
+                                tooltip="Ta bort"
+                                :as="FConfirmDropdown"
+                                confirm-question="Vill du ta bort blocket?"
+                                @confirmed="deleteSmartBlock(item)"
+                            >
+                                <TrashIcon class="size-5 hover:text-red-500" />
+                            </BlockActionButton>
+                        </TooltipProvider>
                     </span>
                 </template>
             </FTable>
@@ -80,7 +73,7 @@
     </div>
 </template>
 
-<script>
+<script setup>
 import FConfirmDropdown from '@fabriq/components/forms/FConfirmDropdown.vue'
 import FInput from '@fabriq/components/forms/FInput.vue'
 import CreateModal from '@fabriq/components/modals/CreateModal.vue'
@@ -90,146 +83,129 @@ import UiSectionHeader from '@fabriq/components/ui/UiSectionHeader.vue'
 
 import { toast } from '@fabriq/components/toast/toast'
 import SmartBlock from '@fabriq/models/SmartBlock.js'
-import * as formatters from '@fabriq/utils/formatters'
+import { formatLocalTime } from '@fabriq/utils/formatters'
 import { useVfm } from 'vue-final-modal'
+import { onActivated, ref } from 'vue'
+import { RouterLink, useRouter } from 'vue-router'
+import { TooltipProvider } from '@fabriq/components/ui/tooltip/index'
+import { EditIcon } from '@lucide/vue'
+import TrashIcon from '@fabriq/icons/TrashIcon.vue'
+import BlockActionButton from '@fabriq/blocks/BlockActionButton.vue'
 
-function defaultCreationObject () {
-    return {
-        name: '',
+const defaultCreationObject = () => ({
+    name: '',
+})
+const vfm = useVfm()
+const router = useRouter()
+
+const blocks = ref([])
+const pagination = ref({})
+
+const newSmartBlock = ref({
+    name: '',
+})
+
+const queryParams = ref({
+    number: 50,
+    page: 1,
+})
+
+const columns = ref([
+    {
+        title: 'Namn',
+        key: 'name',
+        sortable: true,
+    },
+    {
+        title: 'Uppdaterad',
+        key: 'updated_at',
+        sortable: true,
+    },
+    {
+        title: '',
+        key: 'edit',
+        tdClasses: 'text-right',
+    },
+])
+
+onActivated(() => {
+    fetchItems()
+})
+
+async function fetchItems () {
+    try {
+        const payload = {
+            params: queryParams.value,
+        }
+        const { data, meta } = await SmartBlock.index(payload)
+
+        blocks.value = data
+        pagination.value = meta
+    } catch (error) {
+        console.error(error)
     }
 }
 
-export default {
-    components: { FConfirmDropdown, FInput, CreateModal, FTable, UiCard, UiSectionHeader },
-    name: 'SmartBlocksIndex',
+function setSort (sort) {
+    queryParams.value.sort = sort
+    fetchItems()
+}
 
-    setup() {
-        const vfm = useVfm()
+function setPage (pageNumber) {
+    queryParams.value.page = pageNumber
+    fetchItems()
+}
 
-        return {
-            vfm,
-        }
-    },
+async function deleteSmartBlock (block) {
+    try {
+        await SmartBlock.destroy(block.id)
+        toast.success({
+            title: 'Det smarta blocket har tagits bort',
+        })
+        fetchItems()
+    } catch (error) {
+        console.error(error)
+    }
+}
 
-    data () {
-        return {
-            email: '',
-            blocks: [],
-            pagination: {},
+async function createSmartBlock () {
+    try {
+        const { data } = await SmartBlock.store(newSmartBlock)
 
-            newSmartBlock: {
-                name: '',
-            },
-
-            queryParams: {
-                number: 50,
-                page: 1,
-            },
-
-            columns: [
-                {
-                    title: 'Namn',
-                    key: 'name',
-                    sortable: true,
-                },
-                {
-                    title: 'Uppdaterad',
-                    key: 'updated_at',
-                    sortable: true,
-                },
-                {
-                    title: '',
-                    key: 'edit',
-                    tdClasses: 'text-right',
-                },
-            ],
-        }
-    },
-
-    activated () {
-        this.fetchItems()
-    },
-
-    methods: {
-        ...formatters,
-        async fetchItems () {
-            try {
-                const payload = {
-                    params: this.queryParams,
-                }
-                const { data, meta } = await SmartBlock.index(payload)
-
-                this.blocks = data
-                this.pagination = meta
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        setSort (sort) {
-            this.queryParams.sort = sort
-            this.fetchItems()
-        },
-
-        setPage (pageNumber) {
-            this.queryParams.page = pageNumber
-            this.fetchItems()
-        },
-
-        async deleteSmartBlock (block) {
-            try {
-                await SmartBlock.destroy(block.id)
-                toast.success({
-                    title: 'Det smarta blocket har tagits bort',
-                })
-                this.fetchItems()
-            } catch (error) {
-                console.error(error)
-            }
-        },
-
-        async createSmartBlock () {
-            try {
-                const { data } = await SmartBlock.store(this.newSmartBlock)
-
-                toast.success({
-                    title: 'Det smarta blocket har skapats!',
-                    buttonText: 'Gå till blocket',
-                    onClick: () => this.$router.push({
-                        name: 'smartBlocks.edit',
-                        params: {
-                            id: data.id,
-                        },
-                    }),
-                })
-                this.vfm.close('createSmartBlockModal')
-                this.resetCreateModal()
-                this.fetchItems()
-            } catch (error) {
-                if (error.response.status === 422) {
-                    this.$refs.observer?.validate()
-                }
-
-                console.error(error)
-            }
-        },
-
-        handleRowClicked (row) {
-            this.$router.push({
+        toast.success({
+            title: 'Det smarta blocket har skapats!',
+            buttonText: 'Gå till blocket',
+            onClick: () => router.push({
                 name: 'smartBlocks.edit',
                 params: {
-                    id: row.id,
+                    id: data.id,
                 },
-            })
-        },
+            }),
+        })
+        vfm.close('createSmartBlockModal')
+        resetCreateModal()
+        fetchItems()
+    } catch (error) {
+        // if (error.response.status === 422) {
+        //     $refs.observer?.validate()
+        // }
 
-        resetCreateModal () {
-            setTimeout(() => {
-                this.newSmartBlock = {
-                    ...defaultCreationObject(),
-                }
-            }, 200)
+        console.error(error)
+    }
+}
+
+function handleRowClicked (row) {
+    router.push({
+        name: 'smartBlocks.edit',
+        params: {
+            id: row.id,
         },
-    },
+    })
+}
+
+function resetCreateModal () {
+    setTimeout(() => {
+        newSmartBlock.value = defaultCreationObject()
+    }, 200)
 }
 </script>

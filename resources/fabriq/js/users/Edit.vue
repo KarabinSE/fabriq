@@ -75,8 +75,15 @@ import Role from '@fabriq/models/Role.js'
 import { toast } from '@fabriq/components/toast/toast'
 
 export default {
-    components: { FButton, FInput, FSelect, UiCard, UiSectionHeader },
     name: 'UsersEdit',
+    components: {
+        FButton,
+        FInput,
+        FSelect,
+        UiCard,
+        UiSectionHeader,
+    },
+
     data () {
         return {
             id: 0,
