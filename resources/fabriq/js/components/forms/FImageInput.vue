@@ -38,12 +38,16 @@
                         </div>
                     </div>
                     <div class="absolute inset-0 transition-opacity duration-300 bg-black rounded-md opacity-0 group-hover:opacity-50 " />
-                    <UiImagePresenter
+                    <div
                         v-if="localImage"
-                        thumbnail
-                        :image="localImage"
-                        class="block object-cover w-full h-full rounded-md"
-                    />
+                        class="size-full rounded-md overflow-hidden"
+                    >
+                        <UiImagePresenter
+                            thumbnail
+                            :image="localImage"
+                            class="size-full object-cover"
+                        />
+                    </div>
                 </div>
                 <div
                     v-else
