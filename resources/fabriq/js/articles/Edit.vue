@@ -47,7 +47,7 @@
 
                             <hr>
 
-                            <div class="flex flex- flex-wrap gap-10">
+                            <div class="flex flex-wrap gap-10">
                                 <div class="flex-1 basis-sm flex flex-col gap-6">
                                     <FInput
                                         v-model="article.content.title"
